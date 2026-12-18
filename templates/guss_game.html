@@ -1,0 +1,627 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <title>بازی حدسش بزن</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها و ریست ===== */
+        :root {
+            --bg-1: #fff8f7;
+            --bg-2: #fff1ee;
+            --bg-3: #ffe7e2;
+            --gold: #e5b52e;
+            --gold-soft: rgba(229, 181, 46, .12);
+            --navy: #0f172a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 107, .10), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 159, 67, .15), transparent 40%),
+                linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+            background-size: 300% 300%;
+            animation: bgMove 12s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== حباب‌های طلایی ===== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== همه محتوا بالای حباب‌ها ===== */
+        .container,
+        .hero-circles,
+        .hero-img,
+        .choice-card,
+        .lux-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== دایره‌های هدر ===== */
+        .hero-circles {
+            padding-top: 28px;
+            margin-bottom: 70px;
+        }
+
+        .hero-circles a {
+            display: inline-block;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, .18),
+                0 0 40px rgba(230, 179, 30, .3);
+            transition: .7s;
+            animation: floatHero 6s ease-in-out infinite;
+            aspect-ratio: 1/1;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-left {
+            max-width: 280px;
+        }
+        .hero-center {
+            max-width: 280px;
+        }
+        .hero-right {
+            max-width: 380px;
+        }
+
+        @keyframes floatHero {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero-img:hover {
+            transform: scale(1.12) rotateY(15deg);
+            box-shadow:
+                0 50px 120px rgba(0, 0, 0, .25),
+                0 0 70px rgba(230, 179, 30, .6);
+        }
+
+        /* ===== کارت‌های گزینه‌ها ===== */
+        .choice-card {
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 26px;
+            margin-bottom: 35px;
+            transition: .4s;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+            transform-style: preserve-3d;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-6px) rotateX(2deg);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, .12);
+            background: linear-gradient(145deg, #ffffff, var(--gold-soft));
+        }
+
+        .choice-text {
+            font-weight: 600;
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        /* ===== تصاویر گزینه‌ها ===== */
+        .option-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(229, 181, 46, .45);
+            cursor: pointer;
+            transition: .35s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+        }
+
+        .option-img:hover {
+            transform: scale(1.15);
+            box-shadow:
+                0 0 0 2px rgba(229, 181, 46, .65),
+                0 10px 40px rgba(0, 0, 0, .18);
+            z-index: 2;
+        }
+
+        .option-img.dim {
+            opacity: .3;
+            transform: scale(.92);
+            filter: grayscale(.2);
+        }
+
+        .option-img.selected {
+            transform: scale(1.12);
+            box-shadow:
+                0 0 0 2px rgba(229, 181, 46, .8),
+                0 0 20px rgba(229, 181, 46, .35),
+                0 15px 40px rgba(0, 0, 0, .2);
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, .7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: .9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-link:hover {
+            color: var(--navy);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all .4s cubic-bezier(.4, 0, .2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, .1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), rgba(212, 175, 55, .3), rgba(255, 255, 255, .6), transparent);
+            transition: left .6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, .25), 0 0 0 .5px rgba(212, 175, 55, .4), 0 0 15px rgba(212, 175, 55, .3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all .4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .4), rgba(212, 175, 55, .2), transparent);
+            transform: rotate(25deg);
+            transition: all .5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all .7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-left,
+            .hero-center {
+                max-width: 160px;
+            }
+            .hero-right {
+                max-width: 200px;
+            }
+            .hero-circles {
+                margin-bottom: 50px;
+                padding-top: 20px;
+            }
+            .option-img {
+                width: 120px;
+                height: 120px;
+            }
+            .choice-text {
+                font-size: 15px;
+            }
+            .choice-card {
+                padding: 18px;
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .lux-footer {
+                padding: 25px 10px 20px;
+                margin-top: 20px;
+            }
+            .footer-title {
+                font-size: .9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: .8rem;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-left,
+            .hero-center {
+                max-width: 110px;
+            }
+            .hero-right {
+                max-width: 140px;
+            }
+            .option-img {
+                width: 95px;
+                height: 95px;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 10px 15px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: .8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===== حباب‌های طلایی ===== -->
+    <canvas id="particles"></canvas>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+
+            <!-- ===== هدر مشترک ===== -->
+            {% include "partials/header.html" %}
+
+            <!-- ===== دایره‌های بالای صفحه ===== -->
+            <div class="container hero-circles text-center">
+                <div class="row justify-content-center align-items-end g-3 g-md-4">
+                    <div class="col-4 col-md-auto">
+                        <a href="#"><img src="/img/all/game3.png" class="hero-img hero-left" alt="تصویر"></a>
+                    </div>
+                    <div class="col-4 col-md-auto">
+                        <a href="#"><img src="/img/all/game - Copy.png" class="hero-img hero-center" alt="تصویر"></a>
+                    </div>
+                    <div class="col-4 col-md-auto">
+                        <a href="#"><img src="/img/all/ifIwas2.png" class="hero-img hero-right" alt="تصویر"></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== کارت‌های سوال ===== -->
+            <div class="container">
+                <div id="choices"></div>
+            </div>
+
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== حباب‌های طلایی ===== */
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            const rect = document.body.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+
+        resizeCanvas();
+
+        let particles = [];
+
+        function createParticles() {
+            particles = [];
+            const rect = document.body.getBoundingClientRect();
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * rect.width,
+                    y: Math.random() * rect.height,
+                    r: Math.random() * 3 + 1.5,
+                    d: Math.random() * 0.8 + 0.2
+                });
+            }
+        }
+
+        createParticles();
+
+        function drawParticles() {
+            const rect = document.body.getBoundingClientRect();
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            particles.forEach(p => {
+                const opacity = 0.12 + (p.r / 12);
+                ctx.fillStyle = `rgba(255, 215, 0, ${opacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += p.d;
+                if (p.y > rect.height + 10) {
+                    p.y = -10;
+                    p.x = Math.random() * rect.width;
+                }
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        /* ===== داده‌های بازی ===== */
+        const images = [
+            ["/img/woman/1A.png", "/img/woman/1B.png"],
+            ["/img/woman/2A.png", "/img/woman/2B.png"],
+            ["/img/woman/3A.png", "/img/woman/3B.png"],
+            ["/img/woman/7A.png", "/img/woman/7B.png"],
+            ["/img/woman/8A.png", "/img/woman/8B.png"],
+            ["/img/man/2A.png", "/img/man/2B.png"],
+            ["/img/man/3A.png", "/img/man/3B.png"],
+            ["/img/man/6A.png", "/img/man/6B.png"],
+            ["/img/man/8A.png", "/img/man/8B.png"],
+            ["/img/man/1A.png", "/img/man/1B.png"]
+        ];
+
+        const texts = [
+            "اگه زنِ من می‌خواست برای آخر هفته بره بیرون؟",
+            "اگر زن من می‌خواست برای سفر یک لوکیشن انتخاب کند، کدام را انتخاب می‌کرد؟",
+            "اگر زن من می‌خواست یک برای استایلش انتخاب کند، کدام را انتخاب می‌کرد؟",
+            "اگر زن من می‌خواست یک شهر برای سفر خارجی انتخاب کند، کدام را انتخاب می‌کرد؟",
+            "اگر زن من می‌خواست روز تولد جشن بگیره چجور برگزار میکرد؟",
+            "اگر با هم فیلم ببینید، او بیشتر کدام را انتخاب می‌کند",
+            "اگر یک روز کامل آزاد داشته باشد؟",
+            "استایل مدنظر از پارتنر خودش؟",
+            "انتخاب مرد بین این دو کدومه؟",
+            "اگر خیلی خسته از سر کار برگردد، ترجیح می‌دهد؟"
+        ];
+
+        const container = document.getElementById("choices");
+
+        /* ===== تولید کارت‌ها ===== */
+        texts.forEach((t, i) => {
+            const num = i + 1;
+            container.insertAdjacentHTML("beforeend", `
+                <div class="choice-card">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 text-center text-md-end mb-3 mb-md-0">
+                            <span class="choice-text">${num}. ${t}</span>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <img src="${images[i][0]}" class="option-img me-4">
+                            <img src="${images[i][1]}" class="option-img">
+                        </div>
+                    </div>
+                </div>
+            `);
+        });
+
+        /* ===== رویدادهای گزینه‌ها ===== */
+        document.querySelectorAll(".choice-card").forEach(card => {
+            const options = card.querySelectorAll(".option-img");
+
+            options.forEach(option => {
+                option.addEventListener("mouseenter", () => {
+                    options.forEach(o => {
+                        if (o !== option) o.classList.add("dim");
+                    });
+                });
+
+                option.addEventListener("mouseleave", () => {
+                    options.forEach(o => o.classList.remove("dim"));
+                });
+
+                option.addEventListener("click", () => {
+                    options.forEach(o => o.classList.remove("selected"));
+                    option.classList.add("selected");
+                });
+            });
+        });
+
+        /* ===== افکت حرکت با موس روی دایره‌ها ===== */
+        document.querySelectorAll(".hero-img").forEach(img => {
+            img.addEventListener("mousemove", e => {
+                const rect = img.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - .5;
+                const y = (e.clientY - rect.top) / rect.height - .5;
+                img.style.transform = `translate(${x * 20}px, ${y * 20}px) scale(1.08)`;
+            });
+
+            img.addEventListener("mouseleave", () => {
+                img.style.transform = "";
+            });
+        });
+    </script>
+
+</body>
+</html>

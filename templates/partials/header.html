@@ -1,0 +1,390 @@
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    /* ===== فونت وزیر (محلی) ===== */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('{{ lovino_font_url|default:'/fonts' }}/Vazirmatn-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('{{ lovino_font_url|default:'/fonts' }}/Vazirmatn-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+    }
+
+    /* ===== اعمال فونت به همه عناصر ===== */
+    * {
+        font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+    }
+
+    body {
+        font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        margin: 0;
+        padding: 0;
+        background: #f8f4f0;
+    }
+
+    /* ===== آیتم‌های منوی کشویی ===== */
+    .dropdown-item {
+        transition: 0.3s !important;
+        border-radius: 8px !important;
+        margin: 2px 4px !important;
+    }
+    .dropdown-item:hover {
+        background: rgba(212, 175, 55, 0.08) !important;
+        color: #b8962f !important;
+    }
+    .dropdown-item:active {
+        background: rgba(212, 175, 55, 0.15) !important;
+    }
+
+    /* ===== دکمه همبرگر (گرد) ===== */
+    .circle-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 234, 223, 0.88));
+        border: 1px solid rgba(212, 175, 55, 0.16);
+        box-shadow: 6px 6px 14px rgba(233, 169, 131, 0.10), -4px -4px 12px rgba(255, 255, 255, 0.80);
+        color: #b68521;
+        font-size: 1.6rem;
+        font-weight: 300;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-decoration: none;
+        cursor: pointer;
+        flex-shrink: 0;
+        line-height: 1;
+        padding: 0;
+    }
+    .circle-btn:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 12px 28px rgba(212, 175, 55, 0.15);
+        border-color: #D4AF37;
+    }
+
+    /* ===== دکمه ورود ===== */
+    .btn-login-header {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 18px;
+        min-height: 38px;
+        border-radius: 50px;
+        background: transparent;
+        color: #D4AF37;
+        font-weight: 600;
+        font-size: 0.8rem;
+        text-decoration: none;
+        border: 1.5px solid #D4AF37;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        flex-shrink: 0;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(212, 175, 55, 0.08);
+    }
+    .btn-login-header:hover {
+        transform: translateY(-2px) scale(1.04);
+        background: linear-gradient(135deg, #D4AF37, #e8ca6a);
+        color: #ffffff;
+        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.30);
+        border-color: #D4AF37;
+    }
+    .btn-login-header:active {
+        transform: scale(0.95);
+    }
+
+    /* ===== باکس خوش‌آمدگویی ===== */
+    .welcome-box {
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 241, 233, 0.72));
+        border: 1px solid rgba(255, 255, 255, 0.70);
+        color: #5b4037;
+        font-weight: 700;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* ===== برند ===== */
+    .brand-center {
+        text-align: center;
+        line-height: 1.2;
+    }
+    .brand-title {
+        font-size: 1.12rem;
+        font-weight: 900;
+        margin-bottom: 0;
+        background: linear-gradient(90deg, #b8962f, #D4AF37, #e8ca6a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .brand-subtitle {
+        margin: 0;
+        color: #7b6156;
+        font-size: .7rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    /* ===== نوار بالایی ===== */
+    .top-strip {
+        position: sticky;
+        top: 8px;
+        z-index: 1000;
+        padding-top: 8px;
+    }
+    .top-strip-inner {
+        border-radius: 20px;
+        padding: 6px 12px;
+        background: linear-gradient(180deg, rgba(255, 248, 243, 0.92), rgba(255, 235, 225, 0.78));
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.80);
+        box-shadow: 0 8px 24px rgba(233, 169, 131, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+
+    /* ===== لوگو ===== */
+    .logo-img {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    .logo-img:hover {
+        transform: scale(1.05);
+    }
+
+    /* ===== دسکتاپ ===== */
+    @media (min-width: 768px) {
+        .circle-btn {
+            width: 52px;
+            height: 52px;
+            font-size: 1.8rem;
+        }
+        .btn-login-header {
+            padding: 7px 22px;
+            min-height: 42px;
+            font-size: 0.85rem;
+        }
+        .welcome-box {
+            min-height: 52px;
+            padding: 0 20px;
+            font-size: 0.9rem;
+            border-radius: 20px;
+        }
+        .brand-title {
+            font-size: 1.4rem;
+        }
+        .brand-subtitle {
+            font-size: .85rem;
+        }
+        .top-strip-inner {
+            padding: 10px 20px;
+            border-radius: 28px;
+        }
+        .top-strip {
+            padding-top: 14px;
+            top: 10px;
+        }
+        .logo-img {
+            width: 68px;
+            height: 68px;
+        }
+        .gap-md-2 {
+            gap: 0.75rem !important;
+        }
+        .dropdown-menu {
+            min-width: 220px !important;
+            max-height: 70vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+    }
+
+    /* ===== موبایل ===== */
+    @media (max-width: 480px) {
+        .circle-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 1.6rem;
+            line-height: 1;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-login-header {
+            padding: 4px 12px;
+            min-height: 32px;
+            font-size: 0.7rem;
+            border-width: 1.5px;
+        }
+        .welcome-box {
+            min-height: 32px;
+            font-size: 0.6rem;
+            padding: 0 8px;
+            border-radius: 14px;
+        }
+        .brand-title {
+            font-size: 0.9rem;
+        }
+        .brand-subtitle {
+            font-size: 0.55rem;
+        }
+        .top-strip-inner {
+            padding: 4px 8px;
+            border-radius: 16px;
+        }
+        .top-strip {
+            padding-top: 6px;
+            top: 6px;
+        }
+        .logo-img {
+            width: 36px;
+            height: 36px;
+        }
+        .dropdown-menu {
+            min-width: 170px !important;
+            max-height: 70vh !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+        }
+        .dropdown-item {
+            font-size: 0.75rem !important;
+            padding: 6px 12px !important;
+        }
+        .gap-1 {
+            gap: 0.2rem !important;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .brand-title {
+            font-size: 0.75rem;
+        }
+        .welcome-box {
+            font-size: 0.5rem;
+            padding: 0 4px;
+        }
+        .btn-login-header {
+            padding: 3px 8px;
+            min-height: 28px;
+            font-size: 0.6rem;
+        }
+        .circle-btn {
+            width: 34px;
+            height: 34px;
+            font-size: 1.3rem;
+        }
+        .logo-img {
+            width: 30px;
+            height: 30px;
+        }
+    }
+</style>
+
+<div class="top-strip">
+    <div class="container-fluid">
+        <div class="top-strip-inner">
+            <div class="row align-items-center g-1 g-md-2">
+
+                <!-- لوگو -->
+                <div class="col-auto">
+                    <a href="{{ lovino_site_url }}/" class="logo-circle-main" title="صفحه اصلی">
+                        <img src="{{ lovino_site_url }}/img/logoo.png" alt="لوگو" class="logo-img">
+                    </a>
+                </div>
+
+                <!-- نام برند -->
+                <div class="col text-center">
+                    <div class="brand-center">
+                        <h1 class="brand-title">Lovino</h1>
+                    </div>
+                </div>
+
+                <!-- وضعیت کاربر + منو -->
+                <div class="col-auto d-flex align-items-center gap-1 gap-md-2">
+
+                    {% if session_user_id %}
+                        <!-- کاربر وارد شده -->
+                        <div class="welcome-box">
+                            {{ session_username }}
+                        </div>
+
+                        <div class="dropdown">
+                            <button class="circle-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="منو">
+                                ☰
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" style="border-radius:16px; border:1px solid rgba(212,175,55,0.15); box-shadow:0 12px 30px rgba(0,0,0,0.08); padding:8px 0; min-width:200px; text-align:right; direction:rtl; max-height:70vh; overflow-y:auto; overflow-x:hidden;">
+
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/account/profile/" style="padding:8px 16px; font-weight:600; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">👤 پروفایل</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/shop/" style="padding:8px 16px; font-weight:600; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🛒 سبد خرید</a></li>
+
+                                <li><hr class="dropdown-divider" style="margin:4px 12px;"></li>
+
+                                <li style="padding:4px 16px 2px; font-size:0.7rem; color:#a89386; font-weight:700; letter-spacing:0.5px; text-align:right;">✦ بخش‌های سایت</li>
+
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/" style="padding:8px 16px; font-weight:600; color:#D4AF37; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏠 صفحه اصلی</a></li>
+                                <li><a class="dropdown-item" href="{% if mannequin_shell %}{{ lovino_site_url }}/wedding/economy/{% else %}{% url 'weddings:economy' %}{% endif %}" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">💍 ازدواج آسان</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/not-found/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏠 دیزاین خانه</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/not-found/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">📋 کارهای عقب مانده</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/centers/list/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏥 مراکز مشاوره</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/know-me/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🙋 مرا بشناس</a></li>
+                                <li><a class="dropdown-item" href="{% if mannequin_shell %}{{ lovino_site_url }}/makeup/{% else %}{% url 'home_page' %}{% endif %}" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">💄 میکاپ</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/dress/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">👰 مزون لباس عروس</a></li>
+                                <li><a class="dropdown-item" href="{{ mannequin_site_url }}/maisons/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">👗 پرو مجازی لباس عروس</a></li>
+
+                                <li><hr class="dropdown-divider" style="margin:4px 12px;"></li>
+
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/auth/logout/" style="padding:10px 16px; font-weight:700; color:#cc6b4a; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:100%; background:rgba(204,107,74,0.05); font-size:0.85rem;">🚪 خروج از حساب</a></li>
+                            </ul>
+                        </div>
+
+                    {% else %}
+                        <!-- کاربر وارد نشده -->
+                        <a href="{{ lovino_site_url }}/auth/login/" class="btn-login-header">🔑 ورود</a>
+
+                        <div class="dropdown">
+                            <button class="circle-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="منو">
+                                ☰
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" style="border-radius:16px; border:1px solid rgba(212,175,55,0.15); box-shadow:0 12px 30px rgba(0,0,0,0.08); padding:8px 0; min-width:200px; text-align:right; direction:rtl; max-height:70vh; overflow-y:auto; overflow-x:hidden;">
+
+                                <li style="padding:4px 16px 2px; font-size:0.7rem; color:#a89386; font-weight:700; letter-spacing:0.5px; text-align:right;">✦ بخش‌های سایت</li>
+
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/" style="padding:8px 16px; font-weight:600; color:#D4AF37; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏠 صفحه اصلی</a></li>
+                                <li><a class="dropdown-item" href="{% if mannequin_shell %}{{ lovino_site_url }}/wedding/economy/{% else %}{% url 'weddings:economy' %}{% endif %}" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">💍 ازدواج آسان</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/not-found/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏠 دیزاین خانه</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/not-found/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">📋 کارهای عقب مانده</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/centers/list/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🏥 مراکز مشاوره</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/know-me/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">🙋 مرا بشناس</a></li>
+                                <li><a class="dropdown-item" href="{% if mannequin_shell %}{{ lovino_site_url }}/makeup/{% else %}{% url 'home_page' %}{% endif %}" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">💄 میکاپ</a></li>
+                                <li><a class="dropdown-item" href="{{ lovino_site_url }}/dress/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">👰 مزون لباس عروس</a></li>
+                                <li><a class="dropdown-item" href="{{ mannequin_site_url }}/maisons/" style="padding:8px 16px; font-weight:500; color:#5b4037; transition:0.3s; border-radius:8px; margin:2px 4px; text-align:right; display:block; width:auto; font-size:0.85rem;">👗 پرو مجازی لباس عروس</a></li>
+                            </ul>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

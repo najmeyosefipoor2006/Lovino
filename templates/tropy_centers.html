@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title>مراکز مشاوره</title>
+
+    <!-- Font Awesome محلی -->
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== لودینگ ===== */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        .loader-ring .ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            animation: ringSpin 1.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+        }
+        .loader-ring .ring:nth-child(1) {
+            border-top-color: #D4AF37;
+            animation-delay: 0s;
+        }
+        .loader-ring .ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: #E6B31E;
+            animation-delay: 0.3s;
+        }
+        .loader-ring .ring:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: #FCD7C4;
+            animation-delay: 0.6s;
+        }
+        .loader-ring .ring:nth-child(4) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-top-color: #10375C;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes ringSpin {
+            0%   { transform: rotate(0deg) scale(0.95); opacity: 0.5; }
+            50%  { transform: rotate(180deg) scale(1.05); opacity: 1; }
+            100% { transform: rotate(360deg) scale(0.95); opacity: 0.5; }
+        }
+
+        .loader-text {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #5b4037;
+            background: linear-gradient(90deg, #b8962f, #D4AF37, #E6B31E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textPulse 2s ease-in-out infinite;
+        }
+
+        .loader-dots {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .loader-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #D4AF37;
+            animation: dotBounce 1.4s ease-in-out infinite;
+        }
+        .loader-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+            background: #E6B31E;
+        }
+        .loader-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+            background: #FCD7C4;
+        }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+            40%           { transform: scale(1.2); opacity: 1; }
+        }
+
+        @keyframes textPulse {
+            0%, 100% { opacity: 0.7; }
+            50%      { opacity: 1; }
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #E6B31E;
+            --navy: #10375C;
+        }
+
+        /* ===== پس‌زمینه ===== */
+        body {
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.7), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(230, 179, 30, 0.15), transparent 40%),
+                linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            background-size: 200% 200%;
+            animation: bgMove 18s ease infinite;
+            overflow-x: hidden;
+            margin: 0;
+            display: block;
+        }
+
+        @keyframes bgMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+
+        /* نور طلایی عبوری */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: -30%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, 0.25), transparent);
+            filter: blur(60px);
+            animation: goldLightMove 12s infinite linear;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes goldLightMove {
+            0%   { left: -40%; }
+            100% { left: 120%; }
+        }
+
+        /* ===== اسلایدر ===== */
+        .carousel-item img {
+            height: 430px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 3px solid rgba(230, 179, 30, 0.5);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 40px rgba(230, 179, 30, 0.25);
+            transition: 1s;
+        }
+
+        .carousel-item img:hover {
+            transform: scale(1.03);
+        }
+
+        .carousel-item {
+            position: relative;
+        }
+
+        .carousel-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, 0.25), transparent);
+            transform: skewX(-25deg);
+            animation: shine 7s infinite;
+        }
+
+        @keyframes shine {
+            0%   { left: -120%; }
+            100% { left: 140%; }
+        }
+
+        /* ===== بخش درباره ===== */
+        .about-section {
+            margin-top: 60px;
+        }
+
+        .about-text {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 35px 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(230, 179, 30, 0.5);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08), 0 0 40px rgba(230, 179, 30, 0.15);
+            transform-style: preserve-3d;
+            transition: 0.6s;
+            height: 100%;
+        }
+
+        .about-text:hover {
+            transform: rotateX(5deg) rotateY(-5deg);
+        }
+
+        .about-text h2 {
+            color: var(--navy);
+            font-weight: bold;
+            font-size: 1.6rem;
+        }
+
+        .about-text p {
+            color: #4b4b4b;
+            line-height: 2;
+            font-size: 0.95rem;
+        }
+
+        /* ===== تصاویر دایره‌ای ===== */
+        .circle-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 35px rgba(230, 179, 30, 0.35);
+            transition: 0.6s;
+        }
+
+        .circle-image:hover {
+            transform: translateY(-12px) scale(1.08);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2), 0 0 60px rgba(230, 179, 30, 0.6);
+        }
+
+        .image-title {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        /* ===== دکمه بلاگ ===== */
+        .blog-btn-wrapper {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-blog-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #D4AF37, #E8C84A, #C9A82E);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35), 0 0 0 2px rgba(212, 175, 55, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-blog-luxury::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.4), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .btn-blog-luxury:hover::before {
+            opacity: 1;
+        }
+
+        .btn-blog-luxury:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 15px 45px rgba(212, 175, 55, 0.5), 0 0 0 3px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            color: #fff;
+        }
+
+        .btn-blog-luxury:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .btn-blog-luxury i {
+            font-size: 1.3rem;
+            transition: transform 0.4s ease;
+        }
+
+        .btn-blog-luxury:hover i {
+            transform: translateX(8px) rotate(-5deg);
+        }
+
+        .btn-blog-luxury .btn-text {
+            position: relative;
+            z-index: 2;
+        }
+        .btn-blog-luxury .btn-icon {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-blog-luxury::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50px;
+            padding: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.6), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .btn-blog-luxury:hover::after {
+            opacity: 1;
+        }
+
+        /* ===== ذرات طلایی ===== */
+        .gold-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+            opacity: 0.5;
+            pointer-events: none;
+            animation: particleFloat linear infinite;
+            z-index: 9999;
+        }
+
+        @keyframes particleFloat {
+            0%   { transform: translateY(100vh) scale(0.6); opacity: 0; }
+            20%  { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* ===== انیمیشن اسکرول ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: 1.2s ease;
+        }
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 250px;
+                border-radius: 18px;
+            }
+            .about-section {
+                margin-top: 35px;
+            }
+            .about-text {
+                padding: 25px 20px;
+            }
+            .about-text h2 {
+                font-size: 1.3rem;
+            }
+            .about-text p {
+                font-size: 0.85rem;
+            }
+            .circle-image {
+                width: 130px;
+                height: 130px;
+                border-width: 2px;
+            }
+            .image-title {
+                font-size: 0.85rem;
+            }
+            .btn-blog-luxury {
+                padding: 14px 30px;
+                font-size: 0.95rem;
+                gap: 10px;
+            }
+            .btn-blog-luxury i {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-item img {
+                height: 200px;
+            }
+            .circle-image {
+                width: 110px;
+                height: 110px;
+                border-width: 1.5px;
+            }
+            .about-text {
+                padding: 20px 15px;
+            }
+            .about-text h2 {
+                font-size: 1.1rem;
+            }
+            .about-text p {
+                font-size: 0.8rem;
+            }
+            .btn-blog-luxury {
+                padding: 12px 24px;
+                font-size: 0.85rem;
+                gap: 8px;
+            }
+            .btn-blog-luxury i {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== لودینگ ===== -->
+    <div id="loading-overlay">
+        <div class="loader-ring">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        </div>
+        <div class="loader-text">در حال بارگذاری...</div>
+        <div class="loader-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+
+            <!-- ===== هدر مشترک ===== -->
+            {% include "partials/header.html" %}
+
+            <!-- ===== اسلایدر ===== -->
+            <div id="mainSlider" class="carousel slide container mt-3 mt-md-4" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/img/all/trapisst.png" class="d-block w-100" alt="اسلاید ۱">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/img/all/trapy.png" class="d-block w-100" alt="اسلاید ۲">
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainSlider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+
+            <!-- ===== بخش درباره ===== -->
+            <div class="container about-section">
+                <div class="row align-items-center g-4 g-md-5">
+                    <div class="col-md-4 fade-in">
+                        <div class="about-text">
+                            <h2>مراکز مشاوره</h2>
+                            <p>
+                                گاهی عشق‌ها، راه را گم می‌کنند... نه به‌خاطر کم بودن، بلکه به‌خاطر نداشتن
+                                مسیر درست. مشاوره، همان چراغی‌ست که در تاریکی‌های رابطه، راه را نشان می‌دهد.
+                                برای عشقی که می‌خواهد ماندگار باشد، مسیر درست را بلد باشید.
+                            </p>
+
+                            <div class="blog-btn-wrapper">
+                                <a href="/blog/" class="btn-blog-luxury">
+                                    <span class="btn-icon">
+                                        <i class="fas fa-pen-fancy"></i>
+                                    </span>
+                                    <span class="btn-text">مشاهده وبلاگ</span>
+                                    <span class="btn-icon">
+                                        <i class="fas fa-arrow-left"></i>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8 fade-in">
+                        <div class="d-flex justify-content-center align-items-center gap-4 gap-md-5 flex-wrap">
+                            <div class="text-center">
+                                <a href="/centers/">
+                                    <img src="/img/all/164617560.jpg" class="circle-image" alt="مراکز مشاوره">
+                                </a>
+                                <div class="image-title">مراکز مشاوره</div>
+                            </div>
+                            <div class="text-center">
+                                <a href="/quiz/">
+                                    <img src="/img/all/images.png" class="circle-image" alt="تست روانشناسی">
+                                </a>
+                                <div class="image-title">تست روانشناسی</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="height: 30px;"></div>
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== حذف لودینگ ===== */
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-overlay').classList.add('hidden');
+            }, 2000);
+        });
+
+        /* ===== انیمیشن اسکرول ===== */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        });
+        document.querySelectorAll(".fade-in").forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ===== پارالاکس سه‌بعدی ===== */
+        document.addEventListener("mousemove", function(e) {
+            let x = (window.innerWidth / 2 - e.clientX) / 40;
+            let y = (window.innerHeight / 2 - e.clientY) / 40;
+
+            document.querySelectorAll(".about-text, .circle-image, .carousel-item img")
+                .forEach(el => {
+                    el.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+                });
+        });
+
+        /* ===== ذرات طلایی ===== */
+        for (let i = 0; i < 15; i++) {
+            let p = document.createElement("div");
+            p.className = "gold-particle";
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.animationDuration = (8 + Math.random() * 10) + "s";
+            p.style.animationDelay = Math.random() * 5 + "s";
+            document.body.appendChild(p);
+        }
+    </script>
+
+</body>
+</html>

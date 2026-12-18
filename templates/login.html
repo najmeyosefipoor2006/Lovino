@@ -1,0 +1,602 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | تست شخصیت شناسی</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #E6B31E;
+            --navy: #10375C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .9), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(230, 179, 30, .15), transparent 40%),
+                linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            perspective: 1600px;
+        }
+
+        /* ذرات پس‌زمینه */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image:
+                radial-gradient(circle, rgba(255, 215, 0, 0.7) 2px, transparent 3px),
+                radial-gradient(circle, rgba(255, 255, 255, 0.8) 1.5px, transparent 2.5px),
+                radial-gradient(circle, rgba(230, 179, 30, 0.6) 1px, transparent 2px);
+            background-size: 180px 180px, 250px 250px, 300px 300px;
+            background-position: 0 0, 50px 50px, 100px 100px;
+            animation: particlesMove 25s linear infinite;
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        @keyframes particlesMove {
+            0%   { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-200px) translateX(80px); }
+        }
+
+        /* نور طلایی عبوری */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, 0.2), transparent);
+            filter: blur(80px);
+            animation: goldLightMove 12s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes goldLightMove {
+            0%   { left: -40%; opacity: 0; }
+            30%  { opacity: 0.6; }
+            70%  { opacity: 0.6; }
+            100% { left: 140%; opacity: 0; }
+        }
+
+        /* ===== کارت ورود ===== */
+        .login-container {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(255, 255, 255, .55);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            border: 1px solid rgba(230, 179, 30, .35);
+            box-shadow:
+                0 40px 80px rgba(0, 0, 0, .12),
+                0 0 60px rgba(230, 179, 30, .08);
+            overflow: hidden;
+            animation: fadeUp 1s ease;
+            position: relative;
+            margin: 20px auto;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== هدر کارت ===== */
+        .login-header {
+            background: linear-gradient(135deg, var(--navy), #1d4c75);
+            padding: 35px 20px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            background: radial-gradient(circle, rgba(230, 179, 30, .3), transparent 40%);
+            animation: rotateGlow 12s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: auto;
+            margin-bottom: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-header h1 {
+            font-weight: 800;
+            font-size: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            opacity: .9;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== فرم ===== */
+        .form-wrapper {
+            padding: 35px 30px;
+        }
+
+        .input-group-custom {
+            margin-bottom: 20px;
+        }
+
+        .input-group-custom label {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            padding: 13px 15px;
+            border-radius: 14px;
+            border: 2px solid rgba(230, 179, 30, .25);
+            background: rgba(255, 255, 255, .85);
+            transition: .3s;
+            font-size: 15px;
+        }
+
+        .input-group-custom input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 5px rgba(230, 179, 30, .15);
+            transform: translateY(-3px);
+        }
+
+        /* ===== دکمه ورود ===== */
+        .btn-login-submit {
+            width: 100%;
+            padding: 15px;
+            border-radius: 16px;
+            border: none;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--gold), #c99b10);
+            color: white;
+            transition: .35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 45px rgba(230, 179, 30, .35);
+        }
+
+        .btn-login-submit::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .6), transparent);
+            transition: .6s;
+        }
+
+        .btn-login-submit:hover::before {
+            left: 100%;
+        }
+
+        /* ===== لینک ثبت نام ===== */
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: var(--navy);
+            font-weight: 800;
+            text-decoration: none;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* ===== پیام خطا ===== */
+        .alert-custom {
+            border-radius: 14px;
+            font-size: 14px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-link:hover {
+            color: var(--navy);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.6),
+                rgba(212, 175, 55, 0.3),
+                rgba(255, 255, 255, 0.6),
+                transparent
+            );
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow:
+                0 15px 30px rgba(212, 175, 55, 0.25),
+                0 0 0 0.5px rgba(212, 175, 55, 0.4),
+                0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+            transition: all 0.4s ease;
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                rgba(212, 175, 55, 0.2),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .form-wrapper {
+                padding: 25px 18px;
+            }
+            .login-header {
+                padding: 25px 15px 30px;
+            }
+            .login-header h1 {
+                font-size: 20px;
+            }
+            .logo {
+                width: 58px;
+                height: 58px;
+                font-size: 24px;
+            }
+            .login-container {
+                border-radius: 22px;
+            }
+            .btn-login-submit {
+                padding: 13px;
+                font-size: 15px;
+            }
+            .input-group-custom input {
+                padding: 12px 14px;
+                font-size: 14px;
+            }
+            .lux-footer {
+                padding: 25px 10px 20px;
+                margin-top: 18px;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .footer-title {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-wrapper {
+                padding: 20px 14px;
+            }
+            .login-header {
+                padding: 20px 12px 25px;
+            }
+            .login-header h1 {
+                font-size: 18px;
+            }
+            .logo {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            .btn-login-submit {
+                padding: 11px;
+                font-size: 14px;
+            }
+            .input-group-custom input {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            .input-group-custom label {
+                font-size: 13px;
+            }
+            .register-link {
+                font-size: 13px;
+                margin-top: 18px;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 10px 15px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== فرم ورود ===== -->
+    <div class="container-fluid d-flex align-items-center justify-content-center px-3 py-4 py-md-5" style="min-height: 70vh;">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">💛</div>
+                <h1>ورود</h1>
+                <p>به حساب کاربری خود وارد شوید</p>
+            </div>
+
+            <div class="form-wrapper">
+                {% if error %}
+                    <div class="alert alert-danger alert-custom">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="">
+                    <input type="hidden" name="next" value="{{ next }}">
+{% csrf_token %}
+                    <div class="input-group-custom">
+                        <label>👤 نام کاربری</label>
+                        <input type="text" name="username" required placeholder="نام کاربری خود را وارد کنید">
+                    </div>
+
+                    <div class="input-group-custom">
+                        <label>🔒 رمز عبور</label>
+                        <input type="password" name="password" required placeholder="رمز عبور">
+                    </div>
+
+                    <button type="submit" class="btn-login-submit">
+                        🚪 ورود به حساب
+                    </button>
+                </form>
+
+                <div class="register-link">
+                    حساب ندارید؟ <a href="/auth/register/{% if next %}?next={{ next|urlencode }}{% endif %}">ثبت نام</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

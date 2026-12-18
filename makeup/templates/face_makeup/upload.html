@@ -1,0 +1,182 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تست مجازی میکاپ</title>
+    <link rel="stylesheet" href="{% static 'face_makeup/css/studio.css' %}?v=6">
+</head>
+<body>
+<header class="site-header"><a class="wordmark" href="{% url 'home_page' %}"><span>✳</span> آینه <small>BEAUTY STUDIO</small></a><nav><a href="{% url 'home_page' %}">خانه</a><a class="current" href="{% url 'upload_page' %}">استودیو</a><a href="{% url 'shop_page' %}">کاتالوگ محصولات</a><a href="{% url 'salons_page' %}">آرایشگاه‌ها</a><a href="/">سایت اصلی</a></nav></header>
+<main>
+<section class="studio-hero"><div><span class="eyebrow">YOUR PERSONAL BEAUTY STUDIO</span><h1>زیبایی تو، <em>به انتخاب تو.</em></h1><p>عکست را انتخاب کن، چهره‌ات را بهتر بشناس و سبک‌های مختلف را در آینه مجازی امتحان کن.</p><div class="studio-hero-tags"><span>✳ تحلیل چهره</span><span>✳ تجربه رنگ</span><span>✳ کشف سبک</span></div></div><div class="studio-hero-image" aria-hidden="true"></div></section>
+
+    <form id="makeup-form" action="{% url 'process_makeup' %}"
+          method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="layout">
+            <section class="panel">
+                <span class="eyebrow">CREATE YOUR LOOK</span><h2>استایل خودت را بساز</h2><p class="panel-lead">یک سبک انتخاب کن یا تنظیمات را مطابق سلیقه‌ات تغییر بده.</p><h3>میکاپ‌های آماده</h3>
+                <div class="field preference-field"><label for="style-preference">سلیقه شخصی من <span>اختیاری</span></label><select id="style-preference" name="style_preference"><option value="">بدون انتخاب؛ سبک‌ها را مقایسه می‌کنم</option><option value="natural">آرایش طبیعی و ملایم</option><option value="romantic">لطیف و رمانتیک</option><option value="bold">برجسته و مجلسی</option></select><small>این انتخاب برای پیشنهاد سبک استفاده می‌شود؛ شخصیت از عکس حدس زده نمی‌شود.</small></div>
+                <div class="presets">
+                    {% for key, preset in makeup_presets.items %}
+                    <button type="button" class="secondary preset-button" data-preset="{{ key }}" title="{{ preset.description }}">{{ preset.name }}</button>
+                    {% endfor %}
+                </div>
+
+                <div class="field">
+                    <label for="image-input">انتخاب تصویر</label>
+                    <input id="image-input" name="image" type="file"
+                           accept="image/*" required>
+                </div>
+
+                <details class="editor-details"><summary>تنظیمات اختصاصی میکاپ <span>＋</span></summary>
+                <!-- روتوش -->
+                <div class="field check">
+                    <input id="use-retouch" name="use_retouch" type="checkbox">
+                    <label for="use-retouch">روتوش</label>
+                </div>
+                <div class="field">
+                    <label for="retouch-strength">قدرت روتوش</label>
+                    <input id="retouch-strength" name="retouch_strength"
+                           type="range" min="0" max="0.72" step="0.01" value="0.38">
+                </div>
+
+                <!-- کرم پودر -->
+                <div class="field check">
+                    <input id="use-foundation" name="use_foundation" type="checkbox">
+                    <label for="use-foundation">کرم پودر</label>
+                </div>
+                <div class="field">
+                    <label for="foundation-color">رنگ کرم پودر</label>
+                    <input id="foundation-color" name="foundation_color"
+                           type="color" value="#D29A78">
+                </div>
+                <div class="field">
+                    <label for="foundation-opacity">شفافیت کرم پودر</label>
+                    <input id="foundation-opacity" name="foundation_opacity"
+                           type="range" min="0" max="0.20" step="0.01" value="0.12">
+                </div>
+
+                <!-- رژ لب -->
+                <div class="field">
+                    <label for="lipstick-color">رنگ رژ لب</label>
+                    <input id="lipstick-color" name="lipstick_color"
+                           type="color" value="#B21F52">
+                </div>
+                <div class="field">
+                    <label for="lipstick-strength">شدت رژ لب</label>
+                    <input id="lipstick-strength" name="lipstick_strength"
+                           type="range" min="0" max="1" step="0.01" value="0.55">
+                </div>
+
+                <div class="field"><label for="lipstick-finish">جلوه رژ لب</label><select id="lipstick-finish" name="lipstick_finish"><option value="natural">طبیعی</option><option value="matte">مات</option><option value="semi_matte">نیمه‌مات</option><option value="glossy">براق</option></select></div>
+
+                <!-- برق لب -->
+                <div class="field check">
+                    <input id="use-lip-gloss" name="use_lip_gloss" type="checkbox">
+                    <label for="use-lip-gloss">برق لب</label>
+                </div>
+                <div class="field">
+                    <label for="lip-gloss-opacity">شدت برق لب</label>
+                    <input id="lip-gloss-opacity" name="lip_gloss_opacity"
+                           type="range" min="0" max="1" step="0.01" value="0.20">
+                </div>
+
+                <!-- رژگونه -->
+                <div class="field">
+                    <label for="blush-color">رنگ رژگونه</label>
+                    <input id="blush-color" name="blush_color"
+                           type="color" value="#D66A76">
+                </div>
+                <div class="field">
+                    <label for="blush-opacity">شدت رژگونه</label>
+                    <input id="blush-opacity" name="blush_opacity"
+                           type="range" min="0" max="1" step="0.01" value="0.30">
+                </div>
+
+                <div class="field"><label for="blush-spread">وسعت رژگونه</label><input id="blush-spread" name="blush_spread" type="range" min="0.5" max="1.5" step="0.05" value="1"></div>
+                <div class="field"><label for="blush-softness">محوشدگی رژگونه</label><input id="blush-softness" name="blush_softness" type="range" min="0" max="1" step="0.05" value="0.5"></div>
+
+                <!-- ابرو -->
+                <div class="field check">
+                    <input id="use-eyebrow" name="use_eyebrow" type="checkbox" checked>
+                    <label for="use-eyebrow">مرتب‌سازی ابرو</label>
+                </div>
+                <div class="field">
+                    <label for="eyebrow-color">رنگ ابرو</label>
+                    <input id="eyebrow-color" name="eyebrow_color"
+                           type="color" value="#57372A">
+                </div>
+                <div class="field">
+                    <label for="eyebrow-strength">شدت ابرو</label>
+                    <input id="eyebrow-strength" name="eyebrow_strength"
+                           type="range" min="0" max="1" step="0.01" value="0.22">
+                </div>
+
+                <!-- خط چشم -->
+                <div class="field check">
+                    <input id="use-eyeliner" name="use_eyeliner" type="checkbox">
+                    <label for="use-eyeliner">خط چشم</label>
+                </div>
+                <div class="field">
+                    <label for="eyeliner-color">رنگ خط چشم</label>
+                    <input id="eyeliner-color" name="eyeliner_color"
+                           type="color" value="#17120F">
+                </div>
+                <div class="field">
+                    <label for="eyeliner-strength">شدت خط چشم</label>
+                    <input id="eyeliner-strength" name="eyeliner_strength"
+                           type="range" min="0" max="1" step="0.01" value="0.40">
+                </div>
+
+                <div class="field"><label for="eyeliner-style">مدل خط چشم</label><select id="eyeliner-style" name="eyeliner_style"><option value="thin">نازک</option><option value="classic" selected>کلاسیک</option><option value="thick">ضخیم</option><option value="winged">دنباله‌دار</option></select></div>
+
+                <!-- سایه چشم -->
+                <div class="field check">
+                    <input id="use-eyeshadow" name="use_eyeshadow" type="checkbox">
+                    <label for="use-eyeshadow">سایه چشم</label>
+                </div>
+                <div class="field">
+                    <label for="eyeshadow-color">رنگ سایه چشم</label>
+                    <input id="eyeshadow-color" name="eyeshadow_color"
+                           type="color" value="#8B5E52">
+                </div>
+                <div class="field">
+                    <label for="eyeshadow-strength">شدت سایه چشم</label>
+                    <input id="eyeshadow-strength" name="eyeshadow_strength"
+                           type="range" min="0" max="1" step="0.01" value="0.30">
+                </div>
+
+                </details>
+                <button id="submit-button" type="submit">پردازش تصویر</button>
+                <button id="undo-makeup" type="button" class="secondary">بازگشت به تنظیمات قبل</button>
+                <button id="clear-makeup" type="button" class="secondary">حذف آرایش</button>
+
+                <p id="loading-box" class="hidden">در حال پردازش تصویر...</p>
+                <p id="error-box" class="hidden"></p>
+            </section>
+
+            <section class="panel">
+                <div class="preview-heading"><div><span class="eyebrow">YOUR BEAUTY MIRROR</span><h2>آینه تو</h2></div><span>قبل / بعد</span></div><div class="preview">
+                    <figure>
+                        <figcaption>تصویر اصلی</figcaption>
+                        <img id="source-image" alt="تصویر اصلی">
+                    </figure>
+                    <figure>
+                        <figcaption>نتیجه میکاپ</figcaption>
+                        <img id="result-image" alt="نتیجه میکاپ">
+                    </figure>
+                </div>
+                <div id="analysis-box" data-salons-url="{% url 'salons_page' %}" class="analysis hidden"></div>
+            </section>
+        </div>
+    </form>
+</main>
+
+{{ makeup_presets|json_script:"makeup-presets-data" }}
+<script src="{% static 'face_makeup/js/makeup.js' %}?v=20261106-analysis-6"></script>
+</body>
+</html>

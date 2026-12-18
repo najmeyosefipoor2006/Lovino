@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <meta charset="UTF-8" />
+    <title>نتیجه تست الگوی رابطه‌ای</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --peach-light: #fff3ee;
+            --peach: #f6c7b8;
+            --peach-soft: #fde7df;
+            --pearl: #fffaf7;
+            --pearl-soft: #fff6f2;
+            --gold: #d4af37;
+            --gold-soft: #f2d27a;
+            --navy: #1e2a44;
+            --navy-soft: #2d3b5f;
+            --text: #1e2a44;  /* برای فوتر */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 20% 20%, var(--peach-soft), transparent 40%),
+                radial-gradient(circle at 80% 80%, var(--peach), transparent 40%),
+                linear-gradient(135deg, var(--pearl), var(--peach-light));
+            color: var(--navy);
+            min-height: 100vh;
+            display: block;
+        }
+
+        /* ===== کانتینر اصلی ===== */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding-bottom: 10px;
+        }
+
+        /* ===== بنر ===== */
+        .hero-banner-wrapper {
+            text-align: center;
+            margin: 15px auto 25px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            width: 85%;
+            display: block;
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-width: 1200px;
+            height: 500px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            z-index: 1;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .hero-banner:hover {
+            transform: scale(1.002);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.2);
+        }
+
+        .hero-banner-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: skewX(-15deg);
+            animation: glassShineSlow 6s ease-in-out infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes glassShineSlow {
+            0%   { left: -100%; opacity: 0; }
+            20%  { opacity: 0.5; }
+            40%  { opacity: 0.8; }
+            60%  { opacity: 0.5; }
+            80%  { left: 100%; opacity: 0.2; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        .hero-banner-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                rgba(255,255,255,0.06) 0%,
+                rgba(212,175,55,0.04) 50%,
+                rgba(255,255,255,0.04) 100%);
+            pointer-events: none;
+            border-radius: 24px;
+            z-index: 1;
+        }
+
+        .hero-banner-wrapper:hover .hero-banner {
+            filter: brightness(1.005);
+            transition: all 0.4s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 18px 40px;
+            perspective: 1400px;
+        }
+
+        /* ===== هدر ===== */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+            animation: titleFloat 4s ease-in-out infinite;
+        }
+
+        .subtitle {
+            color: var(--navy-soft);
+            font-size: .9rem;
+            line-height: 2;
+            max-width: 680px;
+            margin: auto;
+            background: rgba(255, 255, 255, .45);
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, .2);
+        }
+
+        /* ===== کد ===== */
+        .code {
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--navy);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            margin-bottom: 12px;
+            display: block;
+            animation: codeGlow 3s ease-in-out infinite;
+        }
+
+        .code-box {
+            position: relative;
+            background: white;
+            border-radius: 22px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .code-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(30, 42, 68, 0.1);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--pearl-soft);
+            color: var(--navy-soft);
+            font-size: .7rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
+
+        .code-title {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .code-desc {
+            font-size: .85rem;
+            color: #4b5563;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        /* ===== بخش‌ها ===== */
+        .section {
+            background: rgba(255, 255, 255, .85);
+            backdrop-filter: blur(14px);
+            border-radius: 18px;
+            border: 1px solid rgba(212, 175, 55, .18);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .08), 0 10px 25px rgba(212, 175, 55, .12);
+            transform-style: preserve-3d;
+            transition: transform .35s, box-shadow .35s;
+            animation: fadeUp .7s ease both;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.25);
+        }
+
+        .section:nth-child(1) { animation-delay: .05s; }
+        .section:nth-child(2) { animation-delay: .1s; }
+        .section:nth-child(3) { animation-delay: .15s; }
+        .section:nth-child(4) { animation-delay: .2s; }
+        .section:nth-child(5) { animation-delay: .25s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: var(--navy);
+            padding-bottom: 6px;
+            border-bottom: 2px solid rgba(212, 175, 55, .35);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-subtitle {
+            font-size: .82rem;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .section-content p {
+            font-size: .88rem;
+            line-height: 1.9;
+            color: #374151;
+            margin: 0 0 10px;
+        }
+
+        /* ===== کارت‌های ابعاد ===== */
+        .dim-card {
+            background: linear-gradient(145deg, var(--pearl), var(--peach-soft));
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 55, .25);
+            box-shadow: 0 10px 20px rgba(30, 42, 68, .05), 0 6px 12px rgba(212, 175, 55, .15);
+            transition: transform .25s, box-shadow .25s;
+            height: 100%;
+        }
+
+        .dim-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+
+        .dim-title {
+            font-size: .8rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .dim-score {
+            font-size: .75rem;
+            color: #4b5563;
+            margin-bottom: 3px;
+        }
+
+        .dim-tag {
+            display: inline-flex;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: .65rem;
+            font-weight: 700;
+        }
+
+        .tag-low {
+            background: #fde7df;
+            color: var(--navy);
+        }
+        .tag-mid {
+            background: var(--pearl-soft);
+            color: var(--navy-soft);
+        }
+        .tag-high {
+            background: rgba(212, 175, 55, .15);
+            color: var(--gold);
+        }
+        .tag-veryhigh {
+            background: rgba(212, 175, 55, .25);
+            color: var(--navy);
+        }
+
+        /* ===== دکمه‌ها ===== */
+        .actions {
+            position: sticky;
+            bottom: 0;
+            padding-top: 14px;
+            margin-top: 16px;
+            background: linear-gradient(to top, rgba(255, 247, 244, .95) 60%, rgba(255, 247, 244, 0));
+            backdrop-filter: blur(12px);
+        }
+
+        .actions-inner {
+            background: #ffffff;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, .25);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .1);
+        }
+
+        button.primary {
+            border-radius: 999px;
+            border: none;
+            padding: 8px 20px;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+            color: var(--navy);
+            box-shadow: 0 12px 28px rgba(212, 175, 55, .45);
+            transition: .25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button.primary::after {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .6), transparent);
+            top: 0;
+            left: -120%;
+            transition: .6s;
+        }
+
+        button.primary:hover::after {
+            left: 120%;
+        }
+
+        button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, .6);
+        }
+
+        button.secondary {
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 55, .35);
+            padding: 8px 18px;
+            font-size: .88rem;
+            background: var(--pearl);
+            color: var(--navy);
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        button.secondary:hover {
+            background: var(--peach-soft);
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ===== باکس‌های پیام ===== */
+        .fallback-message {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 22px;
+            margin: 40px auto;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .fallback-message a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .result-id-box {
+            padding: 10px;
+            background: #f0fdf4;
+            border-radius: 14px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .result-id-label {
+            font-size: 0.8rem;
+            color: #166534;
+        }
+
+        .result-id-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #15803d;
+            letter-spacing: 1px;
+        }
+
+        .result-id-hint {
+            font-size: 0.65rem;
+            color: #4b5563;
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--text);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== انیمیشن‌ها ===== */
+        @keyframes codeGlow {
+            0%   { text-shadow: 0 0 8px rgba(212, 175, 55, .4); }
+            50%  { text-shadow: 0 0 20px rgba(212, 175, 55, .9), 0 0 35px rgba(212, 175, 55, .4); }
+            100% { text-shadow: 0 0 8px rgba(212, 175, 55, .4); }
+        }
+
+        @keyframes titleFloat {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-4px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* عناصر تزئینی پس‌زمینه */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 900px;
+            height: 900px;
+            background: radial-gradient(circle, rgba(212, 175, 55, .18), transparent 70%);
+            top: -300px;
+            left: -300px;
+            animation: auroraMove 18s linear infinite;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 210, 190, .25), transparent 70%);
+            bottom: -300px;
+            right: -300px;
+            animation: auroraMove2 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes auroraMove {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes auroraMove2 {
+            0%   { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-banner-wrapper {
+                width: 92%;
+                margin: 10px auto 20px;
+            }
+            .hero-banner {
+                height: 250px;
+            }
+            .container {
+                padding: 20px 12px 30px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .subtitle {
+                font-size: .8rem;
+                padding: 6px 12px;
+            }
+            .code {
+                font-size: 2rem;
+            }
+            .code-box {
+                padding: 20px 15px !important;
+            }
+            .section {
+                padding: 18px 15px !important;
+            }
+            .section-title {
+                font-size: .9rem;
+            }
+            .section-content p {
+                font-size: .82rem;
+            }
+            .actions-inner {
+                border-radius: 18px;
+                padding: 12px !important;
+            }
+            button.primary,
+            button.secondary {
+                width: 100%;
+                justify-content: center;
+                font-size: .8rem;
+                padding: 8px 16px;
+            }
+            .dim-card {
+                padding: 10px;
+            }
+            .dim-title {
+                font-size: .75rem;
+            }
+            .dim-score {
+                font-size: .7rem;
+            }
+            .lux-footer {
+                padding: 20px 10px 16px;
+                margin-top: 24px;
+            }
+            .trust-box {
+                width: 70px;
+                height: 70px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+                margin-bottom: 8px;
+            }
+            .footer-link {
+                font-size: 0.7rem;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 180px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            .code {
+                font-size: 1.6rem;
+            }
+            .code-box {
+                padding: 16px 12px !important;
+            }
+            .section {
+                padding: 14px 12px !important;
+            }
+            .actions-inner {
+                border-radius: 14px;
+                padding: 10px !important;
+            }
+            button.primary,
+            button.secondary {
+                font-size: .75rem;
+                padding: 6px 12px;
+            }
+            .lux-footer {
+                padding: 16px 8px 12px;
+                margin-top: 18px;
+            }
+            .trust-box {
+                width: 60px;
+                height: 60px;
+            }
+            .footer-title {
+                font-size: 0.7rem;
+            }
+            .trust-wrapper {
+                gap: 8px;
+            }
+            .footer-link {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .code-box {
+                padding: 30px 35px !important;
+            }
+            .section {
+                padding: 30px 35px !important;
+            }
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== بنر ===== -->
+    <div class="hero-banner-wrapper">
+        <img src="/img/personality/3.png" alt="نتیجه تست" class="hero-banner">
+    </div>
+
+    <!-- ===== محتوای اصلی ===== -->
+    <div class="content-wrapper">
+        <div class="container">
+            <header>
+                <h1>تحلیل شخصیت رابطه‌ای</h1>
+                <div class="subtitle">
+                    این گزارش خلاصه‌ای از الگوهای عاطفی، سبک دلبستگی و نوع حضور تو در رابطه است.
+                    سعی کن با کنجکاوی و بدون قضاوت باهاش روبه‌رو بشی.
+                </div>
+            </header>
+
+            <div id="mainContent"></div>
+
+            <div class="actions">
+                <div class="actions-inner d-flex flex-wrap justify-content-center gap-2 p-3">
+                    <button class="primary" type="button" onclick="location.href='/quiz/'">
+                        انجام دوباره تست
+                    </button>
+                    <button class="secondary" type="button" onclick="location.href='/couple/'">
+                        تحلیل زوجی (مقایسه با شریک عاطفی)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+</div>
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    /* ===== دریافت ID از پارامتر یا localStorage ===== */
+    const urlParams = new URLSearchParams(window.location.search);
+    let quizId = urlParams.get('id');
+
+    if (!quizId) {
+        quizId = localStorage.getItem('last_quiz_id');
+    }
+
+    if (!quizId) {
+        document.getElementById('mainContent').innerHTML = `
+            <div class="fallback-message">
+                <h3>نتیجه‌ای یافت نشد</h3>
+                <p>شما هنوز تست را کامل نکرده‌اید یا نتیجه ذخیره نشده است.</p>
+                <br>
+                <a href="/quiz/">رفتن به صفحه تست</a>
+            </div>
+        `;
+    } else {
+        fetch('/quiz/?action=get_result&id=' + quizId)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    startRendering(data.profile, quizId);
+                } else {
+                    document.getElementById('mainContent').innerHTML = `
+                        <div class="fallback-message">
+                            <h3>خطا در دریافت اطلاعات</h3>
+                            <p>${data.message || 'مشخص نیست'}</p>
+                            <br>
+                            <a href="/quiz/">رفتن به صفحه تست</a>
+                        </div>
+                    `;
+                }
+            })
+            .catch(err => {
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="fallback-message">
+                        <h3>خطای ارتباط با سرور</h3>
+                        <p>${err.message}</p>
+                        <br>
+                        <a href="/quiz/">رفتن به صفحه تست</a>
+                    </div>
+                `;
+            });
+    }
+
+    /* ===== رندر نتیجه ===== */
+    function startRendering(profile, resultId) {
+        const mainContent = document.getElementById('mainContent');
+
+        let html = `
+            <div class="code-box p-4 p-md-5 mb-4">
+                <div class="pill">
+                    <span class="pill-dot"></span>
+                    <span>کد شخصیت رابطه‌ای تو</span>
+                </div>
+                <div class="code" id="personCode">${profile.code || '—'}</div>
+                <div class="result-id-box my-3">
+                    <div class="result-id-label">🔑 کد ثبت نتیجه (برای تحلیل زوجی)</div>
+                    <div class="result-id-value" id="resultId">${resultId || 'نامشخص'}</div>
+                    <div class="result-id-hint">این کد را به شریک عاطفی‌تان بدهید تا در صفحه تحلیل زوجی وارد کند</div>
+                </div>
+                <div class="code-title" id="typeTitle">...</div>
+                <div class="code-desc" id="typeShortDesc">
+                    این کد خلاصه‌ای فشرده از الگوهای رابطه‌ای توست؛
+                    در ادامه، نسخه‌ی بلند و عمیقش رو می‌خونی.
+                </div>
+            </div>
+
+            <div class="section p-4 p-md-5 mb-4">
+                <div class="section-title">پروفایل عددی رابطه‌ای تو</div>
+                <div class="section-subtitle">
+                    نمره هر بُعد بین ۱ تا ۵ است. هرچه به ۵ نزدیک‌تر باشه، شدت یا حضور اون ویژگی در
+                    رابطه بیشتره (نه لزوماً بهتر یا بدتر).
+                </div>
+                <div class="row g-3" id="numericProfile"></div>
+            </div>
+
+            <div class="section p-4 p-md-5 mb-4">
+                <div class="section-title">تحلیل عمیق تیپ شخصیتی تو</div>
+                <div class="section-content" id="deepTypeAnalysis"></div>
+            </div>
+
+            <div id="analysis"></div>
+        `;
+
+        mainContent.innerHTML = html;
+
+        const typeTitleEl = document.getElementById("typeTitle");
+        const typeShortDescEl = document.getElementById("typeShortDesc");
+        const deepTypeAnalysisEl = document.getElementById("deepTypeAnalysis");
+        const numericProfileEl = document.getElementById("numericProfile");
+        const analysis = document.getElementById("analysis");
+
+        /* ===== توابع کمکی ===== */
+        function level(value) {
+            if (value == null || isNaN(value)) return "mid";
+            if (value <= 2.2) return "low";
+            if (value <= 3.2) return "mid";
+            if (value <= 4.1) return "high";
+            return "veryhigh";
+        }
+
+        function levelLabel(lvl) {
+            switch (lvl) {
+                case "low": return "کم";
+                case "mid": return "متوسط";
+                case "high": return "بالا";
+                case "veryhigh": return "خیلی بالا";
+                default: return "نامشخص";
+            }
+        }
+
+        function tagClass(lvl) {
+            return "dim-tag " + (lvl === "low" ? "tag-low" : lvl === "mid" ? "tag-mid" : lvl === "high" ? "tag-high" : "tag-veryhigh");
+        }
+
+        function fmt(v) {
+            if (v == null || isNaN(v)) return "—";
+            return v.toFixed(1);
+        }
+
+        const anx = profile.attachmentAnx;
+        const avd = profile.attachmentAvoid;
+        const attachmentAnxLvl = level(anx);
+        const attachmentAvoidLvl = level(avd);
+
+        const dims = [
+            {
+                key: "attachment",
+                title: "دلبستگی (اضطرابی / اجتنابی)",
+                scoreText: "اضطراب: " + (anx ? fmt(anx) : "—") + " | اجتناب: " + (avd ? fmt(avd) : "—"),
+                level: "mid",
+                extraLabel: "اضطراب: " + levelLabel(attachmentAnxLvl) + "، اجتناب: " + levelLabel(attachmentAvoidLvl),
+            },
+            { key: "intimacy", title: "صمیمیت و آسیب‌پذیری", score: profile.intimacyAvg, level: level(profile.intimacyAvg) },
+            { key: "conflict", title: "مدیریت تعارض", score: profile.conflictAvg, level: level(profile.conflictAvg) },
+            { key: "independence", title: "استقلال و مرزها", score: profile.autonomyAvg, level: level(profile.autonomyAvg) },
+            { key: "trust", title: "اعتماد و احساس امنیت", score: profile.loveAvg || 3, level: level(profile.loveAvg || 3) },
+            { key: "communication", title: "سبک ارتباطی", score: profile.communicationAvg, level: level(profile.communicationAvg) },
+            { key: "warmth", title: "گرمی و همدلی", score: profile.warmthAvg, level: level(profile.warmthAvg) },
+        ];
+
+        numericProfileEl.innerHTML = dims.map(d => {
+            const showScore = d.scoreText || (d.score != null ? "نمره: " + fmt(d.score) + " از ۵" : "نمره: —");
+            const lvl = d.level || (d.score != null ? level(d.score) : "mid");
+            const extra = d.extraLabel ? `<div class="dim-score">${d.extraLabel}</div>` : "";
+            return `
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="dim-card">
+                        <div class="dim-title">${d.title}</div>
+                        <div class="dim-score">${showScore}</div>
+                        ${extra}
+                        <span class="${tagClass(lvl)}">${levelLabel(lvl)}</span>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        /* ===== تیپ‌ها ===== */
+        function getTypeTexts(code) {
+            const texts = {
+                "S-A-C-I-T-I-C": {
+                    title: "الگوی نسبتاً ایمن با حساسیت‌های ظریف",
+                    short: "تو به‌طور کلی ظرفیت یک دلبستگی سالم و امن رو داری، ولی در لایه‌های زیرینت رگه‌هایی از اضطراب و نگرانی نسبت به از دست دادن رابطه دیده می‌شه.",
+                    long: `<p>تو از اون آدم‌هایی هستی که هم دلشون رابطه می‌خواد و هم معمولاً بلدند در عمل برای رابطه کاری کنند. ترکیب نمره‌هات نشون می‌ده که ریشه‌های یک دلبستگی نسبتاً ایمن در تو وجود داره؛ یعنی در عمیق‌ترین حالت، باور داری که رابطه می‌تونه جای امنی باشه، اما در کنارش یک حساسیت عاطفی هم هست که بعضی وقت‌ها به شکل نگرانی، فکر زیاد یا تفسیر کردن رفتار طرف مقابل خودش رو نشون می‌ده.</p>
+                    <p>در مدیریت تعارض، معمولاً به‌جای فرار یا انفجار، تمایل داری مکالمه و فهم متقابل رو تجربه کنی. این یعنی توانایی دو نگه‌داشتن خودت و رابطه رو با هم داری.</p>
+                    <p>برای رشد، دو محور کلیدی برای تو مهم‌اند: مراقبت از حساسیت‌های اضطرابی‌ات، و یادگیری درخواست مستقیم به‌جای حدس زدن ذهن طرف مقابل.</p>`
+                },
+                "A-AV-AE-IN-TR-CM": {
+                    title: "الگوی اضطرابی–اجتنابی پیچیده",
+                    short: "در عمق وجودت هم نیاز شدید به نزدیکی هست، هم ترس عمیق از بلعیده شدن یا آسیب دیدن؛ همین دوگانگی می‌تونه رابطه رو برایت میدان مین کنه.",
+                    long: `<p>ترکیب نمره‌هایت نشان می‌دهد با یک الگوی دلبستگی پیچیده طرف هستیم: هم‌زمان هم رگه‌های قوی اضطراب دلبستگی دیده می‌شود، هم گرایش به اجتناب و دور شدن. این یعنی بخش‌هایی از تو شدیداً نیاز به دیده شدن و اطمینان گرفتن دارند، و بخش‌های دیگری به همان شدت از نزدیک شدن و وابسته شدن می‌ترسند.</p>
+                    <p>در عمل، این الگو می‌تواند به شکل چرخه‌های نزدیک شدن – دور شدن خودش را نشان بدهد. مسیر رشد برای تو، کار کردن با «دو قطب» است: آشنا شدن با بخش مضطربت و بخش اجتنابی‌ات.</p>`
+                },
+                "SEC-INT-BAL-AUT-OPN": {
+                    title: "الگوی ایمن، صمیمی و متعادل",
+                    short: "نمره‌هایت نشان می‌دهد ظرفیت بالایی برای رابطه‌ای سالم، صمیمی و در عین حال مستقل داری؛ چیزی شبیه یک «بیس‌لاین امن».",
+                    long: `<p>پروفایل تو تصویر کسی را نشان می‌دهد که به‌طور کلی الگوی دلبستگی نسبتاً ایمن دارد؛ یعنی می‌تواند هم به دیگری نزدیک شود و هم در صورت نیاز، روی پای خودش بایستد. برای تو رابطه بیشتر یک فضای رشد، همراهی و تبادل است تا میدان جنگ یا صحنه‌ی اثبات ارزشمندی.</p>
+                    <p>در صمیمیت عاطفی، به احتمال زیاد از گفتگوهای عمیق استقبال می‌کنی. در مدیریت تعارض، نمره‌ها نشان می‌دهند که تمایل داری به‌جای برد/باخت، دنبال فهم متقابل باشی.</p>
+                    <p>مسیر رشد برای تو کمتر شبیه «درمان یک زخم عمیق» است و بیشتر شبیه جلا دادن یک الماس نیمه‌صیقل‌خورده.</p>`
+                },
+                "ANX-HGH-VUL-DEP-LOWTR": {
+                    title: "الگوی اضطرابی، آسیب‌پذیر و وابسته",
+                    short: "نیاز عمیق به نزدیکی و ترس از رها شدن در پروفایل تو خیلی پررنگ است؛ انگار رابطه برایت هم پناه است هم منبع اضطراب.",
+                    long: `<p>نمره‌های تو نشان می‌دهد که سیستم دلبستگی‌ات بسیار حساس به نشانه‌های رد شدن، طرد و فاصله گرفتن است. وقتی در رابطه احساس ناامنی می‌کنی، احتمالاً موجی از فکرها و احساس‌ها سراغت می‌آیند.</p>
+                    <p>در صمیمیت عاطفی، تو ظرفیت بالایی برای آسیب‌پذیر بودن داری. اگر احساس امنیت کنی، ممکن است خیلی صادقانه از ترس‌ها، نیازها و زخم‌های قدیمی‌ات حرف بزنی.</p>
+                    <p>مسیر رشد برای تو، به‌شدت به دو چیز گره خورده است: تنظیم هیجان، و ساختن منبع‌های متعدد ارزشمندی.</p>`
+                },
+                "AVA-IND-SOL-DEF-RES": {
+                    title: "الگوی اجتنابی–مستقل با مرزهای قوی",
+                    short: "استقلال و حفظ مرزها برایت بسیار مهم است؛ نزدیکی عاطفی عمیق ممکن است برایت هم جذاب و هم تهدیدکننده باشد.",
+                    long: `<p>پروفایل تو نشان می‌دهد که استقلال، خودمختاری و کنترل فضای شخصی برای تو ارزش خیلی بالایی دارد. در عین حال، نمره‌های دلبستگی اجتنابی نشان می‌دهند که نزدیکی عاطفی بیش از حد، می‌تواند سیستم‌ات را وارد حالت هشدار کند.</p>
+                    <p>مسیر رشد برای تو، بیش از هرچیز یعنی پیدا کردن نقطه‌ای که هم استقلالت حفظ شود، هم اجازه‌ی دیده شدن بدهی.</p>`
+                },
+                "COM-HGH-MIS-CLO-LOWINT": {
+                    title: "ارتباط‌جو، اما گاهی ناخوانده و نادیده گرفته‌شده",
+                    short: "تو ذاتاً میل به حرف زدن و توضیح دادن داری، اما تجربه «درک نشدن» یا «به‌جدا حرف زدن» ممکن است برایت آشنا باشد.",
+                    long: `<p>نمره‌های تو نشان می‌دهد که تمایل و ظرفیت قابل‌توجهی برای ارتباط و حرف زدن داری. احتمالاً از آن آدم‌هایی هستی که وقتی مشکلی پیش می‌آید، ذهنشان پر از تحلیل، توضیح و تلاش برای فهمیدن می‌شود.</p>
+                    <p>مسیر رشد برای تو یعنی تبدیل کردن مهارت ارتباطی‌ات به ابزار ساختن صمیمیت واقعی، نه فقط مدیریت موقعیت.</p>`
+                },
+                "BAL-NEG-COM-SEC-THR": {
+                    title: "متعادل، رشدجو و در حال شکوفه دادن",
+                    short: "در اکثر ابعاد تصویری متعادل داری؛ چالش اصلی تو نه «خرابی کلی»، بلکه کار کردن روی گوشه‌های ظریف‌تر رابطه است.",
+                    long: `<p>پروفایل تو بیش از هر چیز تصویر یک الگوی نسبتاً متعادل است: نه افراط شدید در اضطراب و اجتناب، نه قطع کامل ارتباط با احساسات. در بسیاری از ابعاد، نمره‌هایت در محدوده‌ی «متوسط تا خوب» قرار دارند.</p>
+                    <p>مسیر رشد برای تو کمتر شبیه «درمان یک زخم عمیق» است و بیشتر شبیه جلا دادن یک الماس نیمه‌صیقل‌خورده.</p>`
+                }
+            };
+            return texts[code] || texts["BAL-NEG-COM-SEC-THR"];
+        }
+
+        const typeTexts = getTypeTexts(profile.code || "BAL-NEG-COM-SEC-THR");
+        typeTitleEl.textContent = typeTexts.title;
+        typeShortDescEl.textContent = typeTexts.short;
+        deepTypeAnalysisEl.innerHTML = typeTexts.long;
+
+        /* ===== بخش‌های تحلیلی ===== */
+        function section(title, htmlText) {
+            return `<div class="section p-4 p-md-5 mb-4"><div class="section-title">${title}</div><div class="section-content">${htmlText}</div></div>`;
+        }
+
+        function attachmentText() {
+            return `<p>الگوی دلبستگی تو با نمره اضطراب ${fmt(anx)} و اجتناب ${fmt(avd)} نشان‌دهنده ${attachmentAnxLvl === 'high' ? 'اضطراب بالا' : 'اضطراب متوسط'} و ${attachmentAvoidLvl === 'high' ? 'اجتناب بالا' : 'اجتناب متوسط'} است.</p>`;
+        }
+
+        function intimacyText() {
+            const lvl = level(profile.intimacyAvg);
+            return `<p>نمره صمیمیت عاطفی: ${fmt(profile.intimacyAvg)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'ظرفیت بالایی برای نزدیکی عاطفی داری.' : lvl === 'low' ? 'نزدیک شدن عاطفی عمیق برایت چالش‌برانگیز است.' : 'در صمیمیت عاطفی عملکرد متوسطی داری.'}</p>`;
+        }
+
+        function conflictText() {
+            const lvl = level(profile.conflictAvg);
+            return `<p>نمره مدیریت تعارض: ${fmt(profile.conflictAvg)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'توانایی خوبی در گفتگوهای سخت داری.' : lvl === 'low' ? 'تمایل به اجتناب از تعارض داری.' : 'در تعارض‌ها عملکرد متوسطی داری.'}</p>`;
+        }
+
+        function warmthText() {
+            const lvl = level(profile.warmthAvg);
+            return `<p>نمره گرمی و همدلی: ${fmt(profile.warmthAvg)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'گرمی و مهربانی جزء نقاط قوت توست.' : lvl === 'low' ? 'در ابراز گرمی محتاط‌تری.' : 'سطح گرمی تو در حد متوسط است.'}</p>`;
+        }
+
+        function communicationText() {
+            const lvl = level(profile.communicationAvg);
+            return `<p>نمره سبک ارتباطی: ${fmt(profile.communicationAvg)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'توانایی خوبی در بیان احساسات و نیازها داری.' : lvl === 'low' ? 'در بیان احساسات ممکن است سکوت را ترجیح بدهی.' : 'سبک ارتباطی تو در نوسان است.'}</p>`;
+        }
+
+        function loveText() {
+            const lvl = level(profile.loveAvg || 3);
+            return `<p>نمره نگاه به عشق: ${fmt(profile.loveAvg || 3)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'عشق برایت مفهومی عمیق و ارزشمند است.' : lvl === 'low' ? 'نگاهت به عشق محتاطانه است.' : 'نگاه واقع‌بینانه‌ای به عشق داری.'}</p>`;
+        }
+
+        function autonomyText() {
+            const lvl = level(profile.autonomyAvg);
+            return `<p>نمره استقلال فردی: ${fmt(profile.autonomyAvg)} (${levelLabel(lvl)}). ${lvl === 'high' || lvl === 'veryhigh' ? 'استقلال برایت ارزش بالایی دارد.' : lvl === 'low' ? 'ممکن است خودت را بیش از حد با رابطه تعریف کنی.' : 'تعادل نسبی بین استقلال و نزدیکی داری.'}</p>`;
+        }
+
+        analysis.innerHTML =
+            section("الگوی دلبستگی", attachmentText()) +
+            section("صمیمیت عاطفی", intimacyText()) +
+            section("مدیریت تعارض", conflictText()) +
+            section("گرمی و همدلی", warmthText()) +
+            section("سبک ارتباط", communicationText()) +
+            section("نگاه به عشق", loveText()) +
+            section("استقلال فردی", autonomyText());
+    }
+</script>
+
+</body>
+</html>

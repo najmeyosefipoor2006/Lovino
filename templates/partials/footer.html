@@ -1,0 +1,272 @@
+
+<footer class="lux-footer text-center position-relative overflow-hidden">
+    <div class="footer-gold-line"></div>
+    <div class="container position-relative z-2">
+        <h4 class="footer-title mb-2">قدم‌به‌قدم با شما تا رسیدن به رویاها✨</h4>
+        <a href="{{ lovino_site_url }}/about/" class="footer-link">درباره ما</a>
+        <div class="d-flex justify-content-center align-items-center mt-3 trust-wrapper">
+            <div class="trust-box">
+                <img src="{{ lovino_site_url }}/img/logo.png" alt="نماد">
+            </div>
+            <div class="trust-box">
+                <img src="{{ lovino_site_url }}/img/namad1.png" alt="نماد">
+            </div>
+            <div class="trust-box">
+                <img src="{{ lovino_site_url }}/img/namad2.png" alt="نماد">
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    /* ===== فونت وزیر (محلی) ===== */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('{{ lovino_font_url|default:'/fonts' }}/Vazirmatn-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+    }
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('{{ lovino_font_url|default:'/fonts' }}/Vazirmatn-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+    }
+
+    /* ===== اعمال فونت ===== */
+    * {
+        font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+    }
+
+    /* ===== استایل‌های فوتر ===== */
+    .lux-footer {
+        position: relative;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(230, 179, 30, 0.4);
+        padding: 30px 0 25px;
+        overflow: hidden;
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    /* نور متحرک روی فوتر */
+    .lux-footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -40%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(230, 179, 30, 0.35), transparent);
+        filter: blur(40px);
+        animation: footerLight 8s linear infinite;
+    }
+
+    @keyframes footerLight {
+        0%   { left: -40%; }
+        100% { left: 140%; }
+    }
+
+    /* خط طلایی بالای فوتر */
+    .footer-gold-line {
+        position: absolute;
+        top: 0;
+        left: -30%;
+        width: 30%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        animation: goldLineMove 6s linear infinite;
+    }
+
+    @keyframes goldLineMove {
+        0%   { left: -30%; }
+        100% { left: 130%; }
+    }
+
+    /* لینک‌های فوتر */
+    .footer-link {
+        color: #5b4037;
+        font-weight: bold;
+        text-decoration: none;
+        position: relative;
+        transition: 0.3s;
+        display: inline-block;
+        font-size: 0.9rem;
+    }
+
+    .footer-link::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background: #D4AF37;
+        transition: 0.4s;
+    }
+
+    .footer-link:hover::after {
+        width: 100%;
+    }
+
+    .footer-link:hover {
+        color: #5b4037;
+    }
+
+    /* باکس‌های نماد اعتماد */
+    .trust-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .trust-box {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    /* افکت شاین روی باکس */
+    .trust-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.6),
+            rgba(212, 175, 55, 0.3),
+            rgba(255, 255, 255, 0.6),
+            transparent
+        );
+        transition: left 0.6s ease;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .trust-box:hover::before {
+        left: 100%;
+    }
+
+    .trust-box:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow:
+            0 15px 30px rgba(212, 175, 55, 0.25),
+            0 0 0 0.5px rgba(212, 175, 55, 0.4),
+            0 0 15px rgba(212, 175, 55, 0.3);
+        background: linear-gradient(145deg, #fff, #fef5e8);
+    }
+
+    .trust-box:hover img {
+        filter: brightness(1.05) contrast(1.05);
+        transform: scale(1.02);
+        transition: all 0.4s ease;
+    }
+
+    .trust-box img {
+        transition: all 0.4s ease;
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    /* افکت شاین دوم */
+    .trust-box::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 40%;
+        height: 200%;
+        background: linear-gradient(
+            120deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            rgba(212, 175, 55, 0.2),
+            transparent
+        );
+        transform: rotate(25deg);
+        transition: all 0.5s ease;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .trust-box:hover::after {
+        opacity: 1;
+        left: 130%;
+        transition: all 0.7s ease;
+    }
+
+    .footer-title {
+        color: #5b4037;
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 1rem;
+    }
+
+    /* ===== ریسپانسیو ===== */
+    @media (max-width: 768px) {
+        .lux-footer {
+            padding: 25px 10px 20px;
+            margin-top: 20px;
+        }
+        .footer-title {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .footer-link {
+            font-size: 0.8rem;
+        }
+        .trust-wrapper {
+            gap: 12px;
+        }
+        .trust-box {
+            width: 85px;
+            height: 85px;
+        }
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.03);
+        }
+    }
+
+    @media (max-width: 480px) {
+        .lux-footer {
+            padding: 20px 10px 15px;
+            margin-top: 15px;
+        }
+        .footer-title {
+            font-size: 0.8rem;
+        }
+        .trust-box {
+            width: 75px;
+            height: 75px;
+        }
+        .trust-wrapper {
+            gap: 10px;
+        }
+        .footer-link {
+            font-size: 0.7rem;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .lux-footer {
+            padding: 30px 0 25px;
+        }
+    }
+</style>

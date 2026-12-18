@@ -1,0 +1,633 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراکز مشاوره | دنیای آرامش</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --navy: #10375C;
+            --gold: #E6B31E;
+        }
+
+        body {
+            background: linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+            display: block;
+        }
+
+        /* ===== کانتینر اصلی ===== */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding-bottom: 20px;
+        }
+
+        /* ===== بخش معرفی ===== */
+        .intro-section {
+            text-align: center;
+            margin: 60px auto 50px;
+            max-width: 800px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .intro-section h1 {
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(90deg, #10375C, #E6B31E, #10375C);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 6s linear infinite;
+        }
+
+        .intro-section h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLine 3s infinite linear;
+        }
+
+        @keyframes goldLine {
+            0%   { width: 60px; opacity: .5; }
+            50%  { width: 140px; opacity: 1; }
+            100% { width: 60px; opacity: .5; }
+        }
+
+        @keyframes titleShine {
+            0%   { background-position: 0%; }
+            100% { background-position: 200%; }
+        }
+
+        .intro-section p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 2;
+        }
+
+        /* ===== کارت‌ها ===== */
+        .center-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .55));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(230, 179, 30, 0.25);
+            border-radius: 25px;
+            padding: 20px 15px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease backwards, floating 6s ease-in-out infinite;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .center-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(230, 179, 30, 0.2);
+            border-color: var(--gold);
+        }
+
+        /* کارت‌های NotFound */
+        .center-card-notfound {
+            cursor: pointer;
+            opacity: 0.85;
+        }
+
+        .center-card-notfound:hover {
+            transform: translateY(-10px) scale(1.02) !important;
+            border-color: #e74c3c !important;
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2) !important;
+        }
+
+        /* ===== شماره کارت ===== */
+        .card-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: var(--navy);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+            transition: .4s;
+        }
+
+        .center-card:hover .card-number,
+        .center-card-notfound:hover .card-number {
+            background: var(--gold);
+            color: var(--navy);
+            box-shadow: 0 0 10px rgba(230, 179, 30, .7), 0 0 20px rgba(230, 179, 30, .5);
+        }
+
+        /* ===== تصویر ===== */
+        .img-container {
+            width: 100%;
+            height: 110px;
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 3px solid white;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .img-container::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 100px;
+            border: 2px solid rgba(230, 179, 30, .4);
+            opacity: 0;
+            animation: pulseGold 2.5s infinite;
+        }
+
+        .center-card:hover .img-container::after {
+            opacity: 1;
+        }
+
+        @keyframes pulseGold {
+            0%   { transform: scale(1); opacity: .5; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .center-card:hover img {
+            transform: scale(1.2);
+        }
+
+        .center-name {
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 5px;
+            display: block;
+            line-height: 1.6;
+        }
+
+        /* ===== افکت شاین روی کارت ===== */
+        .center-card::before {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(230, 179, 30, .25), transparent 70%);
+            top: -120px;
+            left: -120px;
+            opacity: 0;
+            transition: .6s;
+        }
+
+        .center-card:hover::before {
+            opacity: .9;
+            transform: rotate(180deg);
+        }
+
+        .center-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .6), transparent);
+            transform: skewX(-25deg);
+            transition: .7s;
+        }
+
+        .center-card:hover::after {
+            left: 140%;
+        }
+
+        /* ===== انیمیشن‌ها ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floating {
+            0%   { transform: translateY(0px); }
+            50%  { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ===== پس‌زمینه حباب ===== */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--navy);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.3), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.25), 0 0 0 0.5px rgba(212, 175, 55, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), rgba(212, 175, 55, 0.2), transparent);
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .intro-section {
+                margin: 35px auto 30px;
+            }
+            .intro-section h1 {
+                font-size: 1.6rem;
+            }
+            .intro-section p {
+                font-size: 0.9rem;
+                line-height: 1.9;
+            }
+            .img-container {
+                height: 85px;
+            }
+            .center-name {
+                font-size: 0.85rem;
+            }
+            .center-card {
+                padding: 14px 10px;
+                border-radius: 20px;
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .lux-footer {
+                padding: 25px 0 20px;
+                margin-top: 20px;
+            }
+            .footer-title {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: 0.8rem;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .intro-section h1 {
+                font-size: 1.3rem;
+            }
+            .intro-section p {
+                font-size: 0.85rem;
+                line-height: 1.8;
+            }
+            .img-container {
+                height: 70px;
+            }
+            .center-name {
+                font-size: 0.75rem;
+            }
+            .center-card {
+                padding: 10px 8px;
+                border-radius: 16px;
+            }
+            .card-number {
+                width: 22px;
+                height: 22px;
+                font-size: 9px;
+                top: 6px;
+                right: 8px;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 0 15px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+
+            <!-- ===== هدر مشترک ===== -->
+            {% include "partials/header.html" %}
+
+            <!-- ===== پس‌زمینه حباب ===== -->
+            <canvas id="bg-canvas"></canvas>
+
+            <div class="container">
+
+                <!-- ===== معرفی ===== -->
+                <div class="intro-section">
+                    <h1>مراکز مشاوره برتر</h1>
+                    <p>
+                        مشاوره، هنر دوباره دیدن یکدیگر است. وقتی درگیر روزمرگی می‌شویم، گاهی فراموش می‌کنیم که طرف مقابلمان همان کسی‌ست که روزی انتخابش کردیم. مشاوره به ما یادآوری می‌کند که پشت هر رفتار، یک نیاز پنهان است؛ پشت هر سکوت، یک فریاد؛ و پشت هر فاصله، یک دلِ بی‌صدا که آرزوی نزدیکی دارد. با مشاوره، دوباره همدیگر را می‌شنویم، نه فقط می‌شنویم؛ درک می‌کنیم، نه فقط نگاه می‌کنیم.
+                    </p>
+                </div>
+
+                <!-- ===== کارت‌ها ===== -->
+                <div class="row g-3 g-md-4 justify-content-center">
+                    {% for center in centers %}
+                        <div class="col-6 col-md-4 col-lg-3 col-xl-2-4 d-flex">
+                            <a href="{{ center.link }}" class="{{ center.cardClass }} w-100" style="animation-delay: {{ center.delay }}s">
+                                <div class="card-number">{{ center.number }}</div>
+                                <div class="img-container">
+                                    <img src="{{ center.image }}" alt="{{ center.name }}">
+                                </div>
+                                <span class="center-name">{{ center.name }}</span>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div style="height: 40px;"></div>
+            </div>
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== حباب‌های پس‌زمینه ===== */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        let bubbles = [];
+        for (let i = 0; i < 50; i++) {
+            bubbles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 5 + 2,
+                v: Math.random() * 0.5 + 0.1,
+                o: Math.random() * 0.4
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            bubbles.forEach(b => {
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(230, 179, 30, ${b.o})`;
+                ctx.fill();
+                b.y -= b.v;
+                if (b.y < -10) b.y = canvas.height + 10;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        /* ===== افکت سه‌بعدی کارت‌ها ===== */
+        const cards = document.querySelectorAll(".center-card, .center-card-notfound");
+        cards.forEach(card => {
+            card.addEventListener("mousemove", e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 12;
+                const rotateY = (centerX - x) / 12;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "";
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1137 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسویه حساب | Lovino</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== متغیرها و ریست ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #e8ca6a;
+            --gold-dark: #b8962f;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --text: #4a3528;
+            --text-light: #7a6558;
+            --text-muted: #a89386;
+            --shadow-sm: 0 4px 20px rgba(74, 53, 40, 0.06);
+            --shadow-md: 0 12px 40px rgba(74, 53, 40, 0.08);
+            --shadow-gold: 0 15px 40px rgba(212, 175, 55, 0.20);
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg-main:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fdf6f2 0%, #f8ede8 40%, #f5e6df 100%);
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .content-wrapper {
+            flex: 1;
+            padding: 30px 0 60px;
+        }
+
+        /* ===== انیمیشن‌ها ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes modalSlideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        .animate-fade-up { animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+        .animate-fade-left { animation: fadeInLeft 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+        .animate-fade-right { animation: fadeInRight 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* ===== مسیر راهنما ===== */
+        .breadcrumb-custom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #7b6156;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb-custom a {
+            color: #7b6156;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .breadcrumb-custom a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .breadcrumb-custom a:hover::after { width: 100%; }
+        .breadcrumb-custom a:hover { color: #D4AF37; }
+        .breadcrumb-custom .separator { color: #ccc; }
+        .breadcrumb-custom .current { color: #D4AF37; font-weight: 700; }
+
+        /* ===== هدر صفحه ===== */
+        .checkout-header {
+            text-align: center;
+            padding: 20px 0 30px;
+        }
+        .checkout-header .checkout-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        .checkout-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #4a3528;
+            position: relative;
+            display: inline-block;
+        }
+        .checkout-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        .checkout-header p {
+            color: #7b6156;
+            margin-top: 14px;
+            font-size: 1rem;
+        }
+
+        /* ===== فرم تسویه حساب ===== */
+        .checkout-form {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px 30px;
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+        .checkout-form:hover {
+            border-color: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+        .checkout-form .form-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #4a3528;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkout-form .form-title .icon-gold { color: #D4AF37; }
+        .checkout-form .form-group { margin-bottom: 18px; }
+        .checkout-form .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #4a3528;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .checkout-form .form-group label .required { color: #e74c3c; margin-right: 4px; }
+        .checkout-form .form-group input,
+        .checkout-form .form-group select,
+        .checkout-form .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid rgba(212, 175, 55, 0.10);
+            background: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            color: #4a3528;
+        }
+        .checkout-form .form-group input.error,
+        .checkout-form .form-group select.error,
+        .checkout-form .form-group textarea.error {
+            border-color: #e74c3c;
+            animation: shake 0.5s ease;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.08);
+        }
+        .checkout-form .form-group input:focus,
+        .checkout-form .form-group select:focus,
+        .checkout-form .form-group textarea:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08);
+            transform: translateY(-2px);
+        }
+        .checkout-form .form-group textarea { min-height: 80px; resize: vertical; }
+        .checkout-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
+        }
+        .error-message.show { display: block; }
+
+        /* ===== خلاصه سفارش ===== */
+        .order-summary {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 28px 30px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 120px;
+            transition: all 0.3s ease;
+        }
+        .order-summary:hover {
+            border-color: rgba(212, 175, 55, 0.12);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+        }
+        .order-summary .summary-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #4a3528;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .order-summary .summary-title .icon-gold { color: #D4AF37; }
+        .order-summary .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.04);
+            font-size: 0.9rem;
+            color: #4a3528;
+        }
+        .order-summary .summary-item:last-child { border-bottom: none; }
+        .order-summary .summary-item .item-name { font-weight: 500; }
+        .order-summary .summary-item .item-price { font-weight: 600; color: #D4AF37; }
+        .order-summary .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            color: #7b6156;
+        }
+        .order-summary .summary-row .label { font-weight: 500; }
+        .order-summary .summary-row .value { font-weight: 600; color: #4a3528; }
+        .order-summary .summary-row.total {
+            border-top: 2px solid rgba(212, 175, 55, 0.12);
+            padding-top: 16px;
+            margin-top: 6px;
+            font-size: 1.2rem;
+        }
+        .order-summary .summary-row.total .label { font-weight: 800; color: #4a3528; }
+        .order-summary .summary-row.total .value {
+            font-weight: 900;
+            color: #D4AF37;
+            font-size: 1.4rem;
+        }
+        .order-summary .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #D4AF37, #e8ca6a);
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+            margin-top: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .order-summary .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(25deg);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        .order-summary .btn-submit:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(212, 175, 55, 0.35);
+        }
+        .order-summary .btn-submit:active { transform: scale(0.96); }
+        .order-summary .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .order-summary .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 12px;
+            color: #7b6156;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .order-summary .btn-back:hover { color: #D4AF37; }
+
+        /* ===== مودال‌ها ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            animation: modalFadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 35px 30px;
+            text-align: center;
+            animation: modalSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .modal-box.error::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #e74c3c, #c0392b, #e74c3c);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+        .modal-box .modal-icon { font-size: 4rem; display: block; margin-bottom: 12px; }
+        .modal-box .modal-icon.error-icon { animation: shake 0.6s ease; }
+        .modal-box h3 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        .modal-box h3.error-title { color: #e74c3c; }
+        .modal-box p {
+            color: #7b6156;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .modal-box .btn-modal-close {
+            padding: 12px 34px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #D4AF37, #e8ca6a);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+        }
+        .modal-box .btn-modal-close:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.35);
+        }
+        .modal-box .btn-modal-close.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 8px 24px rgba(231, 76, 60, 0.25);
+        }
+        .modal-box .btn-modal-close.danger:hover {
+            box-shadow: 0 12px 32px rgba(231, 76, 60, 0.35);
+        }
+
+        /* ===== مودال تایید ===== */
+        .confirm-modal .modal-box {
+            border-top: 4px solid #D4AF37;
+        }
+        .confirm-modal .modal-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .confirm-modal .modal-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #4a3528;
+            margin-bottom: 8px;
+        }
+        .confirm-modal .modal-desc {
+            color: #7b6156;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .confirm-modal .modal-desc .highlight {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .confirm-modal .btn-row-confirm {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .confirm-modal .btn-row-confirm .btn-no {
+            flex: 1;
+            padding: 12px;
+            border-radius: 50px;
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            background: transparent;
+            color: #e74c3c;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .confirm-modal .btn-row-confirm .btn-no:hover {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+        }
+        .confirm-modal .btn-row-confirm .btn-yes {
+            flex: 2;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.2);
+        }
+        .confirm-modal .btn-row-confirm .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        }
+        .confirm-modal .btn-row-confirm .btn-yes:active { transform: scale(0.95); }
+
+        /* ===== مودال پرداخت ===== */
+        .payment-modal .form-group {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .payment-modal .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #4a3528;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .payment-modal .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 2px solid rgba(212, 175, 55, 0.10);
+            background: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            color: #4a3528;
+            direction: ltr;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .payment-modal .form-group input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08);
+        }
+        .payment-modal .form-group input.error {
+            border-color: #e74c3c !important;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.08) !important;
+        }
+        .payment-modal .form-group input.success {
+            border-color: #27ae60 !important;
+            box-shadow: 0 0 0 4px rgba(39, 174, 96, 0.08) !important;
+        }
+        .payment-modal .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .payment-modal .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .payment-modal .btn-row .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border-radius: 50px;
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            background: transparent;
+            color: #4a3528;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-modal .btn-row .btn-cancel:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+        }
+        .payment-modal .btn-row .btn-pay {
+            flex: 2;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, #D4AF37, #e8ca6a);
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .payment-modal .btn-row .btn-pay::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(25deg);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        .payment-modal .btn-row .btn-pay:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+        }
+        .payment-modal .btn-row .btn-pay:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        .payment-modal .secure-text {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #7b6156;
+        }
+        .payment-modal .secure-text .icon-gold { color: #D4AF37; }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+        @keyframes footerLight {
+            0% { left: -40%; }
+            100% { left: 140%; }
+        }
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+        @keyframes goldLineMove {
+            0% { left: -30%; }
+            100% { left: 130%; }
+        }
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+        .footer-link:hover::after { width: 100%; }
+        .footer-link:hover { color: var(--text); }
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .trust-box:hover::before { left: 100%; }
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 992px) {
+            .order-summary { position: static; margin-top: 30px; }
+            .checkout-form .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .checkout-header h1 { font-size: 1.8rem; }
+            .checkout-header .checkout-icon { font-size: 2.8rem; }
+            .checkout-form { padding: 25px 18px; }
+            .checkout-form .form-title { font-size: 1.1rem; }
+            .order-summary { padding: 20px; }
+            .order-summary .summary-row.total .value { font-size: 1.2rem; }
+            .breadcrumb-custom { font-size: 0.8rem; }
+            .modal-box { padding: 30px 20px; }
+            .payment-modal .form-row { grid-template-columns: 1fr; }
+            .payment-modal .btn-row { flex-direction: column; }
+            .payment-modal .btn-row .btn-cancel,
+            .payment-modal .btn-row .btn-pay { width: 100%; }
+            .confirm-modal .btn-row-confirm { flex-direction: column; }
+            .confirm-modal .btn-row-confirm .btn-no,
+            .confirm-modal .btn-row-confirm .btn-yes { width: 100%; }
+            .lux-footer { padding: 20px 10px 16px; margin-top: 24px; }
+            .trust-box { width: 70px; height: 70px; }
+            .footer-title { font-size: 0.8rem; margin-bottom: 8px; }
+            .footer-link { font-size: 0.7rem; }
+            .trust-wrapper { gap: 10px; }
+        }
+        @media (max-width: 576px) {
+            .checkout-header h1 { font-size: 1.4rem; }
+            .checkout-header .checkout-icon { font-size: 2.5rem; }
+            .checkout-header p { font-size: 0.9rem; }
+            .checkout-form { padding: 18px 14px; border-radius: 18px; }
+            .checkout-form .form-title { font-size: 1rem; }
+            .checkout-form .form-group label { font-size: 0.85rem; }
+            .checkout-form .form-group input,
+            .checkout-form .form-group select,
+            .checkout-form .form-group textarea { font-size: 0.85rem; padding: 10px 14px; }
+            .checkout-form .form-row { gap: 12px; }
+            .order-summary { padding: 16px; border-radius: 16px; }
+            .order-summary .summary-title { font-size: 1rem; }
+            .order-summary .summary-row { font-size: 0.85rem; padding: 8px 0; }
+            .order-summary .summary-row.total .value { font-size: 1.1rem; }
+            .order-summary .btn-submit { font-size: 0.95rem; padding: 14px; }
+            .order-summary .btn-back { font-size: 0.85rem; }
+            .breadcrumb-custom { font-size: 0.7rem; gap: 4px; }
+            .modal-box { padding: 25px 16px; }
+            .modal-box .modal-icon { font-size: 3rem; }
+            .modal-box h3 { font-size: 1.1rem; }
+            .modal-box p { font-size: 0.9rem; }
+            .payment-modal .form-group input { font-size: 0.85rem; padding: 10px 12px; }
+            .confirm-modal .modal-title { font-size: 1.1rem; }
+            .confirm-modal .modal-desc { font-size: 0.85rem; }
+            .lux-footer { padding: 16px 8px 12px; margin-top: 18px; }
+            .trust-box { width: 60px; height: 60px; }
+            .footer-title { font-size: 0.7rem; }
+            .trust-wrapper { gap: 8px; }
+            .footer-link { font-size: 0.65rem; }
+        }
+        @media (min-width: 769px) {
+            .lux-footer { padding: 30px 0 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== مودال خطا ===== -->
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal-box error">
+            <span class="modal-icon error-icon">⚠️</span>
+            <h3 class="error-title">خطا در ثبت سفارش</h3>
+            <p id="errorMessage">لطفاً همه فیلدهای الزامی را پر کنید.</p>
+            <div class="modal-actions">
+                <button class="btn-modal-close danger" onclick="closeErrorModal()">
+                    ✕ متوجه شدم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== مودال تایید سفارش ===== -->
+    <div class="modal-overlay confirm-modal" id="confirmModal">
+        <div class="modal-box">
+            <span class="modal-icon">💳</span>
+            <h3 class="modal-title">تایید سفارش</h3>
+            <p class="modal-desc">
+                آیا ثبت سفارش به مبلغ
+                <span class="highlight">{{ totalPrice }} تومان</span>
+                مطمئن هستید؟
+            </p>
+            <div class="btn-row-confirm">
+                <button class="btn-no" onclick="cancelPayment()">
+                    ✕ خیر، انصراف
+                </button>
+                <button class="btn-yes" onclick="confirmPayment()">
+                    ✓ بله، ثبت سفارش
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <form id="orderSubmitForm" method="post" action="/shop/success/" hidden>
+        {% csrf_token %}
+        <input name="firstName"><input name="lastName"><input name="phone">
+        <input name="address"><input name="city"><input name="postalCode">
+    </form>
+    <!-- ===== محتوای اصلی ===== -->
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="container">
+
+                <!-- مسیر راهنما -->
+                <div class="breadcrumb-custom animate-fade-up">
+                    <a href="/">🏠 خانه</a>
+                    <span class="separator">›</span>
+                    <a href="/dress/">فروشگاه</a>
+                    <span class="separator">›</span>
+                    <a href="/shop/">سبد خرید</a>
+                    <span class="separator">›</span>
+                    <span class="current">تسویه حساب</span>
+                </div>
+
+                <!-- هدر صفحه -->
+                <div class="checkout-header animate-fade-up delay-1">
+                    <span class="checkout-icon">💳</span>
+                    <h1>تسویه حساب</h1>
+                    <p>اطلاعات ارسال را وارد کنید؛ پرداخت آنلاین در حال حاضر فعال نیست.</p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- ستون فرم -->
+                    <div class="col-lg-7">
+                        <div class="checkout-form animate-fade-left delay-2">
+                            <div class="form-title">
+                                <span class="icon-gold">✏️</span>
+                                اطلاعات ارسال
+                            </div>
+
+                            <form id="checkoutForm" onsubmit="return false;">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>نام <span class="required">*</span></label>
+                                        <input type="text" id="firstName" placeholder="نام خود را وارد کنید">
+                                        <div class="error-message" id="firstNameError">لطفاً نام خود را وارد کنید</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>نام خانوادگی <span class="required">*</span></label>
+                                        <input type="text" id="lastName" placeholder="نام خانوادگی خود را وارد کنید">
+                                        <div class="error-message" id="lastNameError">لطفاً نام خانوادگی خود را وارد کنید</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>شماره تلفن <span class="required">*</span></label>
+                                    <input type="tel" id="phone" placeholder="مثال: 09123456789">
+                                    <div class="error-message" id="phoneError">لطفاً شماره تلفن معتبر وارد کنید</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>ایمیل <span class="required">*</span></label>
+                                    <input type="email" id="email" placeholder="ایمیل خود را وارد کنید">
+                                    <div class="error-message" id="emailError">لطفاً یک ایمیل معتبر وارد کنید</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>آدرس <span class="required">*</span></label>
+                                    <textarea id="address" placeholder="آدرس کامل خود را وارد کنید"></textarea>
+                                    <div class="error-message" id="addressError">لطفاً آدرس خود را وارد کنید</div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>شهر <span class="required">*</span></label>
+                                        <input type="text" id="city" placeholder="شهر خود را وارد کنید">
+                                        <div class="error-message" id="cityError">لطفاً شهر خود را وارد کنید</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>کد پستی <span class="required">*</span></label>
+                                        <input type="text" id="postalCode" placeholder="کد پستی را وارد کنید">
+                                        <div class="error-message" id="postalCodeError">لطفاً کد پستی را وارد کنید</div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>توضیحات (اختیاری)</label>
+                                    <textarea id="notes" placeholder="نکته خاصی برای ارسال دارید؟"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ستون خلاصه سفارش -->
+                    <div class="col-lg-5">
+                        <div class="order-summary animate-fade-right delay-3">
+                            <div class="summary-title">
+                                <span class="icon-gold">📄</span>
+                                خلاصه سفارش
+                            </div>
+
+                            <div class="summary-items">
+                                {% for item in cartItems %}
+                                <div class="summary-item">
+                                    <span class="item-name">{{ item.name }} × {{ item.quantity }}</span>
+                                    <span class="item-price">{{ item.line_total_fmt }} تومان</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="label">تعداد محصولات</span>
+                                <span class="value">{{ totalItems }} عدد</span>
+                            </div>
+
+                            <div class="summary-row">
+                                <span class="label">هزینه ارسال</span>
+                                <span class="value">رایگان</span>
+                            </div>
+
+                            <div class="summary-row total">
+                                <span class="label">جمع کل</span>
+                                <span class="value">{{ totalPrice }} تومان</span>
+                            </div>
+
+                            <button type="button" class="btn-submit" onclick="openPaymentModal()">
+                                 ثبت سفارش
+                            </button>
+
+                            <a href="/shop/" class="btn-back">
+                                 بازگشت به سبد خرید
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function showErrorModal(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openPaymentModal() {
+            if (!validateCheckoutForm()) return;
+            document.getElementById('confirmModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function confirmPayment() {
+            const form = document.getElementById('orderSubmitForm');
+            for (const field of ['firstName', 'lastName', 'phone', 'address', 'city', 'postalCode']) {
+                form.elements.namedItem(field).value = document.getElementById(field).value.trim();
+            }
+            form.submit();
+        }
+
+        function cancelPayment() {
+            document.getElementById('confirmModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        /* ===== اعتبارسنجی فرم تسویه ===== */
+        function validateCheckoutForm() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const city = document.getElementById('city').value.trim();
+            const postalCode = document.getElementById('postalCode').value.trim();
+
+            let hasError = false;
+
+            if (!validateField('firstName', 'firstNameError', firstName.length > 0)) hasError = true;
+            if (!validateField('lastName', 'lastNameError', lastName.length > 0)) hasError = true;
+            if (!validateField('phone', 'phoneError', /^09[0-9]{9}$/.test(phone))) hasError = true;
+            if (!validateField('email', 'emailError', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) hasError = true;
+            if (!validateField('address', 'addressError', address.length > 0)) hasError = true;
+            if (!validateField('city', 'cityError', city.length > 0)) hasError = true;
+            if (!validateField('postalCode', 'postalCodeError', postalCode.length > 0)) hasError = true;
+
+            if (hasError) {
+                const firstError = document.querySelector('#checkoutForm .error.show');
+                if (firstError) {
+                    const input = firstError.closest('.form-group').querySelector('input, textarea');
+                    if (input) input.focus();
+                }
+                showErrorModal('لطفاً همه فیلدهای الزامی را به درستی پر کنید.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function validateField(inputId, errorId, condition) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+
+            if (!condition) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            } else {
+                input.classList.remove('error');
+                error.classList.remove('show');
+                return true;
+            }
+        }
+
+        function clearFieldError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('error');
+            document.getElementById(errorId).classList.remove('show');
+        }
+
+        /* ===== رویدادهای پاک کردن خطا ===== */
+        document.querySelectorAll('#checkoutForm input, #checkoutForm textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                const id = this.id;
+                const errorId = id + 'Error';
+                if (document.getElementById(errorId)) {
+                    clearFieldError(id, errorId);
+                }
+            });
+            input.addEventListener('focus', function() {
+                const id = this.id;
+                const errorId = id + 'Error';
+                if (document.getElementById(errorId)) {
+                    clearFieldError(id, errorId);
+                }
+            });
+        });
+
+        /* ===== بستن مودال با کلیک روی پس‌زمینه ===== */
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        /* ===== بستن مودال با کلید ESC ===== */
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+        });
+
+        /* ===== انیمیشن اسکرول ===== */
+        document.querySelectorAll('.animate-fade-up, .animate-fade-left, .animate-fade-right').forEach(el => {
+            el.classList.add('show');
+        });
+
+        /* ===== افکت اینپوت‌ها ===== */
+        document.querySelectorAll('.checkout-form .form-group input, .checkout-form .form-group textarea, .checkout-form .form-group select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateX(4px)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+
+        /* ===== شمارنده کاراکتر توضیحات ===== */
+        document.getElementById('notes')?.addEventListener('input', function() {
+            if (this.value.length > 500) {
+                this.value = this.value.substring(0, 500);
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,941 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>قوانین و حریم خصوصی | Lovino</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #e8ca6a;
+            --gold-dark: #b8962f;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --gold-soft-2: rgba(212, 175, 55, 0.25);
+            --text: #4a3528;
+            --text-light: #7a6558;
+            --shadow-lg: 0 25px 60px rgba(74, 53, 40, 0.10);
+            --shadow-gold: 0 15px 40px rgba(212, 175, 55, 0.20);
+            --radius: 24px;
+            --radius-sm: 16px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg-main:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fdf6f2 0%, #f8ede8 40%, #f5e6df 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 25px 0 40px;
+        }
+
+        /* ===== ذرات طلایی پس‌زمینه ===== */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12), transparent 70%);
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0%   { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            10%  { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== هدر صفحه ===== */
+        .privacy-hero {
+            text-align: center;
+            padding: 35px 0 20px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .privacy-hero .hero-icon-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .privacy-hero .hero-icon {
+            font-size: 3.8rem;
+            display: block;
+            animation: iconPulse 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .privacy-hero .hero-icon-wrap::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+            animation: iconRingPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50%      { transform: scale(1.08) rotate(8deg); }
+        }
+
+        @keyframes iconRingPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50%      { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+        }
+
+        .privacy-hero h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.1)); }
+            50%      { filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.3)); }
+        }
+
+        .privacy-hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 100px;
+            height: 4px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: lineWidth 3s ease-in-out infinite;
+        }
+
+        @keyframes lineWidth {
+            0%, 100% { width: 60px; opacity: 0.5; }
+            50%      { width: 130px; opacity: 1; }
+        }
+
+        .privacy-hero .subtitle {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 18px;
+            max-width: 650px;
+            margin-right: auto;
+            margin-left: auto;
+            line-height: 2;
+        }
+
+        /* ===== کارت اصلی ===== */
+        .privacy-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(212, 175, 55, 0.10);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: cardEntrance 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: translateY(50px) scale(0.97);
+        }
+
+        @keyframes cardEntrance {
+            from { opacity: 0; transform: translateY(50px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .privacy-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.03), transparent 60%);
+            animation: glowRotate 25s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glowRotate {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .privacy-card .card-gold-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+            background-size: 300% 100%;
+            animation: goldBarShimmer 4s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes goldBarShimmer {
+            0%   { background-position: -300% 0; }
+            100% { background-position: 300% 0; }
+        }
+
+        /* ===== بخش‌های کارت ===== */
+        .privacy-card .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .privacy-card .section-title .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold-soft-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+            animation: iconBoxPulse 4s ease-in-out infinite;
+            color: var(--gold);
+        }
+
+        @keyframes iconBoxPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+            50%      { transform: scale(1.05); box-shadow: 0 0 20px rgba(212, 175, 55, 0.12); }
+        }
+
+        .privacy-card .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-soft), transparent);
+            margin-right: 10px;
+        }
+
+        .privacy-card p {
+            color: var(--text-light);
+            line-height: 2.1;
+            font-size: 0.98rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .privacy-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .privacy-card ul li {
+            padding: 12px 18px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-sm);
+            border-right: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .privacy-card ul li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.06), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .privacy-card ul li:hover::before {
+            left: 100%;
+        }
+
+        .privacy-card ul li:hover {
+            transform: translateX(-6px) scale(1.01);
+            background: rgba(212, 175, 55, 0.06);
+            border-right-color: var(--gold-light);
+            box-shadow: 0 4px 20px rgba(74, 53, 40, 0.06);
+        }
+
+        .privacy-card ul li .icon-emoji {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .privacy-card ul li:hover .icon-emoji {
+            transform: scale(1.15) rotate(-8deg);
+        }
+
+        /* ===== باکس برجسته ===== */
+        .privacy-card .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(255, 215, 200, 0.08));
+            border-radius: var(--radius-sm);
+            padding: 18px 22px;
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            margin: 18px 0;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            animation: highlightGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes highlightGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+            50%      { box-shadow: 0 0 30px rgba(212, 175, 55, 0.06); }
+        }
+
+        .privacy-card .highlight-box:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+            border-color: rgba(212, 175, 55, 0.25);
+        }
+
+        .privacy-card .highlight-box .icon-emoji {
+            font-size: 1.8rem;
+            margin-left: 10px;
+            display: inline-block;
+            animation: iconShake 4s ease-in-out infinite;
+        }
+
+        @keyframes iconShake {
+            0%, 100% { transform: rotate(0deg); }
+            10%      { transform: rotate(-10deg); }
+            20%      { transform: rotate(10deg); }
+            30%      { transform: rotate(-5deg); }
+            40%      { transform: rotate(5deg); }
+            50%      { transform: rotate(0deg); }
+        }
+
+        .privacy-card .highlight-box p {
+            margin-bottom: 0;
+            font-weight: 500;
+            display: inline;
+        }
+
+        .privacy-card .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+            animation: dividerPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes dividerPulse {
+            0%, 100% { opacity: 0.3; transform: scaleX(0.95); }
+            50%      { opacity: 1; transform: scaleX(1); }
+        }
+
+        /* ===== انیمیشن اسکرول ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-left.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal-scale.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .st-1 { transition-delay: 0.05s; }
+        .st-2 { transition-delay: 0.1s; }
+        .st-3 { transition-delay: 0.15s; }
+        .st-4 { transition-delay: 0.2s; }
+        .st-5 { transition-delay: 0.25s; }
+        .st-6 { transition-delay: 0.3s; }
+        .st-7 { transition-delay: 0.35s; }
+        .st-8 { transition-delay: 0.4s; }
+        .st-9 { transition-delay: 0.45s; }
+        .st-10 { transition-delay: 0.5s; }
+
+        /* ===== دکمه بازگشت ===== */
+        .btn-home {
+            padding: 12px 32px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-home::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(25deg);
+            animation: btnShine 4s ease-in-out infinite;
+        }
+
+        @keyframes btnShine {
+            0%   { left: -100%; }
+            50%  { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .btn-home:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 40px rgba(212, 175, 55, 0.35);
+            color: white;
+        }
+
+        .btn-home .icon-emoji {
+            transition: transform 0.4s ease;
+        }
+        .btn-home:hover .icon-emoji {
+            transform: translateX(-5px) scale(1.15);
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after { width: 100%; }
+        .footer-link:hover { color: var(--text); }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before { left: 100%; }
+
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .privacy-hero h1 { font-size: 1.8rem; }
+            .privacy-hero .hero-icon { font-size: 3rem; }
+            .privacy-hero .hero-icon-wrap::before { width: 80px; height: 80px; }
+            .privacy-hero { padding: 25px 0 15px; }
+            .lux-footer { padding: 20px 10px 16px; margin-top: 24px; }
+            .trust-box { width: 70px; height: 70px; }
+            .footer-title { font-size: 0.8rem; margin-bottom: 8px; }
+            .footer-link { font-size: 0.7rem; }
+            .trust-wrapper { gap: 10px; }
+            .privacy-card { padding: 20px 16px !important; }
+            .privacy-card .section-title { font-size: 1.1rem; }
+            .privacy-card .section-title .icon-box { width: 38px; height: 38px; font-size: 1.1rem; }
+            .privacy-card ul li { padding: 10px 14px; font-size: 0.85rem; }
+            .content-wrapper { padding: 15px 0 30px; }
+        }
+
+        @media (max-width: 480px) {
+            .privacy-hero h1 { font-size: 1.5rem; }
+            .privacy-hero .hero-icon { font-size: 2.5rem; }
+            .privacy-hero .hero-icon-wrap::before { width: 65px; height: 65px; }
+            .privacy-hero .subtitle { font-size: 0.85rem; }
+            .lux-footer { padding: 16px 8px 12px; margin-top: 18px; }
+            .trust-box { width: 60px; height: 60px; }
+            .footer-title { font-size: 0.7rem; }
+            .trust-wrapper { gap: 8px; }
+            .footer-link { font-size: 0.65rem; }
+            .privacy-card { padding: 16px 12px !important; }
+            .privacy-card .section-title { font-size: 1rem; }
+            .privacy-card .section-title .icon-box { width: 32px; height: 32px; font-size: 0.9rem; }
+            .privacy-card ul li { padding: 8px 10px; font-size: 0.8rem; gap: 8px; }
+            .privacy-card ul li .icon-emoji { width: 18px; font-size: 1rem; }
+            .privacy-card .highlight-box { padding: 14px 16px; }
+            .privacy-card .highlight-box .icon-emoji { font-size: 1.5rem; }
+            .btn-home { padding: 10px 24px; font-size: 0.85rem; }
+        }
+
+        @media (min-width: 769px) {
+            .privacy-card { padding: 40px 45px !important; }
+            .lux-footer { padding: 30px 0 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ذرات طلایی پس‌زمینه ===== -->
+    <div class="particles-bg" id="particlesBg"></div>
+
+    <div class="main-container">
+
+        <!-- ===== هدر مشترک ===== -->
+        {% include "partials/header.html" %}
+
+        <!-- ===== محتوای اصلی ===== -->
+        <div class="content-wrapper">
+            <div class="container">
+
+                <!-- هدر صفحه -->
+                <div class="privacy-hero">
+                    <div class="hero-icon-wrap">
+                        <span class="hero-icon">🛡️</span>
+                    </div>
+                    <h1>قوانین و حریم خصوصی</h1>
+                    <p class="subtitle">
+                        ما به حریم خصوصی شما احترام می‌گذاریم و متعهد به حفظ امنیت اطلاعات شما هستیم.
+                        لطفاً این قوانین را با دقت مطالعه کنید.
+                    </p>
+                </div>
+
+                <!-- کارت اصلی -->
+                <div class="privacy-card p-4 p-md-5">
+                    <div class="card-gold-bar"></div>
+
+                    <!-- حریم خصوصی -->
+                    <div class="section-title reveal st-1">
+                        <span class="icon-box">🔒</span>
+                        حریم خصوصی کاربران
+                    </div>
+                    <p class="reveal st-2">
+                        ما به حریم خصوصی شما احترام می‌گذاریم و متعهد به حفظ امنیت اطلاعات شخصی شما هستیم.
+                        تمام اطلاعاتی که در این سایت ثبت می‌کنید، تنها برای بهبود تجربه کاربری و ارائه خدمات بهتر استفاده می‌شود.
+                        اطلاعات شما بدون رضایت شما در اختیار هیچ شخص یا سازمان دیگری قرار نمی‌گیرد.
+                    </p>
+
+                    <div class="highlight-box reveal-scale st-3">
+                        <span class="icon-emoji">🛡️</span>
+                        <p>
+                            <strong>تعهد ما:</strong> اطلاعات شما نزد ما امن است و ما از آن برای ارسال پیام‌های تبلیغاتی بدون رضایت شما استفاده نمی‌کنیم.
+                        </p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- قوانین استفاده -->
+                    <div class="section-title reveal st-3">
+                        <span class="icon-box">⚖️</span>
+                        قوانین استفاده از سایت
+                    </div>
+                    <p class="reveal st-4">
+                        استفاده از این سایت به معنای پذیرش کامل قوانین زیر است. لطفاً قبل از استفاده، این قوانین را مطالعه کنید.
+                    </p>
+
+                    <ul>
+                        <li class="reveal-left st-4">
+                            <span class="icon-emoji">✅</span>
+                            تمام محتوای سایت متعلق به Lovino بوده و کپی‌برداری بدون اجازه ممنوع است.
+                        </li>
+                        <li class="reveal-left st-5">
+                            <span class="icon-emoji">✅</span>
+                            کاربران موظف به رعایت اخلاق در استفاده از سایت و ارسال نظرات هستند.
+                        </li>
+                        <li class="reveal-left st-6">
+                            <span class="icon-emoji">✅</span>
+                            اطلاعات شخصی کاربران به‌طور کامل محفوظ و محرمانه باقی می‌ماند.
+                        </li>
+                        <li class="reveal-left st-7">
+                            <span class="icon-emoji">✅</span>
+                            هرگونه سوءاستفاده از سایت، مشمول پیگرد قانونی خواهد بود.
+                        </li>
+                    </ul>
+
+                    <div class="divider"></div>
+
+                    <!-- جمع‌آوری اطلاعات -->
+                    <div class="section-title reveal st-5">
+                        <span class="icon-box">🗄️</span>
+                        جمع‌آوری و استفاده از اطلاعات
+                    </div>
+                    <p class="reveal st-6">
+                        اطلاعاتی که از شما جمع‌آوری می‌شود شامل:
+                    </p>
+
+                    <ul>
+                        <li class="reveal-left st-6">
+                            <span class="icon-emoji">👤</span>
+                            اطلاعات حساب کاربری (نام کاربری، شماره تلفن، جنسیت)
+                        </li>
+                        <li class="reveal-left st-7">
+                            <span class="icon-emoji">📊</span>
+                            نتایج تست‌های شخصیت‌شناسی که به صورت ناشناس ذخیره می‌شوند
+                        </li>
+                        <li class="reveal-left st-8">
+                            <span class="icon-emoji">🍪</span>
+                            کوکی‌ها برای بهبود تجربه کاربری و ذخیره تنظیمات
+                        </li>
+                    </ul>
+
+                    <p class="reveal st-8" style="margin-top:10px;">
+                        این اطلاعات تنها برای بهبود خدمات و شخصی‌سازی تجربه شما استفاده می‌شوند و هرگز به اشخاص ثالث فروخته یا منتقل نمی‌شوند.
+                    </p>
+
+                    <div class="divider"></div>
+
+                    <!-- امنیت -->
+                    <div class="section-title reveal st-7">
+                        <span class="icon-box">🛡️</span>
+                        امنیت اطلاعات
+                    </div>
+                    <p class="reveal st-8">
+                        ما از جدیدترین پروتکل‌های امنیتی برای محافظت از اطلاعات شما استفاده می‌کنیم.
+                        تمام ارتباطات بین مرورگر شما و سرور ما با استفاده از رمزنگاری SSL انجام می‌شود.
+                        همچنین، رمز عبور شما به صورت هش شده در دیتابیس ذخیره می‌شود که حتی ما نیز به آن دسترسی نداریم.
+                    </p>
+
+                    <div class="highlight-box reveal-scale st-9">
+                        <span class="icon-emoji">✔️</span>
+                        <p>
+                            <strong>نکته مهم:</strong> برای حفظ امنیت حساب کاربری خود، هرگز رمز عبور خود را در اختیار دیگران قرار ندهید و از رمزهای قوی استفاده کنید.
+                        </p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- تغییرات -->
+                    <div class="section-title reveal st-8">
+                        <span class="icon-box">✏️</span>
+                        تغییرات در قوانین
+                    </div>
+                    <p class="reveal st-9">
+                        ممکن است این قوانین در آینده به‌روزرسانی شوند. هرگونه تغییر در این صفحه منتشر خواهد شد و کاربران با ادامه استفاده از سایت، تغییرات را می‌پذیرند.
+                        تاریخ آخرین به‌روزرسانی: <strong>۱۹ خرداد ۱۴۰۵</strong>
+                    </p>
+
+                    <div class="divider"></div>
+
+                    <!-- ارتباط با ما -->
+                    <div class="section-title reveal st-9">
+                        <span class="icon-box">📧</span>
+                        ارتباط با ما
+                    </div>
+                    <p class="reveal st-10">
+                        اگر سوال، نگرانی یا پیشنهادی درباره حریم خصوصی یا قوانین سایت دارید، خوشحال می‌شویم از شما بشنویم.
+                    </p>
+
+                    <ul>
+                        <li class="reveal-left st-9">
+                            <span class="icon-emoji">📧</span>
+                            ایمیل: najmehyosefipoor1385@gmail.com
+                        </li>
+                        <li class="reveal-left st-10">
+                            <span class="icon-emoji">📞</span>
+                            تلفن: 09102257449
+                        </li>
+                    </ul>
+
+                    <!-- دکمه بازگشت -->
+                    <div class="text-center mt-4 reveal-scale st-10">
+                        <a href="/" class="btn-home">
+                            <span class="icon-emoji">🏠</span>
+                            بازگشت به صفحه اصلی
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== ایجاد ذرات طلایی پس‌زمینه ===== */
+        (function createParticles() {
+            const container = document.getElementById('particlesBg');
+            const colors = ['rgba(212, 175, 55, 0.12)', 'rgba(212, 175, 55, 0.08)', 'rgba(255, 215, 200, 0.10)'];
+
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 40 + 15;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.background = `radial-gradient(circle, ${colors[i % colors.length]}, transparent 70%)`;
+                particle.style.animationDuration = (Math.random() * 15 + 12) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        })();
+
+        /* ===== انیمیشن اسکرول ===== */
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.10,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        /* ===== افکت هدر هنگام اسکرول ===== */
+        const header = document.querySelector('.top-strip-inner');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 40) {
+                header.style.background = 'rgba(255, 248, 243, 0.94)';
+                header.style.backdropFilter = 'blur(24px)';
+            } else {
+                header.style.background = 'linear-gradient(180deg, rgba(255,248,243,0.92), rgba(255,235,225,0.78))';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        /* ===== پارالاکس آیکون هدر ===== */
+        const heroIcon = document.querySelector('.hero-icon');
+        const heroWrap = document.querySelector('.hero-icon-wrap');
+
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth > 768) {
+                const x = (window.innerWidth / 2 - e.clientX) / 30;
+                const y = (window.innerHeight / 2 - e.clientY) / 30;
+                heroIcon.style.transform = `translate(${x * 0.5}px, ${y * 0.5}px) rotate(${x * 0.3}deg)`;
+                heroWrap.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            heroIcon.style.transform = 'translate(0, 0) rotate(0deg)';
+            heroWrap.style.transform = 'translate(0, 0)';
+        });
+    </script>
+
+</body>
+</html>

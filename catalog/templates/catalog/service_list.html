@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خدمات و قیمت‌ها | همراه</title>
+<link rel="stylesheet" href="{% static 'ai_chat/style.css' %}"><link rel="stylesheet" href="{% static 'ai_chat/design.css' %}"><link rel="stylesheet" href="{% static 'catalog/catalog.css' %}"><link rel="stylesheet" href="{% static 'ai_chat/theme.css' %}"></head>
+<body>{% include 'includes/navigation.html' with active_page='catalog' %}
+<main id="mainContent" class="catalog-page" tabindex="-1">
+  <header class="catalog-hero"><div><span class="catalog-eyebrow">هر آنچه برای جشن شما ثبت شده</span><h1>خدمات و قیمت‌ها</h1><p>تالار، آرایشگاه و دیگر خدمات را در یک نگاه ببین. مشاور هم می‌تواند براساس نیازهایت پکیج بچیند.</p><a href="{{ wedding_urls.chat }}" class="catalog-primary">گفتگو با مشاور ↖</a></div><span class="catalog-illustration" aria-hidden="true">✳</span></header>
+  <form method="get" class="catalog-filters" role="search" aria-label="جستجو و فیلتر خدمات">
+    <label class="search-field">جستجو<input type="search" name="q" value="{{ search }}" maxlength="100" placeholder="نام، شهر یا آدرس"></label>
+    <label>دسته‌بندی<select name="type"><option value="">همه خدمات</option>{% for value,label in service_types %}<option value="{{ value }}" {% if selected_type == value or selected_type == 'salon' and value == 'beauty_salon' %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label>شهر<select name="city"><option value="">همه شهرها</option>{% for city in cities %}<option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>{% endfor %}</select></label>
+    <label>سقف قیمت پایه (تومان)<input type="number" name="max_price" value="{{ max_price }}" min="0" max="1000000000000000" placeholder="اختیاری"></label>
+    <label>تعداد مهمان برای برآورد<input type="text" inputmode="numeric" name="guests" value="{{ guest_input }}" maxlength="6" placeholder="اختیاری"></label>
+    <div class="filter-actions"><button class="catalog-primary" type="submit">نمایش نتایج</button><a href="{{ wedding_urls.catalog }}">پاک کردن فیلترها</a></div>
+  </form>
+  {% if error %}<p class="catalog-error" role="alert">{{ error }}</p>{% endif %}
+  <div class="catalog-heading"><div><span class="catalog-eyebrow">انتخاب آگاهانه</span><h2>خدمات ثبت‌شده</h2></div><span>{{ page_obj.paginator.count }} نتیجه</span></div>
+  <p class="catalog-note">قیمت پایه و نرخ هر مهمان جدا نمایش داده می‌شوند. قیمت نهایی، تاریخ مراسم و جزئیات را با ارائه‌دهنده بررسی کن.</p>
+  <section class="catalog-grid" aria-label="فهرست خدمات">
+  {% for service in page_obj %}<article class="catalog-card"><div class="catalog-card-top"><span class="catalog-category">{{ service.get_service_type_display }}</span>{% if service.is_demo %}<span class="catalog-demo">نمایشی و تأییدنشده</span>{% endif %}</div>
+    <h3><a href="{% url 'catalog:service_detail' service.pk %}">{{ service.name }}</a></h3><p class="catalog-city">⌖ {{ service.city|default:'شهر ثبت نشده' }}</p>
+    <div class="catalog-prices"><div><span>قیمت پایه</span><strong>{% if service.base_price_display != None %}{{ service.base_price_display }} تومان{% else %}ثبت نشده{% endif %}</strong></div>{% if service.per_guest_display != None %}<div><span>هر مهمان</span><strong>{{ service.per_guest_display }} تومان</strong></div>{% endif %}{% if guest_count %}<div><span>برآورد برای {{ guest_count }} مهمان</span><strong>{% if service.estimated_cost_display != None %}{{ service.estimated_cost_display }} تومان{% else %}نیاز به استعلام{% endif %}</strong></div>{% endif %}</div>
+    <p class="catalog-date">روش قیمت‌گذاری: {{ service.get_pricing_mode_display }}</p><p class="catalog-address">{{ service.address|default:'آدرس ثبت نشده' }}</p><p class="catalog-address">تماس: <bdi>{{ service.phone|default:'ثبت نشده' }}</bdi></p><p class="catalog-date">{% if service.last_price_checked_at %}آخرین بررسی قیمت: {{ service.last_price_checked_at }}{% else %}تاریخ بررسی قیمت ثبت نشده{% endif %}</p>
+    <a class="catalog-detail" href="{% url 'catalog:service_detail' service.pk %}">جزئیات خدمت ↖</a></article>
+  {% empty %}<div class="catalog-empty"><strong>خدمتی با این شرایط پیدا نشد.</strong><p>نام، شهر یا فیلترها را تغییر بده.</p><a href="{{ wedding_urls.catalog }}">نمایش همه خدمات</a></div>{% endfor %}
+  </section>
+  {% if page_obj.has_other_pages %}<nav class="catalog-pagination" aria-label="صفحه‌بندی">{% if page_obj.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">→ صفحه قبل</a>{% endif %}<span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">صفحه بعد ←</a>{% endif %}</nav>{% endif %}
+</main></body></html>

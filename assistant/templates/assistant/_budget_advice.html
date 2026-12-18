@@ -1,0 +1,35 @@
+{% if budget_advice %}
+    <section class="result" aria-labelledby="budget-title">
+        <h2 id="budget-title">مشاوره بودجه</h2>
+
+        <p>
+            تقسیم‌بندی پیشنهادی بر اساس بودجه کل شما.
+            این درصدها فرض اولیه‌ی قابل‌تغییر هستند، نه قیمت بازار.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>بخش</th>
+                    <th>سهم</th>
+                    <th>مبلغ به تومان</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in budget_advice.lines %}
+                    <tr>
+                        <td>{{ line.label }}</td>
+                        <td>{{ line.percent }}٪</td>
+                        <td>{{ line.amount }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>سقف پیشنهادی تالار و پذیرایی به‌ازای هر مهمان</th>
+                    <td colspan="2">{{ budget_advice.hall_per_guest }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+{% endif %}

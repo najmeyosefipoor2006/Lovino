@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>برنامه‌ریز مراسم عروسی</title>
+  <style>
+    :root { --ink:#24332f; --muted:#63716c; --surface:#fff; --page:#f5f7f4; --brand:#126b54; --accent:#e49c52; --line:#dce5df; --danger:#a52c2c; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--page); font-family:Tahoma, Arial, sans-serif; line-height:1.7; }
+    a { color:var(--brand); }
+    .container { width:min(1120px, calc(100% - 32px)); margin:auto; }
+    header { padding:42px 0 28px; background:linear-gradient(135deg,#e3f2ec,#fff5e9); border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,2.5rem); } .intro { margin:0; color:var(--muted); }
+    main { padding:30px 0 48px; }
+    .panel, .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:0 5px 18px rgba(25,55,43,.05); }
+    .panel { padding:24px; } .form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .field label { display:block; margin-bottom:6px; font-weight:bold; } input:not([type=checkbox]), select { width:100%; min-height:43px; padding:8px 10px; border:1px solid #b9c8c0; border-radius:8px; color:var(--ink); background:#fff; font:inherit; }
+    .checks { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:20px; } .checks label { cursor:pointer; } input[type=checkbox] { margin-left:7px; vertical-align:middle; accent-color:var(--brand); }
+    .help, .errorlist { display:block; margin:6px 0 0; font-size:.88rem; } .help { color:var(--muted); } .errorlist { padding:0; color:var(--danger); list-style:none; }
+    button { margin-top:20px; padding:10px 24px; border:0; border-radius:8px; background:var(--brand); color:#fff; cursor:pointer; font:inherit; font-weight:bold; } button:hover { background:#0d5845; }
+    .results-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:34px 0 15px; } h2,h3 { margin:0; } .count { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:18px; } .card { padding:20px; } .card h3 { font-size:1.15rem; } .card h4 { margin:16px 0 5px; color:var(--brand); font-size:1rem; }
+    .details { margin:7px 0 0; padding:0; list-style:none; } .details li { padding:4px 0; border-bottom:1px dashed var(--line); } .details li:last-child { border:0; } .total { margin-top:14px; padding-top:12px; border-top:2px solid var(--accent); font-weight:bold; } .empty { padding:22px; color:var(--muted); text-align:center; }
+    @media (max-width:720px) { header { padding-top:28px; } .form-grid { grid-template-columns:1fr; } .panel { padding:18px; } .checks { display:grid; gap:8px; } }
+
+    /* ---------- استایل چاپ و PDF ---------- */
+    .print-actions {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .print-actions button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 10px;
+      background: #75528c;
+      color: #fff;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .print-actions button:hover {
+      background: #5d3f73;
+    }
+
+    .print-actions p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* ---------- استایل کپی لینک جستجو ---------- */
+    .share-actions {
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .share-actions button {
+      padding: 12px 22px;
+      border: 1px solid #75528c;
+      border-radius: 10px;
+      background: white;
+      color: #75528c;
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .share-actions button:hover {
+      background: #f5f0fa;
+    }
+
+    #copy-link-status {
+      font-size: 14px;
+      color: #555;
+    }
+
+    #copy-link-fallback {
+      margin-top: 12px;
+    }
+
+    #copy-link-fallback label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+
+      nav,
+      header,
+      form,
+      button,
+      .print-actions,
+      .share-actions,
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .recommendation-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #bbb !important;
+        margin-bottom: 12px;
+      }
+
+      .cards {
+        display: block !important;
+      }
+
+      .panel {
+        box-shadow: none !important;
+        border: 1px solid #bbb !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="container"><h1>برنامه‌ریز مراسم عروسی</h1><p class="intro">تالار و آرایشگاه مناسب را با توجه به شهر، تعداد مهمان و بودجهٔ کل پیدا کنید.</p></div></header>
+  <main class="container">
+    <section class="panel" aria-label="فرم جست‌وجوی پیشنهادها">
+      <form method="get" novalidate>
+        {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+        <div class="form-grid">
+          <div class="field"><label for="{{ form.city.id_for_label }}">{{ form.city.label }}</label>{{ form.city }}{{ form.city.errors }}</div>
+          <div class="field"><label for="{{ form.guest_count.id_for_label }}">{{ form.guest_count.label }}</label>{{ form.guest_count }}{{ form.guest_count.errors }}</div>
+          <div class="field"><label for="{{ form.total_budget.id_for_label }}">{{ form.total_budget.label }}</label>{{ form.total_budget }}{% if form.total_budget.help_text %}<small class="help">{{ form.total_budget.help_text }}</small>{% endif %}{{ form.total_budget.errors }}</div>
+          <div class="checks"><label for="{{ form.require_parking.id_for_label }}">{{ form.require_parking }} {{ form.require_parking.label }}</label><label for="{{ form.require_open_space.id_for_label }}">{{ form.require_open_space }} {{ form.require_open_space.label }}</label></div>
+        </div>
+        <button type="submit">نمایش پیشنهادها</button>
+      </form>
+    </section>
+
+    {# دکمهٔ چاپ / دریافت PDF — بیرون از فرم #}
+    {% if recommendations %}
+      <div class="print-actions no-print">
+        <button type="button" onclick="window.print()">
+          چاپ / دریافت PDF پیشنهادها
+        </button>
+        <p>
+          برای دریافت فایل، در پنجره چاپ گزینه Save as PDF را انتخاب کنید.
+        </p>
+      </div>
+    {% endif %}
+
+    {# دکمهٔ کپی لینک جستجو — بیرون از فرم #}
+    {% if recommendations %}
+      <div class="share-actions no-print">
+        <button type="button" id="copy-search-link">
+          کپی لینک جستجو
+        </button>
+
+        <p id="copy-link-status" role="status" aria-live="polite"></p>
+
+        <div id="copy-link-fallback" hidden>
+          <label for="search-link-value">
+            لینک را انتخاب و با Ctrl+C کپی کنید:
+          </label>
+
+          <input
+            type="text"
+            id="search-link-value"
+            readonly
+            dir="ltr"
+            style="width: 100%; padding: 10px; margin-top: 8px;"
+          >
+        </div>
+      </div>
+    {% endif %}
+
+    {% if searched %}
+      {# عنوان مخصوص خروجی چاپ #}
+      {% if recommendations %}
+        <div class="print-only">
+          <h1>پیشنهادهای برنامه‌ریزی عروسی</h1>
+          <p>تاریخ تهیه: {% now "Y/m/d" %}</p>
+          <p>
+            هزینه‌ها برآوردی هستند و به معنی رزرو خدمات یا تضمین قیمت نیستند.
+          </p>
+          <hr>
+        </div>
+      {% endif %}
+
+      <div class="results-head"><h2>پیشنهادهای قابل انتخاب</h2><span class="count">{{ recommendations|length }} ترکیب پیدا شد</span></div>
+      {% if recommendations %}<section class="cards" aria-label="پیشنهادها">
+        {% for recommendation in recommendations %}
+          <article class="card recommendation-card">
+            <h3><a href="{% url 'catalog:service_detail' recommendation.hall.pk %}">{{ recommendation.hall.name }}</a></h3>
+            <h4>تالار</h4><ul class="details"><li>هزینهٔ تالار: {{ recommendation.hall_cost|floatformat:"0" }}</li><li>پارکینگ: {% if recommendation.hall.has_parking %}دارد{% else %}ندارد{% endif %}</li><li>فضای باز: {% if recommendation.hall.has_open_space %}دارد{% else %}ندارد{% endif %}</li></ul>
+            <h3><a href="{% url 'catalog:service_detail' recommendation.salon.pk %}">{{ recommendation.salon.name }}</a></h3>
+            <h4>آرایشگاه</h4><ul class="details"><li>هزینهٔ آرایشگاه: {{ recommendation.salon_cost|floatformat:"0" }}</li></ul>
+            <div class="total"><div>هزینهٔ تخمینی کل: {{ recommendation.estimated_cost|floatformat:"0" }}</div><div>بودجهٔ باقی‌مانده: {{ recommendation.remaining_budget|floatformat:"0" }}</div></div>
+          </article>
+        {% endfor %}
+      </section>{% else %}<p class="panel empty">برای این مشخصات، ترکیب تالار و آرایشگاه در محدودهٔ بودجه پیدا نشد.</p>{% endif %}
+    {% endif %}
+  </main>
+
+  {# اسکریپت کپی لینک جستجو #}
+  <script>
+    (() => {
+      const button = document.getElementById("copy-search-link");
+      if (!button) return;
+
+      const status = document.getElementById("copy-link-status");
+      const fallback = document.getElementById("copy-link-fallback");
+      const input = document.getElementById("search-link-value");
+
+      button.addEventListener("click", async () => {
+        const url = new URL(window.location.href);
+        url.hash = "";
+        const link = url.toString();
+
+        status.textContent = "";
+        fallback.hidden = true;
+
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) {
+            throw new Error("Clipboard unavailable");
+          }
+          await navigator.clipboard.writeText(link);
+          status.textContent = "لینک جستجو کپی شد.";
+        } catch (err) {
+          input.value = link;
+          fallback.hidden = false;
+          input.focus();
+          input.select();
+          status.textContent =
+            "کپی خودکار ممکن نبود؛ لینک را از کادر زیر کپی کنید.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سفارش ثبت شد | Lovino</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها و ریست ===== */
+        :root {
+            --gold: #D4AF37;
+            --text: #4a3528;
+            --bg-main:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fdf6f2 0%, #f8ede8 40%, #f5e6df 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 30px 0 60px;
+        }
+
+        /* ===== انیمیشن‌ها ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes successPop {
+            0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+            50%  { transform: scale(1.2) rotate(5deg); opacity: 1; }
+            70%  { transform: scale(0.9) rotate(-3deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.05); }
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.05s; }
+        .delay-2 { animation-delay: 0.1s; }
+        .delay-3 { animation-delay: 0.15s; }
+
+        /* ===== مسیر راهنما ===== */
+        .breadcrumb-custom {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #7b6156;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 1px solid rgba(39, 174, 96, 0.08);
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s ease;
+        }
+        .breadcrumb-custom:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(39, 174, 96, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+        .breadcrumb-custom a {
+            color: #7b6156;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        .breadcrumb-custom a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .breadcrumb-custom a:hover::after { width: 100%; }
+        .breadcrumb-custom a:hover { color: #D4AF37; transform: translateY(-1px); }
+        .breadcrumb-custom .separator { color: #ccc; }
+        .breadcrumb-custom .current {
+            color: #D4AF37;
+            font-weight: 700;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* ===== کانتینر ===== */
+        .success-container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 5px 12px 0px;
+        }
+
+        /* ===== هدر ===== */
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(39, 174, 96, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .receipt-header:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(39, 174, 96, 0.06);
+        }
+        .receipt-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(39, 174, 96, 0.03) 0%, transparent 60%);
+            pointer-events: none;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        .receipt-header .success-icon {
+            font-size: 3.2rem;
+            display: block;
+            margin-bottom: 4px;
+            animation: successPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            position: relative;
+            z-index: 1;
+        }
+        .receipt-header h1 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .receipt-header p {
+            color: #7b6156;
+            font-size: 0.85rem;
+            margin: 4px 0 0;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+
+        /* ===== رسید ===== */
+        .receipt-wrapper {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 2px solid rgba(39, 174, 96, 0.15);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+            padding: 18px 20px 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            margin-bottom: 0;
+        }
+        .receipt-wrapper:hover {
+            transform: translateY(-4px) scale(1.005);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.08);
+        }
+        .receipt-wrapper::before {
+            content: '✓';
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            font-size: 6rem;
+            color: rgba(39, 174, 96, 0.04);
+            font-weight: 900;
+            pointer-events: none;
+        }
+
+        /* ===== عنوان رسید ===== */
+        .receipt-title {
+            text-align: center;
+            padding-bottom: 6px;
+            border-bottom: 2px dashed rgba(212, 175, 55, 0.12);
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .receipt-title .bank-icon {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .receipt-title h2 {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #4a3528;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .receipt-title .bank-name {
+            font-size: 0.7rem;
+            color: #7b6156;
+            display: block;
+            margin-top: 1px;
+        }
+
+        /* ===== وضعیت ===== */
+        .transaction-status {
+            background: rgba(39, 174, 96, 0.06);
+            border-radius: 10px;
+            padding: 6px 12px;
+            text-align: center;
+            margin-bottom: 8px;
+            border: 1px solid rgba(39, 174, 96, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .transaction-status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(39, 174, 96, 0.05), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        .transaction-status:hover {
+            background: rgba(39, 174, 96, 0.08);
+            transform: scale(1.02);
+            border-color: rgba(39, 174, 96, 0.15);
+        }
+        .transaction-status .status-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #27ae60;
+            position: relative;
+            z-index: 1;
+        }
+        .transaction-status .status-text i {
+            margin-left: 6px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ===== اطلاعات رسید ===== */
+        .receipt-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px 10px;
+        }
+        .receipt-info .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.04);
+            gap: 4px;
+        }
+        .receipt-info .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+        .receipt-info .info-item .label {
+            color: #7b6156;
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+        .receipt-info .info-item .value {
+            color: #4a3528;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-align: left;
+            direction: ltr;
+        }
+        .receipt-info .info-item .value.gold {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .receipt-info .info-item .value.tracking {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #D4AF37;
+            letter-spacing: 1px;
+        }
+
+        /* ===== جداکننده ===== */
+        .receipt-divider {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 6px 0;
+        }
+        .receipt-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        .receipt-divider .star {
+            color: #D4AF37;
+            font-size: 0.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* ===== جمع کل ===== */
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0 3px;
+            border-top: 2px solid rgba(212, 175, 55, 0.12);
+            margin-top: 1px;
+        }
+        .receipt-total .total-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #4a3528;
+        }
+        .receipt-total .total-value {
+            font-weight: 900;
+            font-size: 1rem;
+            color: #D4AF37;
+        }
+
+        /* ===== فوتر رسید ===== */
+        .receipt-footer {
+            text-align: center;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 2px dashed rgba(212, 175, 55, 0.08);
+        }
+        .receipt-footer p {
+            font-size: 0.65rem;
+            color: #a89386;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .receipt-footer .thank-you {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 1px;
+        }
+
+        /* ===== دکمه‌ها ===== */
+        .btn-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding: 0;
+        }
+        .btn-actions .btn {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            min-width: 160px;
+            border: none;
+        }
+        .btn-actions .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .btn-actions .btn:hover::after {
+            opacity: 1;
+        }
+        .btn-actions .btn:active {
+            transform: scale(0.95) !important;
+        }
+        .btn-actions .btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #e8ca6a);
+            color: white;
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.3);
+        }
+        .btn-actions .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(25deg);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        .btn-actions .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4);
+            color: white;
+        }
+        .btn-actions .btn-secondary {
+            background: transparent;
+            color: #4a3528;
+            border: 2.5px solid rgba(212, 175, 55, 0.2);
+        }
+        .btn-actions .btn-secondary:hover {
+            border-color: #D4AF37;
+            color: #D4AF37;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.04);
+        }
+        .btn-actions .btn-print {
+            background: transparent;
+            color: #27ae60;
+            border: 2.5px solid rgba(39, 174, 96, 0.2);
+        }
+        .btn-actions .btn-print:hover {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(39, 174, 96, 0.2);
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+        .footer-link:hover::after { width: 100%; }
+        .footer-link:hover { color: var(--text); }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .trust-box:hover::before { left: 100%; }
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .lux-footer { padding: 20px 10px 16px; margin-top: 24px; }
+            .trust-box { width: 70px; height: 70px; }
+            .footer-title { font-size: 0.8rem; margin-bottom: 8px; }
+            .footer-link { font-size: 0.7rem; }
+            .trust-wrapper { gap: 10px; }
+            .btn-actions { flex-direction: column; align-items: center; }
+            .btn-actions .btn { width: 100%; padding: 12px 20px; font-size: 0.85rem; min-width: unset; }
+            .receipt-wrapper { padding: 14px 14px 10px; border-radius: 14px; }
+            .receipt-header h1 { font-size: 1.15rem; }
+            .receipt-header .success-icon { font-size: 2.4rem; }
+            .breadcrumb-custom { font-size: 0.7rem; padding: 6px 14px; }
+            .receipt-header { padding: 12px 16px; margin-bottom: 10px; }
+            .receipt-info { grid-template-columns: 1fr; }
+            .receipt-info .info-item.full-width { grid-column: 1; }
+        }
+
+        @media (max-width: 480px) {
+            .lux-footer { padding: 16px 8px 12px; margin-top: 18px; }
+            .trust-box { width: 60px; height: 60px; }
+            .footer-title { font-size: 0.7rem; }
+            .trust-wrapper { gap: 8px; }
+            .footer-link { font-size: 0.65rem; }
+            .btn-actions .btn { font-size: 0.8rem; padding: 10px 16px; }
+            .btn-actions { margin-top: 8px; gap: 6px; }
+            .receipt-header h1 { font-size: 0.95rem; }
+            .receipt-header .success-icon { font-size: 2rem; }
+            .receipt-header p { font-size: 0.7rem; }
+            .receipt-wrapper { padding: 10px 10px 8px; border-radius: 12px; }
+            .receipt-title .bank-icon { font-size: 1.2rem; }
+            .receipt-title h2 { font-size: 0.78rem; }
+            .receipt-title .bank-name { font-size: 0.6rem; }
+            .transaction-status .status-text { font-size: 0.72rem; }
+            .receipt-info .info-item { font-size: 0.65rem; padding: 3px 0; }
+            .receipt-info .info-item .value.tracking { font-size: 0.75rem; }
+            .receipt-info .info-item .value.gold { font-size: 0.8rem; }
+            .receipt-total .total-label { font-size: 0.7rem; }
+            .receipt-total .total-value { font-size: 0.85rem; }
+            .receipt-footer p { font-size: 0.55rem; }
+            .receipt-footer .thank-you { font-size: 0.7rem; }
+            .breadcrumb-custom { font-size: 0.55rem; gap: 2px; padding: 4px 10px; margin-bottom: 8px; }
+            .success-container { padding: 3px 8px 0px; }
+            .receipt-divider { margin: 4px 0; }
+            .receipt-total { padding: 3px 0 2px; }
+            .receipt-header { margin-bottom: 8px; padding: 10px 12px; }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer { padding: 30px 0 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== محتوای اصلی ===== -->
+    <div class="main-container">
+        <div class="content-wrapper">
+            <div class="container">
+
+                <!-- مسیر راهنما -->
+                <div class="breadcrumb-custom animate-fade-up">
+                    <a href="/">خانه</a>
+                    <span class="separator">›</span>
+                    <a href="/shop/">سبد خرید</a>
+                    <span class="separator">›</span>
+                    <a href="/shop/checkout/">تسویه حساب</a>
+                    <span class="separator">›</span>
+                    <span class="current">سفارش ثبت شد</span>
+                </div>
+
+                <div class="success-container">
+
+                    <!-- هدر -->
+                    <div class="receipt-header animate-fade-up delay-1">
+                        <span class="success-icon">✅</span>
+                        <h1>سفارش در انتظار پرداخت ثبت شد</h1>
+                        <p>برای پرداخت با پشتیبانی هماهنگ کنید</p>
+                    </div>
+
+                    <!-- خلاصه سفارش -->
+                    <div class="receipt-wrapper animate-fade-up delay-2">
+
+                        <div class="receipt-title">
+                            <span class="bank-icon">🏦</span>
+                            <h2>خلاصه سفارش</h2>
+                            <span class="bank-name">Lovino</span>
+                        </div>
+
+                        <div class="transaction-status">
+                            <span class="status-text">
+                                سفارش در انتظار پرداخت ثبت شد
+                            </span>
+                        </div>
+
+                        <div class="receipt-info">
+
+                            <div class="info-item full-width">
+                                <span class="label">تاریخ و زمان</span>
+                                <span class="value">{{ paymentDate }}</span>
+                            </div>
+
+                            <div class="info-item full-width">
+                                <span class="label">مبلغ خرید</span>
+                                <span class="value gold">{{ totalPrice }} تومان</span>
+                            </div>
+
+                            <div class="info-item">
+                                <span class="label">شماره سفارش</span>
+                                <span class="value tracking">{{ trackingCode }}</span>
+                            </div>
+
+                            <div class="info-item">
+                                <span class="label">وضعیت</span>
+                                <span class="value">در انتظار پرداخت</span>
+                            </div>
+
+                        </div>
+
+                        <div class="receipt-divider">
+                            <span class="line"></span>
+                            <span class="star">✦</span>
+                            <span class="line"></span>
+                        </div>
+
+                        <div class="receipt-total">
+                            <span class="total-label">مبلغ سفارش</span>
+                            <span class="total-value">{{ totalPrice }} تومان</span>
+                        </div>
+
+                        <div class="receipt-footer">
+                            <div class="thank-you"> با تشکر از اعتماد شما 🙏</div>
+                            <p>سفارش شما ثبت شده است؛ این صفحه تأیید پرداخت نیست.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- دکمه‌ها -->
+                    <div class="btn-actions animate-fade-up delay-3">
+                        <a href="/" class="btn btn-primary">
+                            بازگشت به صفحه نخست
+                        </a>
+                        <a href="/dress/" class="btn btn-secondary">
+                            ادامه خرید
+                        </a>
+                        <button onclick="window.print()" class="btn btn-print">
+                            پرینت رسید
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.querySelectorAll('.animate-fade-up').forEach(el => {
+            el.classList.add('show');
+        });
+
+        document.querySelector('.btn-print')?.addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+
+</body>
+</html>

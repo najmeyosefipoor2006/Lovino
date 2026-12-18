@@ -1,0 +1,5 @@
+<a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
+<nav class="global-nav" aria-label="بخش‌های همراه">
+  <a href="{{ wedding_urls.chat }}" class="global-brand"><span aria-hidden="true">✳</span> همراه<span class="nav-tagline">جشن شما، با خیال راحت</span></a>
+  <div class="global-links"><a href="{{ wedding_urls.chat }}"{% if active_page == 'chat' %} aria-current="page"{% endif %}>مشاور عروسی</a><a href="{{ wedding_urls.catalog }}"{% if active_page == 'catalog' %} aria-current="page"{% endif %}>خدمات و قیمت‌ها</a><a href="{{ wedding_urls.planner }}"{% if active_page == 'planner' %} aria-current="page"{% endif %}>برنامه مراسم</a><a href="{{ wedding_urls.economy }}"{% if active_page == 'economy' %} aria-current="page"{% endif %}>عروسی اقتصادی <span aria-hidden="true">✧</span></a><a href="{{ wedding_urls.privacy }}"{% if active_page == 'privacy' %} aria-current="page"{% endif %}>حساب و حریم خصوصی</a>{% if wedding_urls.main_site %}<a href="{{ wedding_urls.main_site }}">سایت اصلی ↗</a>{% endif %}</div>
+</nav>

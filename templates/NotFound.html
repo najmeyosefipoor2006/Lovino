@@ -1,0 +1,581 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>صفحه‌ای یافت نشد | Lovino</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت به همه عناصر ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #e8ca6a;
+            --gold-dark: #b8962f;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --text: #4a3528;
+            --text-light: #7a6558;
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg-main:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fdf6f2 0%, #f8ede8 40%, #f5e6df 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== بخش اصلی ===== */
+        .content-wrapper {
+            flex: 1 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            min-height: calc(100vh - 160px);
+        }
+
+        /* ===== باکس ۴۰۴ ===== */
+        .error-container {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(212, 175, 55, 0.10);
+            box-shadow: 0 25px 60px rgba(74, 53, 40, 0.10);
+            animation: errorFloat 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .error-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.03), transparent 60%);
+            animation: glowRotate 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glowRotate {
+            0%   { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes errorFloat {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-8px); }
+        }
+
+        /* عدد ۴۰۴ */
+        .error-container .error-number {
+            font-size: 8rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            animation: numberPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.05); }
+        }
+
+        /* آیکون */
+        .error-container .error-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 6px;
+            position: relative;
+            z-index: 1;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50%      { transform: translateY(-12px) rotate(8deg); }
+        }
+
+        /* خط طلایی */
+        .error-container .gold-line {
+            width: 70px;
+            height: 4px;
+            margin: 0 auto 14px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            position: relative;
+            z-index: 1;
+        }
+
+        .error-container h2 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text);
+            margin: 6px 0 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .error-container .error-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 2;
+            max-width: 450px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* دکمه‌ها */
+        .error-container .btn-group-404 {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-home {
+            padding: 10px 26px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-home:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 36px rgba(212, 175, 55, 0.35);
+            color: white;
+        }
+
+        .btn-home .icon-emoji {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-home:hover .icon-emoji {
+            transform: translateX(-4px);
+        }
+
+        .btn-back {
+            padding: 10px 26px;
+            border-radius: 50px;
+            border: 2px solid rgba(212, 175, 55, 0.25);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.10);
+        }
+
+        .btn-back .icon-emoji {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-back:hover .icon-emoji {
+            transform: translateX(4px);
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--text);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== انیمیشن اسکرول ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .error-container {
+                padding: 30px 20px !important;
+                border-radius: 20px;
+            }
+            .error-container .error-number {
+                font-size: 5.5rem;
+            }
+            .error-container h2 {
+                font-size: 1.3rem;
+            }
+            .btn-group-404 {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .btn-home,
+            .btn-back {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            .content-wrapper {
+                padding: 15px 12px;
+                min-height: calc(100vh - 140px);
+            }
+            .lux-footer {
+                padding: 20px 10px 16px;
+                margin-top: 24px;
+            }
+            .trust-box {
+                width: 70px;
+                height: 70px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+                margin-bottom: 8px;
+            }
+            .footer-link {
+                font-size: 0.7rem;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .error-container {
+                padding: 22px 14px !important;
+                border-radius: 16px;
+            }
+            .error-container .error-number {
+                font-size: 4rem;
+            }
+            .error-container .error-icon {
+                font-size: 2.4rem;
+            }
+            .error-container h2 {
+                font-size: 1.1rem;
+            }
+            .error-container .error-description {
+                font-size: 0.85rem;
+                margin-bottom: 16px;
+            }
+            .btn-home,
+            .btn-back {
+                font-size: 0.8rem;
+                padding: 8px 16px;
+            }
+            .lux-footer {
+                padding: 16px 8px 12px;
+                margin-top: 18px;
+            }
+            .trust-box {
+                width: 60px;
+                height: 60px;
+            }
+            .footer-title {
+                font-size: 0.7rem;
+            }
+            .trust-wrapper {
+                gap: 8px;
+            }
+            .footer-link {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- ===== هدر مشترک ===== -->
+        {% include "partials/header.html" %}
+
+        <!-- ===== محتوای ۴۰۴ ===== -->
+        <div class="content-wrapper">
+            <div class="error-container p-4 p-md-5 reveal">
+
+                <span class="error-icon">🔍</span>
+
+                <div class="error-number">404</div>
+
+                <div class="gold-line"></div>
+
+                <h2>اوه! صفحه‌ای که دنبالش هستی پیدا نشد</h2>
+
+                <p class="error-description">
+                    به نظر می‌رسد نشانی که وارد کرده‌اید اشتباه است یا صفحه مورد نظر حذف شده‌است.
+                    اما نگران نباشید، ما اینجا هستیم تا شما را به مسیر درست هدایت کنیم.
+                </p>
+
+                <div class="btn-group-404">
+                    <a href="/" class="btn-home">
+                        <span class="icon-emoji">🏠</span>
+                        بازگشت به صفحه اصلی
+                    </a>
+                    <a href="javascript:history.back()" class="btn-back">
+                        بازگشت به صفحه قبل
+                        <span class="icon-emoji">⬅️</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== انیمیشن اسکرول ===== */
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.10 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        /* ===== افکت هدر هنگام اسکرول ===== */
+        const header = document.querySelector('.top-strip-inner');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 40) {
+                header.style.background = 'rgba(255, 248, 243, 0.94)';
+                header.style.backdropFilter = 'blur(24px)';
+            } else {
+                header.style.background = 'linear-gradient(180deg, rgba(255,248,243,0.92), rgba(255,235,225,0.78))';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تست شخصیت شناسی لوکس</title>
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها و ریست ===== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 210, 195, .5), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(230, 179, 30, .08), transparent 40%),
+                linear-gradient(135deg, #F8DAD2 0%, #FDF1ED 45%, #FFF5F2 100%);
+            min-height: 100vh;
+            display: block;
+            color: #1a1a1a;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        /* ===== بنر ===== */
+        .hero-banner-wrapper {
+            text-align: center;
+            margin: 15px auto 25px;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            width: 85%;
+            display: block;
+            background: transparent;
+        }
+        .hero-banner {
+            width: 100%;
+            max-width: 1200px;
+            height: 500px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            z-index: 1;
+            display: block;
+            margin: 0 auto;
+        }
+        .hero-banner:hover {
+            transform: scale(1.002);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+        .hero-banner-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1), transparent);
+            transform: skewX(-15deg);
+            animation: glassShineSlow 6s ease-in-out infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+        @keyframes glassShineSlow {
+            0%   { left: -100%; opacity: 0; }
+            20%  { opacity: 0.5; }
+            40%  { opacity: 0.8; }
+            60%  { opacity: 0.5; }
+            80%  { left: 100%; opacity: 0.2; }
+            100% { left: 100%; opacity: 0; }
+        }
+        .hero-banner-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(212, 175, 55, 0.04) 50%, rgba(255, 255, 255, 0.04) 100%);
+            pointer-events: none;
+            border-radius: 24px;
+            z-index: 1;
+        }
+        .hero-banner-wrapper:hover .hero-banner {
+            filter: brightness(1.005);
+            transition: all 0.4s ease;
+        }
+
+        .quiz-wrapper {
+            width: 100%;
+            max-width: 850px;
+            padding: 10px;
+            perspective: 1600px;
+        }
+
+        /* ===== کارت اصلی ===== */
+        @keyframes cardFloat {
+            0%   { transform: translateY(0px) rotateX(0deg); }
+            50%  { transform: translateY(-8px) rotateX(1deg); }
+            100% { transform: translateY(0px) rotateX(0deg); }
+        }
+
+        .quiz-card {
+            animation: cardFloat 7s ease-in-out infinite;
+            transform-style: preserve-3d;
+            --x: 50%;
+            --y: 50%;
+            background:
+                radial-gradient(circle at var(--x) var(--y), rgba(212, 175, 55, .18), transparent 45%),
+                linear-gradient(145deg, rgba(255, 255, 255, .92), rgba(235, 245, 255, .85));
+            backdrop-filter: blur(18px);
+            border-radius: 26px;
+            border: 1px solid rgba(212, 175, 55, .2);
+            box-shadow: 0 40px 80px rgba(212, 175, 55, .15), 0 20px 40px rgba(0, 0, 0, .06);
+            transform-style: preserve-3d;
+            transition: transform .25s ease, box-shadow .3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-card .light-ray {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, .4), transparent 60%);
+            top: -200px;
+            right: -200px;
+            animation: rotateLight 18s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateLight {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .quiz-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #D4AF37, #FFD700, #D4AF37, transparent);
+            background-size: 300% 100%;
+            animation: goldBar 6s linear infinite;
+        }
+
+        @keyframes goldBar {
+            0%   { background-position: -300%; }
+            100% { background-position: 300%; }
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .question-badge {
+            letter-spacing: .5px;
+            background: linear-gradient(135deg, #FFF6E0, #E8D9A8, #F4E4BC);
+            color: #7A5C00;
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, .35), inset 0 1px 2px rgba(255, 255, 255, .6);
+            border: 1px solid rgba(212, 175, 55, .4);
+            animation: badgeGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%   { box-shadow: 0 0 6px rgba(212, 175, 55, .3); }
+            50%  { box-shadow: 0 0 18px rgba(212, 175, 55, .6); }
+            100% { box-shadow: 0 0 6px rgba(212, 175, 55, .3); }
+        }
+
+        .progress-box {
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #f1f1f1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #CFAF2E, #FFD700, #E6C55C);
+            box-shadow: 0 0 12px rgba(212, 175, 55, .6);
+            transition: width .5s ease;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            line-height: 1.9;
+            margin-bottom: 35px;
+            min-height: 70px;
+            transition: opacity .3s, transform .3s;
+            transform: translateZ(40px);
+            animation: questionFade .5s ease;
+        }
+
+        @keyframes questionFade {
+            from { opacity: 0; transform: translateY(20px) translateZ(20px); }
+            to   { opacity: 1; transform: translateY(0) translateZ(40px); }
+        }
+
+        /* ===== گزینه‌ها ===== */
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .option-item {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 14px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transform: translateZ(25px);
+            transition: transform .25s, box-shadow .25s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .04);
+            animation: optionFade .6s ease both;
+        }
+
+        .option-item:nth-child(1) { animation-delay: .05s; }
+        .option-item:nth-child(2) { animation-delay: .1s; }
+        .option-item:nth-child(3) { animation-delay: .15s; }
+        .option-item:nth-child(4) { animation-delay: .2s; }
+        .option-item:nth-child(5) { animation-delay: .25s; }
+
+        @keyframes optionFade {
+            from { opacity: 0; transform: translateY(15px) translateZ(10px); }
+            to   { opacity: 1; transform: translateY(0) translateZ(25px); }
+        }
+
+        .option-item:hover {
+            transform: translateZ(35px) scale(1.02);
+            border-color: #D4AF37;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, .2);
+        }
+
+        .option-item.selected {
+            border-color: #D4AF37;
+            background: linear-gradient(90deg, #FFF6EE, #FFFDF6);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, .25);
+        }
+
+        .radio-mark {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            position: relative;
+            transition: .25s;
+        }
+
+        .radio-mark::after {
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D4AF37;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: .25s;
+        }
+
+        .option-item.selected .radio-mark {
+            border-color: #D4AF37;
+            box-shadow: 0 0 10px rgba(212, 175, 55, .5);
+        }
+        .option-item.selected .radio-mark::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== دکمه‌ها ===== */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #E6B31E, #D4AF37);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, .4);
+            position: relative;
+            overflow: hidden;
+            font-size: .95rem;
+        }
+
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 35px rgba(212, 175, 55, .5);
+        }
+        .btn-next:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .btn-next::after {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .6), transparent);
+            top: 0;
+            left: -120%;
+            transition: .6s;
+        }
+        .btn-next:hover::after {
+            left: 120%;
+        }
+
+        .btn-prev {
+            background: #fff;
+            border: 1px solid rgba(212, 175, 55, .5);
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #B7950B;
+            cursor: pointer;
+            transition: .25s;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .05);
+            font-size: .95rem;
+        }
+
+        .btn-prev:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, .2);
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: #5b4037;
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: #D4AF37;
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: #5b4037;
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.3), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.25), 0 0 0 0.5px rgba(212, 175, 55, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), rgba(212, 175, 55, 0.2), transparent);
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-banner-wrapper {
+                width: 92%;
+                margin: 10px auto 20px;
+            }
+            .hero-banner {
+                height: 250px;
+            }
+            .content-wrapper {
+                padding: 15px 10px;
+            }
+            .quiz-wrapper {
+                padding: 6px;
+            }
+            .quiz-card {
+                padding: 20px 16px !important;
+                border-radius: 20px;
+            }
+            .question-text {
+                font-size: 1.1rem;
+                line-height: 2;
+                margin-bottom: 20px;
+                min-height: 60px;
+            }
+            .options-stack {
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+            .option-item {
+                padding: 13px 16px;
+                font-size: .9rem;
+                border-radius: 12px;
+            }
+            .radio-mark {
+                width: 17px;
+                height: 17px;
+            }
+            .radio-mark::after {
+                width: 7px;
+                height: 7px;
+            }
+            .question-badge {
+                font-size: .68rem;
+                padding: 4px 12px;
+            }
+            .progress-box {
+                margin-bottom: 16px;
+            }
+            .progress-bar {
+                height: 6px;
+            }
+            .nav-footer {
+                gap: 8px;
+            }
+            .btn-next,
+            .btn-prev {
+                padding: 10px 16px;
+                font-size: .82rem;
+                border-radius: 10px;
+            }
+            .option-item:hover {
+                transform: none;
+                box-shadow: 0 8px 18px rgba(0, 0, 0, .06);
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .lux-footer {
+                padding: 25px 0 20px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: 0.8rem;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 180px;
+            }
+            .quiz-card {
+                padding: 16px 12px !important;
+                border-radius: 16px;
+            }
+            .question-text {
+                font-size: 1rem;
+                margin-bottom: 16px;
+            }
+            .option-item {
+                padding: 11px 14px;
+                font-size: .85rem;
+            }
+            .btn-next,
+            .btn-prev {
+                padding: 8px 14px;
+                font-size: .75rem;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 0 15px;
+                margin-top: 10px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+            .quiz-card {
+                padding: 35px 30px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <!-- ===== هدر مشترک ===== -->
+        {% include "partials/header.html" %}
+
+        <!-- ===== بنر ===== -->
+        <div class="hero-banner-wrapper">
+            <img src="/img/personality/2.png" alt="بنر تست شخصیت" class="hero-banner">
+        </div>
+
+        <!-- ===== محتوای اصلی ===== -->
+        <div class="content-wrapper">
+            <div class="quiz-wrapper">
+                <div class="quiz-card p-4 p-md-5">
+                    <div class="light-ray"></div>
+
+                    <div class="badge-container">
+                        <div id="qBadge" class="question-badge">سوال ۱ از ۴۸</div>
+                    </div>
+
+                    <div class="progress-box">
+                        <div class="progress-bar">
+                            <div id="pFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div id="qText" class="question-text">در حال بارگذاری...</div>
+
+                    <div class="options-stack">
+                        <div class="option-item" onclick="selectScore(5)">
+                            <span>کاملاً موافقم</span>
+                            <div class="radio-mark"></div>
+                        </div>
+                        <div class="option-item" onclick="selectScore(4)">
+                            <span>موافقم</span>
+                            <div class="radio-mark"></div>
+                        </div>
+                        <div class="option-item" onclick="selectScore(3)">
+                            <span>نظری ندارم</span>
+                            <div class="radio-mark"></div>
+                        </div>
+                        <div class="option-item" onclick="selectScore(2)">
+                            <span>مخالفم</span>
+                            <div class="radio-mark"></div>
+                        </div>
+                        <div class="option-item" onclick="selectScore(1)">
+                            <span>کاملاً مخالفم</span>
+                            <div class="radio-mark"></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-footer">
+                        <button id="prevBtn" class="btn-prev" onclick="handlePrev()">
+                            <span style="font-size:1.2rem;">‹</span>
+                            سوال قبلی
+                        </button>
+                        <button id="nextBtn" class="btn-next" disabled onclick="handleNext()">
+                            سوال بعدی
+                            <span style="font-size:1.2rem;">›</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== بانک سوالات ۴۸ تایی ===== */
+        const questions = [
+            { id: 1, text: "وقتی شریک عاطفی‌ام دیر جواب پیام‌هایم را می‌دهد، ذهنم به سرعت به سمت سناریوهای منفی می‌رود.", dimension: "attachmentAnx" },
+            { id: 2, text: "اگر مدتی توجه و محبت شریکم کمتر شود، ناخودآگاه می‌ترسم که شاید در حال فاصله گرفتن از من است.", dimension: "attachmentAnx" },
+            { id: 3, text: "در روابط، معمولاً بیش از طرف مقابلم نگران آینده‌ی رابطه هستم.", dimension: "attachmentAnx" },
+            { id: 4, text: "وقتی احساس می‌کنم شریکم کمی سرد شده، درونم به هم می‌ریزد و میل دارم سریعاً نگرانی را برطرف کنم.", dimension: "attachmentAnx" },
+            { id: 5, text: "گاهی احساس می‌کنم در رابطه آن‌قدر روی احساسات و نشانه‌ها حساس هستم که خودم هم خسته می‌شوم.", dimension: "attachmentAnx" },
+            { id: 6, text: "اگر شریک عاطفی‌ام برای مدتی در دسترس نباشد، آرام شدن برایم سخت است.", dimension: "attachmentAnx" },
+            { id: 7, text: "در لحظاتی که احساس ناامنی عاطفی می‌کنم، سخت می‌توانم به خودم یادآوری کنم که ارزشمند هستم.", dimension: "attachmentAnx" },
+            { id: 8, text: "وقتی کسی بیش از حد به من نزدیک می‌شود، احساس می‌کنم باید فاصله بگیرم تا کنترل خودم را حفظ کنم.", dimension: "attachmentAvoid" },
+            { id: 9, text: "صحبت کردن درباره‌ی احساسات عمیق، ترس‌ها و آسیب‌هایم برایم سخت است.", dimension: "attachmentAvoid" },
+            { id: 10, text: "در روابط، معمولاً نگه داشتن بخشی از خودم به عنوان «حریم خصوصی» برایم مهم است.", dimension: "attachmentAvoid" },
+            { id: 11, text: "وقتی طرف مقابلم ناراحت است، ممکن است ناخودآگاه منطقی و خنثی شوم.", dimension: "attachmentAvoid" },
+            { id: 12, text: "تعهدهای بلندمدت گاهی در من احساس فشار و محدود شدن ایجاد می‌کند.", dimension: "attachmentAvoid" },
+            { id: 13, text: "اگر شریک عاطفی‌ام بخواهد همه چیز را با من شریک شود، دروناً مقاومت پیدا می‌کنم.", dimension: "attachmentAvoid" },
+            { id: 14, text: "در برخورد با ناراحتی‌ها، ترجیح می‌دهم در خلوت خودم مسئله را حل کنم.", dimension: "attachmentAvoid" },
+            { id: 15, text: "می‌توانم درباره‌ی ترس‌ها و بخش‌های آسیب‌پذیر شخصیت خودم با شریک عاطفی‌ام صحبت کنم.", dimension: "intimacy" },
+            { id: 16, text: "وقتی شریکم از گذشته‌ی سختش صحبت می‌کند، توان شنیدن بدون قضاوت را دارم.", dimension: "intimacy" },
+            { id: 17, text: "اعتقاد دارم که بدون نشان دادن آسیب‌پذیری، صمیمیت واقعی شکل نمی‌گیرد.", dimension: "intimacy" },
+            { id: 18, text: "در رابطه، نیاز دارم گاهی فقط از نظر عاطفی «دیده و درک» شوم.", dimension: "intimacy" },
+            { id: 19, text: "می‌توانم با کلمات یا رفتار، به شریکم نشان دهم که احساساتش برای من محترم است.", dimension: "intimacy" },
+            { id: 20, text: "برایم مهم است که هر دو نفر فضای امنی برای حرف‌های سخت داشته باشند.", dimension: "intimacy" },
+            { id: 21, text: "اگر شریکم بخواهد درباره‌ی دنیای درونی‌ام بیشتر بداند، می‌توانم به تدریج باز شوم.", dimension: "intimacy" },
+            { id: 22, text: "وقتی عصبانی می‌شوم، کنترل لحنم برایم سخت می‌شود و حرف‌های تند می‌زنم.", dimension: "conflict" },
+            { id: 23, text: "در زمان بحث، گاهی بیشتر تمرکزم روی این است که «حق با چه کسی است».", dimension: "conflict" },
+            { id: 24, text: "بعد از دعوا، معمولاً می‌توانم احساساتم را آرام کنم و برای گفتگو برگردم.", dimension: "conflict" },
+            { id: 25, text: "در تعارض‌ها، گاهی عقب‌نشینی می‌کنم اما در درونم رنجش را حمل می‌کنم.", dimension: "conflict" },
+            { id: 26, text: "ترجیح می‌دهم شریکم ناراحتی‌اش را مستقیم مطرح کند تا اینکه ناگهان منفجر شود.", dimension: "conflict" },
+            { id: 27, text: "در زمان عصبانیت، توان این را دارم که از توهین و تحقیر پرهیز کنم.", dimension: "conflict" },
+            { id: 28, text: "معمولاً بعد از دعوا، می‌توانم به سهم خودم در شکل‌گیری مشکل نگاه کنم.", dimension: "conflict" },
+            { id: 29, text: "نیاز دارم بخشی از زمان و علایقم کاملاً به خودم اختصاص داشته باشد.", dimension: "independence" },
+            { id: 30, text: "اگر شریکم زیاد وارد حریم‌های شخصی‌ام شود، احساس فشار می‌کنم.", dimension: "independence" },
+            { id: 31, text: "معتقدم داشتن هویت مستقل برای هر دو نفر در رابطه ضروری است.", dimension: "independence" },
+            { id: 32, text: "اگر شریکم بیش از حد به من وابسته شود، ممکن است از او فاصله بگیرم.", dimension: "independence" },
+            { id: 33, text: "وقتی زمانی را به تنهایی اختصاص می‌دهم، دوست دارم شریکم آن را بی‌علاقگی تعبیر نکند.", dimension: "independence" },
+            { id: 34, text: "اگر شریکم بخواهد دائماً در جریان جزئی‌ترین کارهای من باشد، احساس کنترل شدن می‌کنم.", dimension: "independence" },
+            { id: 35, text: "به طور کلی، تا زمانی که دلیلی روشن نداشته باشم، به شریکم اعتماد می‌کنم.", dimension: "trust" },
+            { id: 36, text: "تجربه‌های گذشته (خیانت، دروغ) اعتماد کردن را برایم سخت‌تر کرده است.", dimension: "trust" },
+            { id: 37, text: "می‌توانم بدون غرق شدن در بدگمانی، با شریکم درباره‌ی احساساتم گفتگو کنم.", dimension: "trust" },
+            { id: 38, text: "وقتی شریکم رفتار مبهم دارد، ذهنم روی جنبه‌های منفی تمرکز می‌کند.", dimension: "trust" },
+            { id: 39, text: "هماهنگی بین حرف و رفتار شریکم برای امنیت من ضروری است.", dimension: "trust" },
+            { id: 40, text: "اگر به صداقت شریکم مطمئن شوم، می‌توانم بدگمانی‌ها را کنار بگذارم.", dimension: "trust" },
+            { id: 41, text: "وقتی ناراحتم، معمولاً در ابتدا آن را غیرمستقیم (سکوت، سردی) نشان می‌دهم.", dimension: "communication" },
+            { id: 42, text: "برایم سخت نیست که مستقیماً بگویم از چه موضوعی ناراحت شدم.", dimension: "communication" },
+            { id: 43, text: "گاهی انتظار دارم شریکم بدون اینکه من چیزی بگویم، خودش بفهمد چه شده.", dimension: "communication" },
+            { id: 44, text: "در گفتگوها تلاش می‌کنم حرف‌های شریکم را بازگو کنم تا مطمئن شوم درست فهمیده‌ام.", dimension: "communication" },
+            { id: 45, text: "اگر نیازهایم نادیده گرفته شود، ممکن است ناگهان سرد شوم یا فاصله بگیرم.", dimension: "communication" },
+            { id: 46, text: "می‌توانم به شکل مشخص بگویم به چه چیزی نیاز دارم بدون احساس ضعف.", dimension: "communication" },
+            { id: 47, text: "گاهی از ترس واکنش طرف مقابل، بخش‌هایی از حقیقت را نگه می‌دارم.", dimension: "communication" },
+            { id: 48, text: "صداقت شریکم درباره احساساتش را نشانه‌ی احترام و صمیمیت می‌بینم.", dimension: "communication" }
+        ];
+
+        let currentIndex = 0;
+        let responses = {};
+
+        /* ===== رندر سوال ===== */
+        function render() {
+            const q = questions[currentIndex];
+            document.getElementById("qBadge").textContent = `سوال ${currentIndex + 1} از ${questions.length}`;
+            document.getElementById("qText").textContent = q.text;
+
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+
+            if (responses[q.id]) {
+                const val = responses[q.id];
+                document.querySelector(`.option-item[onclick="selectScore(${val})"]`).classList.add('selected');
+                document.getElementById("nextBtn").disabled = false;
+            } else {
+                document.getElementById("nextBtn").disabled = true;
+            }
+
+            const percent = Math.round((currentIndex / questions.length) * 100);
+            document.getElementById("pFill").style.width = percent + "%";
+        }
+
+        /* ===== انتخاب گزینه ===== */
+        function selectScore(val) {
+            const q = questions[currentIndex];
+            responses[q.id] = val;
+
+            document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+
+            const items = document.querySelectorAll('.option-item');
+            if (val === 5) items[0].classList.add('selected');
+            else if (val === 4) items[1].classList.add('selected');
+            else if (val === 3) items[2].classList.add('selected');
+            else if (val === 2) items[3].classList.add('selected');
+            else if (val === 1) items[4].classList.add('selected');
+
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        /* ===== رفتن به سوال بعدی ===== */
+        function handleNext() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                render();
+            } else {
+                saveQuizAndRedirect();
+            }
+        }
+
+        /* ===== رفتن به سوال قبلی ===== */
+        function handlePrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                render();
+            }
+        }
+
+        /* ===== محاسبه پروفایل ===== */
+        function calculateProfile() {
+            const scores = {
+                attachmentAnx: [],
+                attachmentAvoid: [],
+                intimacy: [],
+                conflict: [],
+                independence: [],
+                trust: [],
+                communication: []
+            };
+            questions.forEach(q => {
+                if (responses[q.id]) scores[q.dimension].push(responses[q.id]);
+            });
+
+            const avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 3;
+
+            const profile = {
+                attachmentAnx: avg(scores.attachmentAnx),
+                attachmentAvoid: avg(scores.attachmentAvoid),
+                intimacyAvg: avg(scores.intimacy),
+                conflictAvg: avg(scores.conflict),
+                autonomyAvg: avg(scores.independence),
+                trustAvg: avg(scores.trust),
+                communicationAvg: avg(scores.communication),
+                warmthAvg: 3.5,
+                loveAvg: 3.5,
+                blindspotsAvg: 3.0
+            };
+            profile.code = inferTypeCode(profile);
+            return profile;
+        }
+
+        /* ===== استخراج کد تیپ ===== */
+        function inferTypeCode(p) {
+            const lvl = v => v <= 2.2 ? 'low' : (v <= 3.2 ? 'mid' : 'high');
+            const anx = lvl(p.attachmentAnx),
+                avd = lvl(p.attachmentAvoid);
+            if (anx !== 'high' && avd !== 'high') return 'SEC-INT-BAL-AUT-OPN';
+            if (anx === 'high' && avd === 'high') return 'A-AV-AE-IN-TR-CM';
+            if (anx === 'high') return 'ANX-HGH-VUL-DEP-LOWTR';
+            return 'AVA-IND-SOL-DEF-RES';
+        }
+
+        /* ===== ذخیره و هدایت ===== */
+        async function saveQuizAndRedirect() {
+            const profile = calculateProfile();
+            try {
+                const res = await fetch('/quiz/?action=save_quiz', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+                    body: JSON.stringify(profile)
+                });
+                const result = await res.json();
+                if (result.success) {
+                    localStorage.setItem('last_quiz_id', result.quiz_id);
+                    window.location.href = '/quiz/result/?id=' + result.quiz_id;
+                } else {
+                    alert('خطا در ذخیره: ' + (result.error || 'مشخص نیست'));
+                }
+            } catch (e) {
+                alert('خطا در ارتباط با سرور: ' + e.message);
+            }
+        }
+
+        render();
+    </script>
+
+</body>
+</html>

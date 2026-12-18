@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    {% load static %}<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ service.name }} | خدمات عروسی</title>
+    <link rel="stylesheet" href="{% static 'ai_chat/design.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f7fb;
+            color: #252535;
+            font-family: Tahoma, sans-serif;
+            line-height: 2;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .card {
+            margin-top: 20px;
+            padding: 28px;
+            background: white;
+            border: 1px solid #e9e9ee;
+            border-radius: 16px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 26px;
+        }
+
+        h2 {
+            margin-top: 28px;
+            font-size: 20px;
+        }
+
+        a {
+            color: #7542a6;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            background: #f0e8f8;
+            color: #65338f;
+        }
+
+        .notice {
+            padding: 12px;
+            background: #fff5dc;
+            border-radius: 8px;
+        }
+
+        dl {
+            margin: 0;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        dt {
+            color: #666;
+        }
+
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 550px) {
+            .row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="{% static 'ai_chat/theme.css' %}"></head>
+
+<body>
+{% include 'includes/navigation.html' with active_page='catalog' %}
+<main class="container" id="mainContent" tabindex="-1">
+    <a href="{% url 'catalog:service_list' %}">
+        بازگشت به فهرست خدمات
+    </a>
+
+    <article class="card">
+        <h1>{{ service.name }}</h1>
+
+        <span class="badge">
+            {% if hall %}
+                تالار
+            {% elif salon %}
+                آرایشگاه
+            {% else %}
+                {{ service.get_service_type_display }}
+            {% endif %}
+        </span>
+
+        {% if service.is_demo %}
+            <p class="notice">
+                این اطلاعات نمایشی است و نباید مبنای رزرو یا پرداخت قرار گیرد.
+            </p>
+        {% endif %}
+
+        <h2>اطلاعات عمومی</h2>
+
+        <dl>
+            <div class="row">
+                <dt>شهر</dt>
+                <dd>{{ service.city|default:"ثبت نشده" }}</dd>
+            </div>
+
+            <div class="row">
+                <dt>آدرس</dt>
+                <dd>{{ service.address|default:"ثبت نشده" }}</dd>
+            </div>
+
+            <div class="row">
+                <dt>شماره تماس</dt>
+                <dd>
+                    <bdi>{{ service.phone|default:"ثبت نشده" }}</bdi>
+                </dd>
+            </div>
+
+            <div class="row">
+                <dt>قیمت پایه</dt>
+                <dd>
+                    {% if service.base_price != None %}
+                        {{ service.base_price|floatformat:"0" }} تومان
+                    {% else %}
+                        نیاز به استعلام
+                    {% endif %}
+                </dd>
+            </div>
+            <div class="row"><dt>روش محاسبه</dt><dd>{{ service.get_pricing_mode_display }}</dd></div>
+            {% if service.price_per_guest != None %}<div class="row"><dt>قیمت هر مهمان</dt><dd>{{ service.price_per_guest|floatformat:"0" }} تومان</dd></div>{% endif %}
+            <div class="row"><dt>تاریخ بررسی قیمت</dt><dd>{{ service.last_price_checked_at|default:"ثبت نشده" }}</dd></div>
+
+            {% if service.description %}
+                <div class="row">
+                    <dt>توضیحات</dt>
+                    <dd>{{ service.description }}</dd>
+                </div>
+            {% endif %}
+
+            {% if service.website_url %}
+                <div class="row">
+                    <dt>وب‌سایت</dt>
+                    <dd>
+                        <a href="{{ service.website_url }}" target="_blank" rel="noopener">
+                            {{ service.website_url }}
+                        </a>
+                    </dd>
+                </div>
+            {% endif %}
+
+            {% if service.instagram_url %}
+                <div class="row">
+                    <dt>اینستاگرام</dt>
+                    <dd>
+                        <a href="{{ service.instagram_url }}" target="_blank" rel="noopener">
+                            {{ service.instagram_url }}
+                        </a>
+                    </dd>
+                </div>
+            {% endif %}
+        </dl>
+
+        {% if hall %}
+            <h2>مشخصات تالار</h2>
+
+            <dl>
+                <div class="row">
+                    <dt>حداقل ظرفیت</dt>
+                    <dd>
+                        {% if hall.min_capacity != None %}
+                            {{ hall.min_capacity }} نفر
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>حداکثر ظرفیت</dt>
+                    <dd>
+                        {% if hall.max_capacity != None %}
+                            {{ hall.max_capacity }} نفر
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>پارکینگ</dt>
+                    <dd>
+                        {{ hall.has_parking|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>فضای باز</dt>
+                    <dd>
+                        {{ hall.has_open_space|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>سالن مراسم</dt>
+                    <dd>
+                        {{ hall.has_ceremony_hall|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>مجوز برگزاری</dt>
+                    <dd>
+                        {{ hall.event_license|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+            </dl>
+
+        {% elif salon %}
+            <h2>مشخصات آرایشگاه</h2>
+
+            <dl>
+                <div class="row">
+                    <dt>گروه مشتریان</dt>
+                    <dd>
+                        {{ salon.get_gender_display|default:"ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>حداقل ظرفیت پذیرش</dt>
+                    <dd>
+                        {% if salon.min_capacity != None %}
+                            {{ salon.min_capacity }} نفر
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>حداکثر ظرفیت پذیرش</dt>
+                    <dd>
+                        {% if salon.max_capacity != None %}
+                            {{ salon.max_capacity }} نفر
+                        {% else %}
+                            ثبت نشده
+                        {% endif %}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>اتاق عروس</dt>
+                    <dd>
+                        {{ salon.has_bridal_room|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>خدمات میکاپ</dt>
+                    <dd>
+                        {{ salon.offers_makeup|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>خدمات مو</dt>
+                    <dd>
+                        {{ salon.offers_hair_styling|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+
+                <div class="row">
+                    <dt>پارکینگ</dt>
+                    <dd>
+                        {{ salon.has_parking|yesno:"دارد,ندارد,ثبت نشده" }}
+                    </dd>
+                </div>
+            </dl>
+        {% endif %}
+    </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,877 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>مجله Lovino | بلاگ</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== تنظیمات پایه ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #e8ca6a;
+            --gold-dark: #b8962f;
+            --gold-soft: rgba(212, 175, 55, 0.12);
+            --text: #4a3528;
+            --text-light: #7a6558;
+            --text-muted: #a89386;
+            --shadow-sm: 0 4px 20px rgba(74, 53, 40, 0.06);
+            --shadow-md: 0 12px 40px rgba(74, 53, 40, 0.08);
+            --shadow-gold: 0 15px 40px rgba(212, 175, 55, 0.20);
+            --radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg-main:
+                radial-gradient(ellipse at 10% 20%, rgba(255, 215, 200, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #fdf6f2 0%, #f8ede8 40%, #f5e6df 100%);
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 12px 0 30px;
+        }
+
+        /* ===== بخش هدر بلاگ ===== */
+        .blog-hero {
+            padding: 28px 14px 20px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, rgba(255, 215, 200, 0.20), rgba(212, 175, 55, 0.06));
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        .blog-hero .hero-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 6px;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        .blog-hero h1 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.3;
+        }
+
+        .blog-hero .subtitle {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            max-width: 500px;
+            margin: 6px auto 0;
+            line-height: 1.8;
+        }
+
+        .blog-hero .gold-line {
+            width: 70px;
+            height: 3px;
+            margin: 10px auto 0;
+            border-radius: 50px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        @media (max-width: 480px) {
+            .blog-hero { padding: 20px 12px 16px; margin-bottom: 18px; }
+            .blog-hero h1 { font-size: 1.4rem; }
+            .blog-hero .hero-icon { font-size: 1.8rem; }
+            .blog-hero .subtitle { font-size: 0.75rem; }
+        }
+
+        /* ===== کارت‌های بلاگ (لینک‌دار) ===== */
+        .blog-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-gold), var(--shadow-md);
+            border-color: rgba(212, 175, 55, 0.20);
+        }
+
+        .blog-card .image-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 180px;
+            flex-shrink: 0;
+        }
+
+        .blog-card .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .blog-card:hover .image-wrap img {
+            transform: scale(1.05);
+        }
+
+        .blog-card .image-wrap .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px 14px 10px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.30));
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .blog-card .image-wrap .category-badge {
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            color: var(--gold-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .blog-card .image-wrap .read-time {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.6rem;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 2px 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+        }
+
+        .blog-card .body {
+            padding: 14px 14px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card .body .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .blog-card .body .meta .divider {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.4;
+        }
+
+        .blog-card .body .title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+
+        .blog-card .body .title a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline;
+        }
+
+        .blog-card .body .title a:hover {
+            color: var(--gold-dark);
+        }
+
+        .blog-card .body .excerpt {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.8rem;
+            flex: 1;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-card .body .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.06);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .blog-card .body .footer .author {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blog-card .body .footer .author .avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .blog-card .body .footer .author .name {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .blog-card .body .footer .btn-read {
+            padding: 5px 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.20);
+        }
+
+        .blog-card .body .footer .btn-read:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.30);
+            color: white;
+        }
+
+        /* ===== کارت‌های NotFound (با حاشیه طلایی در هاور) ===== */
+        .blog-card-notfound {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .blog-card-notfound:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+
+        .blog-card-notfound .image-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 180px;
+            flex-shrink: 0;
+        }
+
+        .blog-card-notfound .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .blog-card-notfound:hover .image-wrap img {
+            transform: scale(1.05);
+        }
+
+        .blog-card-notfound .image-wrap .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 18px 14px 10px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.30));
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .blog-card-notfound .image-wrap .category-badge {
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            color: var(--gold-dark);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .blog-card-notfound .image-wrap .read-time {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.6rem;
+            font-weight: 500;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 2px 8px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+        }
+
+        .blog-card-notfound .body {
+            padding: 14px 14px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card-notfound .body .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .blog-card-notfound .body .meta .divider {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.4;
+        }
+
+        .blog-card-notfound .body .title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.6;
+            margin-bottom: 6px;
+        }
+
+        .blog-card-notfound .body .title a {
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline;
+        }
+
+        .blog-card-notfound .body .title a:hover {
+            color: var(--gold-dark);
+        }
+
+        .blog-card-notfound .body .excerpt {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.8rem;
+            flex: 1;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .blog-card-notfound .body .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.06);
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .blog-card-notfound .body .footer .author {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .blog-card-notfound .body .footer .author .avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .blog-card-notfound .body .footer .author .name {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .blog-card-notfound .body .footer .btn-read {
+            padding: 5px 12px;
+            border-radius: 50px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: white;
+            font-weight: 700;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.20);
+        }
+
+        .blog-card-notfound .body .footer .btn-read:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.30);
+            color: white;
+        }
+
+        /* ===== ریسپانسیو کارت‌ها ===== */
+        @media (max-width: 480px) {
+            .blog-card .image-wrap,
+            .blog-card-notfound .image-wrap { height: 150px; }
+            .blog-card .body,
+            .blog-card-notfound .body { padding: 12px 12px 12px; }
+            .blog-card .body .title,
+            .blog-card-notfound .body .title { font-size: 0.85rem; }
+            .blog-card .body .excerpt,
+            .blog-card-notfound .body .excerpt { font-size: 0.75rem; -webkit-line-clamp: 2; }
+            .blog-card .body .footer .btn-read,
+            .blog-card-notfound .body .footer .btn-read { font-size: 0.65rem; padding: 4px 10px; }
+            .blog-card .body .footer .author .name,
+            .blog-card-notfound .body .footer .author .name { font-size: 0.65rem; }
+            .blog-card .body .footer .author .avatar,
+            .blog-card-notfound .body .footer .author .avatar { width: 22px; height: 22px; font-size: 0.55rem; }
+        }
+
+        @media (max-width: 380px) {
+            .blog-card .image-wrap,
+            .blog-card-notfound .image-wrap { height: 130px; }
+            .blog-card .body .title,
+            .blog-card-notfound .body .title { font-size: 0.78rem; }
+        }
+
+        /* ===== صفحه‌بندی (طلایی در هاور) ===== */
+        .pagination-custom {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 28px;
+        }
+
+        .pagination-custom .page-item .page-link {
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.10);
+            color: var(--text);
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .pagination-custom .page-item .page-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.20);
+        }
+
+        .pagination-custom .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-color: var(--gold);
+            color: white;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.20);
+        }
+
+        .pagination-custom .page-item.active .page-link:hover {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-color: var(--gold);
+            color: white;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.30);
+        }
+
+        @media (max-width: 480px) {
+            .pagination-custom .page-item .page-link { width: 34px; height: 34px; font-size: 0.7rem; }
+            .pagination-custom { gap: 4px; margin-top: 20px; }
+        }
+
+        /* ===== فوتر (هماهنگ با سایت) ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0% { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0% { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after { width: 100%; }
+        .footer-link:hover { color: var(--text); }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before { left: 100%; }
+
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .lux-footer { padding: 20px 10px 16px; margin-top: 24px; }
+            .trust-box { width: 70px; height: 70px; }
+            .footer-title { font-size: 0.8rem; margin-bottom: 8px; }
+            .footer-link { font-size: 0.7rem; }
+            .trust-wrapper { gap: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .lux-footer { padding: 16px 8px 12px; margin-top: 18px; }
+            .trust-box { width: 60px; height: 60px; }
+            .footer-title { font-size: 0.7rem; }
+            .trust-wrapper { gap: 8px; }
+            .footer-link { font-size: 0.65rem; }
+        }
+
+        /* ===== انیمیشن اسکرول ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .content-wrapper { padding: 8px 0 20px; }
+            .row.g-4 { --bs-gutter-y: 16px; --bs-gutter-x: 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .content-wrapper { padding: 6px 0 14px; }
+            .row.g-4 { --bs-gutter-y: 12px; --bs-gutter-x: 12px; }
+            .container { padding-left: 10px; padding-right: 10px; }
+        }
+
+        @media (max-width: 380px) {
+            .row.g-4 { --bs-gutter-y: 10px; --bs-gutter-x: 10px; }
+            .container { padding-left: 6px; padding-right: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+
+            <!-- ===== هدر مشترک ===== -->
+            {% include "partials/header.html" %}
+
+            <!-- ===== بخش هدر بلاگ ===== -->
+            <div class="container">
+                <div class="blog-hero reveal">
+                    <span class="hero-icon">📖</span>
+                    <h1>مجله Lovino</h1>
+                    <p class="subtitle">رابطه عاطفی · روانشناسی · رشد فردی · زندگی مشترک</p>
+                    <div class="gold-line"></div>
+                </div>
+            </div>
+
+            <!-- ===== محتوای اصلی ===== -->
+            <div class="container">
+                <div class="row g-3 g-md-4">
+
+                    <div class="col-12">
+                        <div class="row g-3 g-md-4">
+
+                            {% for post in blogPosts %}
+                            <div class="col-12 col-sm-6 col-lg-4 reveal" style="transition-delay: {{ post.delay }}s;">
+                                <div class="{{ post.cardClass }}">
+                                    <div class="image-wrap">
+                                        <img src="{{ post.image }}" alt="{{ post.title }}">
+                                        <div class="overlay">
+                                            <span class="category-badge">{{ post.categoryIcon }} {{ post.category }}</span>
+                                            <span class="read-time">🕐 {{ post.readTime }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="body">
+                                        <div class="meta">
+                                            <span>{{ post.date }}</span>
+                                            <span class="divider"></span>
+                                            <span>👁️ {{ post.views }}</span>
+                                        </div>
+                                        <h3 class="title"><a href="{{ post.link }}">{{ post.title }}</a></h3>
+                                        <p class="excerpt">{{ post.excerpt }}</p>
+                                        <div class="footer">
+                                            <div class="author">
+                                                <span class="avatar">{{ post.author }}</span>
+                                                <span class="name">{{ post.authorName }}</span>
+                                            </div>
+                                            <a href="{{ post.link }}" class="btn-read">
+                                                مطالعه ⬅️
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                            <!-- ===== صفحه‌بندی ===== -->
+                            <div class="col-12 reveal" style="transition-delay:0.4s;">
+                                <nav aria-label="Page navigation">
+                                    <ul class="pagination pagination-custom">
+                                        <li class="page-item">
+                                            <a class="page-link" href="/not-found/">➡️</a>
+                                        </li>
+                                        <li class="page-item active">
+                                            <a class="page-link" href="/not-found/">۱</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="/not-found/">۲</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="/not-found/">۳</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="/not-found/">⬅️</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== فوتر مشترک ===== -->
+        {% include "partials/footer.html" %}
+
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== انیمیشن اسکرول =====
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+            });
+        }, { threshold: 0.10, rootMargin: '0px 0px -20px 0px' });
+        reveals.forEach(el => observer.observe(el));
+
+        // ===== افکت شفافیت هدر هنگام اسکرول =====
+        const header = document.querySelector('.top-strip-inner');
+        if (header) {
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 40) {
+                    header.style.background = 'rgba(255,248,243,0.94)';
+                    header.style.backdropFilter = 'blur(24px)';
+                } else {
+                    header.style.background = 'linear-gradient(180deg, rgba(255,248,243,0.92), rgba(255,235,225,0.78))';
+                    header.style.backdropFilter = 'blur(20px)';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,729 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title> | Lovino</title>
+
+    <!-- Bootstrap محلی -->
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+
+    <style>
+        /* ===== تنظیمات فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== متغیرهای اصلی و ریست ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #e8ca6a;
+            --gold-dark: #b8962f;
+            --gold-soft: rgba(212, 175, 55, 0.08);
+            --gold-soft-2: rgba(212, 175, 55, 0.14);
+            --text: #3d2c25;
+            --text-soft: #6b4f42;
+            --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.06);
+            --bg-main:
+                radial-gradient(circle at 14% 22%, rgba(255, 227, 214, 0.90) 0%, rgba(255, 227, 214, 0.42) 25%, transparent 48%),
+                radial-gradient(circle at 86% 16%, rgba(255, 239, 231, 0.92) 0%, rgba(255, 239, 231, 0.48) 24%, transparent 52%),
+                radial-gradient(circle at 50% 82%, rgba(255, 205, 180, 0.34) 0%, rgba(255, 205, 180, 0.16) 22%, transparent 50%),
+                linear-gradient(180deg, #fff8f5 0%, #fff0e8 28%, #ffe8db 60%, #ffe1d2 100%);
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container { min-height: 100vh; display: flex; flex-direction: column; }
+        .content-wrapper { flex: 1; padding: 20px 0 30px; }
+
+        /* ===== اسلایدر بالای صفحه ===== */
+        .hero-slider-section { margin-bottom: 30px; }
+
+        .hero-slider-shell {
+            position: relative;
+            overflow: hidden;
+            border-radius: 28px;
+            min-height: 480px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            box-shadow:
+                0 28px 70px rgba(233, 169, 131, 0.18),
+                0 10px 24px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.62);
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            animation: heroZoom 10s ease-in-out infinite alternate;
+        }
+
+        .hero-slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(60, 35, 25, 0.10), rgba(60, 35, 25, 0.28)),
+                linear-gradient(90deg, rgba(255, 250, 246, 0.15), rgba(255, 250, 246, 0.04));
+            z-index: 1;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.12); }
+        }
+
+        .slider-controls {
+            position: absolute;
+            inset-inline: 22px;
+            bottom: 22px;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .slider-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.20);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.14), 0 0 6px rgba(212, 175, 55, 0.04);
+            transition: 0.35s ease;
+        }
+        .slider-dot.active {
+            width: 34px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255, 190, 152, 0.96), rgba(242, 223, 157, 0.90), rgba(212, 175, 55, 0.78));
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.14), 0 4px 10px rgba(255, 190, 152, 0.12);
+        }
+
+        @media (max-width: 768px) {
+            .hero-slider-shell { min-height: 360px; }
+            .slider-controls { inset-inline: 14px; bottom: 14px; flex-direction: column; align-items: center; }
+        }
+
+        /* ===== هدر مقاله ===== */
+        .post-header {
+            text-align: center;
+            padding: 20px 0 28px;
+        }
+
+        .post-header .post-category {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-soft), var(--gold-soft-2));
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--gold-dark);
+            letter-spacing: 0.3px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.10);
+        }
+
+        .post-header h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 14px;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .post-header .post-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .post-header .post-meta .author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-header .post-meta .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .post-meta .meta-divider { opacity: 0.25; font-weight: 300; }
+
+        /* ===== محتوای مقاله ===== */
+        .post-content {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 38px 36px;
+            border: 1px solid rgba(212, 175, 55, 0.06);
+            box-shadow: var(--shadow-soft);
+            line-height: 2.6;
+            font-size: 1.15rem;
+            color: var(--text);
+        }
+
+        .post-content .article-intro {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-soft);
+            border-right: 4px solid var(--gold);
+            padding-right: 20px;
+            margin-bottom: 30px;
+            background: rgba(212, 175, 55, 0.04);
+            padding: 18px 22px;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .post-content h3 {
+            font-weight: 800;
+            color: var(--text);
+            margin-top: 32px;
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            padding-right: 0;
+            position: relative;
+        }
+
+        .post-content h3::before {
+            content: "";
+            position: absolute;
+            right: -10px;
+            top: 6px;
+            width: 4px;
+            height: 70%;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .post-content ul {
+            padding-right: 24px;
+            margin-bottom: 18px;
+        }
+        .post-content ul li { margin-bottom: 8px; }
+
+        /* ===== فهرست مطالب ===== */
+        .toc {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: 16px;
+            padding: 18px 24px 14px;
+            margin: 24px 0 32px;
+        }
+
+        .toc .toc-title {
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-right: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 20px;
+            margin-bottom: 0;
+        }
+
+        .toc ul li {
+            padding: 3px 0;
+            font-size: 0.9rem;
+        }
+
+        .toc ul li a {
+            color: var(--text-soft);
+            text-decoration: none;
+            transition: color 0.2s;
+            border-bottom: 1px dotted transparent;
+        }
+
+        .toc ul li a:hover {
+            color: var(--gold-dark);
+            border-bottom-color: var(--gold);
+        }
+
+        @media (max-width: 600px) {
+            .toc ul { grid-template-columns: 1fr; }
+        }
+
+        /* ===== نقل‌قول ===== */
+        .article-quote {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.02));
+            border-right: 4px solid var(--gold);
+            padding: 18px 24px;
+            margin: 28px 0 18px;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-soft);
+        }
+        .article-quote p { margin-bottom: 0; }
+
+        /* ===== باکس نویسنده ===== */
+        .author-bio-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 248, 243, 0.6);
+            border-radius: 18px;
+            padding: 22px 26px;
+            margin-top: 36px;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+        }
+
+        .author-bio-box .avatar-lg {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .author-bio-box .bio-text {
+            font-size: 0.9rem;
+            color: var(--text-soft);
+            line-height: 1.8;
+        }
+
+        .author-bio-box .bio-text strong {
+            color: var(--text);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .author-bio-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 18px 14px;
+            }
+            .author-bio-box .bio-text { font-size: 0.85rem; }
+        }
+
+        /* ===== فوتر (هماهنگ با سایت) ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(212, 175, 55, 0.12);
+            padding: 25px 0 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.10), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0% { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0% { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after { width: 100%; }
+        .footer-link:hover { color: var(--text); }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.06);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.15), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before { left: 100%; }
+
+        .trust-box:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.10);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.04) contrast(1.04);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+        }
+
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .lux-footer { padding: 20px 10px 16px; margin-top: 24px; }
+            .trust-box { width: 70px; height: 70px; }
+            .footer-title { font-size: 0.8rem; margin-bottom: 8px; }
+            .footer-link { font-size: 0.7rem; }
+            .trust-wrapper { gap: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .lux-footer { padding: 16px 8px 12px; margin-top: 18px; }
+            .trust-box { width: 60px; height: 60px; }
+            .footer-title { font-size: 0.7rem; }
+            .trust-wrapper { gap: 8px; }
+            .footer-link { font-size: 0.65rem; }
+        }
+
+        /* ===== انیمیشن اسکرول ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .post-header h1 { font-size: 1.8rem; }
+            .post-content {
+                padding: 24px 18px;
+                font-size: 1.05rem;
+                border-radius: 18px;
+                line-height: 2.4;
+            }
+            .post-content .article-intro {
+                font-size: 1.05rem;
+                padding: 14px 16px;
+            }
+            .post-content h3 { font-size: 1.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            .post-header h1 { font-size: 1.4rem; }
+            .post-content {
+                padding: 16px 12px;
+                font-size: 0.95rem;
+                line-height: 2.2;
+            }
+            .post-content .article-intro {
+                font-size: 0.95rem;
+                padding: 12px 14px;
+                margin-bottom: 20px;
+            }
+            .post-content h3 {
+                font-size: 1.1rem;
+                margin-top: 24px;
+            }
+            .post-header .post-meta {
+                font-size: 0.75rem;
+                gap: 12px;
+            }
+            .post-header .post-meta .avatar {
+                width: 34px;
+                height: 34px;
+                font-size: 0.8rem;
+            }
+            .author-bio-box .avatar-lg {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="content-wrapper">
+
+            {% include "partials/header.html" %}
+
+            <!-- ===== اسلایدر تصویر شاخص ===== -->
+            <div class="container hero-slider-section">
+                <div class="hero-slider-shell reveal" id="heroSliderShell">
+                    <div class="hero-slide active">
+                        <img src="/img/blog/1.jpg" alt="تصویر شاخص وبلاگ" />
+                    </div>
+                    <div class="slider-controls">
+                        <div class="slider-dots" id="sliderDots">
+                            <button class="slider-dot active" aria-label="اسلاید 1"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- ===== هدر مقاله ===== -->
+                <div class="post-header reveal">
+                    <span class="post-category">{{ post.category }}</span>
+                    <h1>{{ post.title }}</h1>
+                    <div class="post-meta">
+                        <div class="author-info">
+                            <span class="avatar">{{ post.author_avatar }}</span>
+                            <span>{{ post.author }}</span>
+                        </div>
+                        <span class="meta-divider">•</span>
+                        <span>📅 {{ post.date }}</span>
+                        <span class="meta-divider">•</span>
+                        <span>⏱️ {{ post.reading_time }} دقیقه مطالعه</span>
+                    </div>
+                </div>
+
+                <!-- ===== محتوای اصلی ===== -->
+                <div class="post-content reveal">
+                    {{ post.content|safe }}
+
+                    <!-- ===== باکس نویسنده ===== -->
+                    <div class="author-bio-box">
+                        <div class="avatar-lg">{{ post.author_avatar }}</div>
+                        <div class="bio-text">
+                            <strong>{{ post.author }}</strong>
+                            {{ post.author_bio }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% include "partials/footer.html" %}
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== انیمیشن اسکرول =====
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        // ===== افکت شفافیت هدر هنگام اسکرول =====
+        const header = document.querySelector('.top-strip-inner');
+        if (header) {
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 40) {
+                    header.style.background = 'rgba(255,248,243,0.94)';
+                    header.style.backdropFilter = 'blur(24px)';
+                } else {
+                    header.style.background = 'linear-gradient(180deg, rgba(255,248,243,0.92), rgba(255,235,225,0.78))';
+                    header.style.backdropFilter = 'blur(20px)';
+                }
+            });
+        }
+
+        // ===== اسکرول نرم برای لینک‌های فهرست =====
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== اسلایدر (با یک اسلاید) =====
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+                if (dots[i]) dots[i].classList.toggle('active', i === index);
+            });
+            currentSlide = index;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+
+        // ===== افکت سه‌بعدی اسلایدر =====
+        const heroSliderShell = document.getElementById('heroSliderShell');
+        if (heroSliderShell) {
+            heroSliderShell.addEventListener('mousemove', (e) => {
+                const rect = heroSliderShell.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateY = ((x / rect.width) - 0.5) * 5;
+                const rotateX = ((y / rect.height) - 0.5) * -4;
+                heroSliderShell.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            heroSliderShell.addEventListener('mouseleave', () => {
+                heroSliderShell.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg)';
+            });
+        }
+    </script>
+
+</body>
+</html>

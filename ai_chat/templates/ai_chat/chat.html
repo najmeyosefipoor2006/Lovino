@@ -1,0 +1,93 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مشاور فارسی عروسی؛ برنامه‌ریزی، تقسیم بودجه و انتخاب پکیج از خدمات ثبت‌شده.">
+  <title>همراه | مشاور عروسی شما</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'ai_chat/mark.svg' %}">
+  <link rel="stylesheet" href="{% static 'ai_chat/style.css' %}">
+  <link rel="stylesheet" href="{% static 'ai_chat/design.css' %}">
+  <script src="{% static 'ai_chat/app.js' %}" defer></script>
+<link rel="stylesheet" href="{% static 'ai_chat/theme.css' %}"></head>
+<body>
+  {% include 'includes/navigation.html' with active_page='chat' %}
+  <div class="app-shell" data-api="{% url 'ai_chat:conversations' %}" data-planner="{{ wedding_urls.planner }}" data-package-api="{% url 'weddings:save_package' %}" data-message-api="{{ wedding_urls.messages }}" data-forget="{% url 'ai_chat:forget_memory' %}" id="app">
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="گفتگوها و حافظه">
+      <a class="brand" href="{% url 'ai_chat:chat' %}" aria-label="همراه، صفحه اصلی">
+        <span class="brand-symbol" aria-hidden="true">✳</span><span><strong>همراه</strong><small>مشاور عروسی شما</small></span>
+      </a>
+      <button class="new-chat" id="newChat"><span aria-hidden="true">＋</span> گفتگوی تازه</button>
+      <a class="economy-shortcut" href="{{ wedding_urls.economy }}"><span class="shortcut-icon" aria-hidden="true">✧</span><span><strong>زیبا جشن بگیر، هوشمند خرج کن</strong><small>برنامه عروسی اقتصادی ↖</small></span></a>
+      <label class="history-search"><span class="sr-only">جستجو در گفتگوها</span><input id="conversationSearch" type="search" placeholder="جستجو در گفتگوها…" maxlength="100"></label>
+      <div class="sidebar-label">گفتگوهای شما <span id="conversationCount"></span></div>
+      <nav id="conversationList" class="conversation-list" aria-label="تاریخچه گفتگو"><p class="sidebar-empty">در حال دریافت گفتگوها…</p></nav>
+      <button id="moreConversations" class="text-button" hidden>گفتگوهای بیشتر</button>
+      <section class="memory-card" aria-label="اطلاعات مراسم">
+        <div class="memory-heading"><span aria-hidden="true">♡</span><strong>مراسم شما</strong><span class="tiny-badge">حافظه</span></div>
+        <div id="factsPanel" class="facts-panel"><p>هر چیزی درباره مراسمت بگی، اینجا یادم می‌مونه.</p></div>
+        <button id="forgetMemory" class="text-button">پاک کردن حافظه مراسم</button>
+        <a class="text-button" style="display:block" href="{% url 'weddings:dashboard' %}#profile">ویرایش اطلاعات و ترجیحات</a>
+      </section>
+      <div class="sidebar-footer">
+        {% if user.is_authenticated %}
+          <div class="account-label">{{ user.username }} <span>گفتگوها در حساب شما ذخیره می‌شوند</span></div>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="text-button" type="submit">خروج از حساب</button></form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="account-link">ورود / ساخت حساب <span aria-hidden="true">↗</span></a>
+          <p>برای دسترسی به گفتگوها در دستگاه‌های دیگر وارد شو. گفتگوهای مهمان در همین مرورگر در دسترس‌اند.</p>
+        {% endif %}
+      </div>
+    </aside>
+    <main class="main" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <button id="sidebarToggle" class="icon-button mobile-only" aria-label="باز کردن گفتگوها" aria-expanded="false">☰</button>
+        <div class="chat-heading"><strong id="chatTitle">یک شروع قشنگ، با برنامه‌ای روشن</strong><span><i class="status-dot" aria-hidden="true"></i> فضای گفتگو و برنامه‌ریزی شما</span></div>
+        <div class="top-actions"><button id="renameChat" class="icon-button" aria-label="تغییر عنوان گفتگو" title="تغییر عنوان" hidden>✎</button><button id="exportChat" class="secondary-button" hidden>خروجی گفتگو ↗</button><button id="deleteChat" class="icon-button" aria-label="حذف این گفتگو" title="حذف گفتگو" hidden>⌫</button></div>
+      </header>
+      <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+      <section class="chat-area" id="chatArea" aria-label="گفتگو با مشاور">
+        <button id="loadEarlier" class="secondary-button earlier" hidden>دیدن پیام‌های قبلی</button>
+        <div id="welcome" class="welcome">
+          <div class="welcome-art" aria-hidden="true"><span class="art-orbit"></span><span class="art-flower">✳</span><span class="art-spark">✧</span><span class="art-heart">♡</span><span class="art-stamp">برای روزِ شما</span></div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> یک مشاور، برای هزار تصمیم کوچک</div>
+          <h1>شما به لحظه‌ها فکر کنید،<br><span>برنامه‌اش با همراه.</span></h1>
+          <p>از انتخاب‌های بزرگ تا ریزترین هماهنگی‌ها کنارت هستم.<br>از مراسمت بگو، پکیج بگیر یا هر سؤالی در ذهنت هست بپرس.</p>
+          <div class="welcome-tags"><span>پکیج متناسب با بودجه</span><span>حافظه و تاریخچه</span><span>کمتر و بهتر هزینه‌کردن</span></div>
+          <div class="starter-grid">
+            <button class="starter" id="openBrief"><span class="starter-icon">◈</span><strong>پکیج مراسمم رو بچین</strong><small>چند اطلاعات کوتاه؛ انتخاب‌ها با مشاور</small><span class="starter-arrow">↖</span></button>
+            <button class="starter" data-message="از کجا برای برنامه‌ریزی عروسی شروع کنم؟ یک چک‌لیست کاربردی بده."><span class="starter-icon">☷</span><strong>از کجا شروع کنیم؟</strong><small>چک‌لیست و ترتیب کارهای مراسم</small><span class="starter-arrow">↖</span></button>
+            <button class="starter" data-message="هزینه‌های پنهان عروسی چیه و چطور کنترلشون کنم؟"><span class="starter-icon">◇</span><strong>هزینه‌ها رو مدیریت کنیم</strong><small>صرفه‌جویی و هزینه‌های پنهان</small><span class="starter-arrow">↖</span></button>
+            <button class="starter" data-message="برای قرارداد تالار و عکاسی چه نکته‌هایی رو باید بررسی کنم؟"><span class="starter-icon">✎</span><strong>با اطمینان انتخاب کنیم</strong><small>نکته‌های قرارداد و انتخاب خدمات</small><span class="starter-arrow">↖</span></button>
+          </div>
+          <div class="welcome-note"><span aria-hidden="true">✧</span> لازم نیست همه‌چیز رو از اول بدونی؛ با هم جلو می‌ریم.</div>
+        </div>
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div id="thinking" class="thinking" role="status" hidden><span class="assistant-avatar">✳</span><span>دارم به پیامت فکر می‌کنم<span class="dots">…</span></span></div>
+      </section>
+      <footer class="composer-area">
+        <div id="chatAnnouncement" class="chat-announcement" role="status" hidden></div>
+        <div class="followup-chips" id="followups" hidden><button data-message="پکیج مراسمم رو دوباره بچین">پکیج مراسم من</button><button data-message="چطور می‌تونم هزینه‌ها رو کمتر کنم؟">صرفه‌جویی</button><button data-message="از مراسمم چی یادت مونده؟">چی یادت مونده؟</button></div>
+        <form id="messageForm" class="composer">{% csrf_token %}<label class="sr-only" for="messageInput">پیام شما به مشاور</label><textarea id="messageInput" name="message" rows="1" maxlength="4000" placeholder="هر چی در ذهنته بنویس…" required></textarea><button id="sendButton" type="submit" aria-label="ارسال پیام"><span aria-hidden="true">↑</span></button></form>
+        <div class="composer-caption"><span>همه مبلغ‌ها به تومان‌اند؛ پیشنهادها نیاز به تأیید ارائه‌دهنده دارند.</span><span class="keyboard-hint">Enter برای ارسال · Shift + Enter برای خط جدید</span></div>
+        <div id="retryPanel" class="retry-panel" hidden><span>پیام ارسال نشد؛ متن شما محفوظ مانده.</span><button id="retryButton">تلاش دوباره</button></div>
+      </footer>
+    </main>
+  </div>
+  <dialog id="briefDialog" class="brief-dialog" aria-labelledby="briefTitle">
+    <form id="briefForm">
+      <div class="brief-heading"><div><span class="eyebrow">از همین‌جا شروع کنیم</span><h2 id="briefTitle">سه جزئیات، یک برنامه برای شما</h2></div><button type="button" id="closeBrief" class="icon-button" aria-label="بستن فرم">×</button></div>
+      <p>این اطلاعات برای پیشنهاد پکیج در گفتگو ثبت می‌شود. هر زمان خواستی می‌توانی ویرایش یا حذفش کنی.</p>
+      <div class="brief-grid">
+        <label>بودجه مراسم<input name="budget" required inputmode="decimal" placeholder="مثلاً ۵۰۰" maxlength="18"></label>
+        <label>واحد بودجه<select name="unit"><option value="میلیون تومان">میلیون تومان</option><option value="میلیارد تومان">میلیارد تومان</option><option value="تومان">تومان</option></select></label>
+        <label>تعداد مهمان<input name="guests" required inputmode="numeric" placeholder="مثلاً ۳۰۰" maxlength="6"></label>
+        <label>شهر مراسم<input name="city" required placeholder="مثلاً تهران" maxlength="100"></label>
+        <label class="brief-full">سبک دلخواه، اگر مشخصه<input name="style" placeholder="مدرن، صمیمی، مینیمال…" maxlength="80"></label>
+      </div>
+      <button type="submit" class="primary-button">ادامه انتخاب نیازها در گفتگو ↖</button>
+    </form>
+  </dialog>
+  <noscript><p class="error-banner">برای استفاده از چت، JavaScript مرورگر را فعال کنید.</p></noscript>
+</body>
+</html>

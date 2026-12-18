@@ -1,0 +1,617 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <title>بازی حاضری ریسک کنی</title>
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #E6B31E;
+            --navy: #10375C;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.7), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(230, 179, 30, 0.15), transparent 40%),
+                linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            background-size: 200% 200%;
+            animation: bgMove 18s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes bgMove {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== دایره‌های هدر ===== */
+        .hero-circles {
+            padding-top: 28px;
+            margin-bottom: 70px;
+        }
+
+        .hero-circles a {
+            display: inline-block;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, .18),
+                0 0 40px rgba(230, 179, 30, .3);
+            transition: .7s;
+            animation: floatHero 6s ease-in-out infinite;
+            aspect-ratio: 1/1;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-big {
+            max-width: 400px;
+        }
+        .hero-small {
+            max-width: 280px;
+        }
+
+        @keyframes floatHero {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero-img:hover {
+            transform: scale(1.12) rotateY(15deg);
+            box-shadow:
+                0 50px 120px rgba(0, 0, 0, .25),
+                0 0 70px rgba(230, 179, 30, .6);
+        }
+
+        /* ===== باکس امتیاز ===== */
+        .score-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid var(--gold);
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--navy);
+            min-width: 90px;
+            text-align: center;
+            box-shadow:
+                0 0 10px rgba(230, 179, 30, .5),
+                0 0 25px rgba(230, 179, 30, .4);
+            animation: scorePulse 2s infinite;
+            transition: .2s;
+        }
+
+        @keyframes scorePulse {
+            0%   { box-shadow: 0 0 5px rgba(230, 179, 30, .4); }
+            50%  { box-shadow: 0 0 25px rgba(230, 179, 30, .8); }
+            100% { box-shadow: 0 0 5px rgba(230, 179, 30, .4); }
+        }
+
+        /* ===== دکمه‌های بازی ===== */
+        .game-btn {
+            background: linear-gradient(135deg, #f7c7b5, #f1bfa9);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #5a3a2f;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+            transition: .25s;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+        }
+        .game-btn:active {
+            transform: scale(.95);
+        }
+
+        /* ===== کارت سوال ===== */
+        .question-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(230, 179, 30, .4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+            transition: .4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .3), transparent);
+            transition: .6s;
+        }
+
+        .question-card:hover::before {
+            top: 100%;
+        }
+
+        .question-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .question-card h5 {
+            font-weight: 700;
+        }
+
+        .option {
+            display: block;
+            margin: 6px 0;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 10px;
+            color: var(--navy);
+            text-shadow: 0 0 8px rgba(16, 55, 92, .15);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @keyframes answerPop {
+            0%   { transform: scale(.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--navy);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.3), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.25), 0 0 0 0.5px rgba(212, 175, 55, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), rgba(212, 175, 55, 0.2), transparent);
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ذرات طلایی ===== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-big {
+                max-width: 160px;
+            }
+            .hero-small {
+                max-width: 110px;
+            }
+            .hero-circles {
+                margin-bottom: 50px;
+                padding-top: 20px;
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .lux-footer {
+                padding: 25px 0 20px;
+                margin-top: 20px;
+            }
+            .score-box {
+                font-size: 22px;
+                padding: 14px;
+                min-width: 70px;
+            }
+            .game-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            .footer-title {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: 0.8rem;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+            .question-card {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-big {
+                max-width: 120px;
+            }
+            .hero-small {
+                max-width: 80px;
+            }
+            .score-box {
+                font-size: 18px;
+                padding: 10px;
+                min-width: 60px;
+            }
+            .game-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+            .question-card {
+                padding: 14px;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 0 15px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <canvas id="particles"></canvas>
+
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== دایره‌های بالای صفحه ===== -->
+    <div class="container hero-circles text-center">
+        <div class="row justify-content-center align-items-end g-3 g-md-4">
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/game3.png" class="hero-img hero-big" alt="تصویر بزرگ"></a>
+            </div>
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/game - Copy.png" class="hero-img hero-small" alt="تصویر کوچک 1"></a>
+            </div>
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/ifIwas2.png" class="hero-img hero-small" alt="تصویر کوچک 2"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== بخش امتیازها ===== -->
+    <div class="container mt-4 mt-md-5">
+        <div class="row justify-content-center align-items-center g-3 g-md-4">
+            <div class="col-5 col-md-3">
+                <button class="game-btn w-100" onclick="increaseScore('score1')">خانوم</button>
+            </div>
+            <div class="col-3 col-md-2">
+                <div class="score-box" id="score1">0</div>
+            </div>
+            <div class="col-5 col-md-3">
+                <button class="game-btn w-100" onclick="increaseScore('score2')">آقا</button>
+            </div>
+            <div class="col-3 col-md-2">
+                <div class="score-box" id="score2">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== سوالات ===== -->
+    <div class="container mt-4 mt-md-5">
+        <div id="questions"></div>
+    </div>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== افزایش امتیاز ===== */
+        function increaseScore(id) {
+            let el = document.getElementById(id);
+            let value = parseInt(el.innerText);
+            value++;
+            el.innerText = value;
+            el.style.transform = "scale(1.4)";
+            el.style.color = "#E6B31E";
+            setTimeout(() => {
+                el.style.transform = "scale(1)";
+                el.style.color = "";
+            }, 200);
+        }
+
+        /* ===== سوالات ===== */
+        const questions = [
+            { q: "کدام حیوان بیشترین قدرت گاز گرفتن را دارد؟", a: ["شیر", "کوسه سفید", " خرس قطبی", "تمساح آب شور"], correct: 3 },
+            { q: "کدام کشور بیشترین تعداد جزیره را در جهان دارد؟", a: ["اندونزی", "فلیپین", "نروژ", "سوئد"], correct: 3 },
+            { q: "قلب یک نهنگ آبی تقریباً چند کیلوگرم وزن دارد؟", a: ["30 کیلو", "80 کیلو", "180 کیلو", "500 کیلو"], correct: 2 },
+            { q: "بزرگ‌ترین صحرای جهان کدام است؟", a: ["گبی", "  قطب جنوب", "عربستان", "صحرای آفریقا"], correct: 2 },
+            { q: " کدام زبان بیشترین تعداد واژه را در فرهنگ لغت خود دارد؟", a: ["انگلیسی", "المانی", " روسی", "عربی "], correct: 0 },
+            { q: "سریع‌ترین پرنده جهان کدام است؟", a: ["شاهین معمولی", "کرکس", "شاهین بحری", "عقاب طلایی"], correct: 2 },
+            { q: "کدام عنصر بیشترین فراوانی را در جهان دارد؟", a: ["کربن", "هلیوم", "هیدروژن", "اکسیژن"], correct: 2 },
+            { q: " بلندترین آبشار جهان کدام است؟", a: ["ایگواسو", "نیاگارا", "ویکتوریا", "آنجل"], correct: 0 },
+        ];
+
+        let container = document.getElementById("questions");
+
+        questions.forEach((item, i) => {
+            let html = `
+                <div class="question-card">
+                    <h5>${i+1}. ${item.q}</h5>
+                    ${item.a.map((op, j) => `<label class="option"><input type="radio" name="q${i}"> ${op}</label>`).join("")}
+                    <button class="game-btn mt-2" onclick="showAnswer(${i})">
+                        نمایش پاسخ
+                    </button>
+                    <div class="answer" id="ans${i}">
+                        پاسخ صحیح: ${item.a[item.correct]}
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+
+        function showAnswer(i) {
+            let el = document.getElementById("ans" + i);
+            el.style.display = "block";
+            el.style.animation = "answerPop .4s ease";
+        }
+
+        /* ===== ذرات طلایی ===== */
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        let particles = [];
+
+        for (let i = 0; i < 80; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2 + 1,
+                d: Math.random() * 1.5
+            });
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "rgba(255,215,0,0.7)";
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+                p.y += p.d;
+                if (p.y > canvas.height) {
+                    p.y = 0;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+
+        /* ===== افکت حرکت موس روی دایره‌ها ===== */
+        document.querySelectorAll(".hero-img").forEach(img => {
+            img.addEventListener("mousemove", e => {
+                const rect = img.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - .5;
+                const y = (e.clientY - rect.top) / rect.height - .5;
+                img.style.transform = `translate(${x * 20}px, ${y * 20}px) scale(1.08)`;
+            });
+            img.addEventListener("mouseleave", () => {
+                img.style.transform = "";
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1125 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحلیل زوجی</title>
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== متغیرها و ریست ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --peach: #FFBE98;
+            --gold: #D4AF37;
+            --gold-2: #e8ca6a;
+            --gold-soft: rgba(212,175,55,0.08);
+            --text: #5b4037;
+            --bg-main:
+                radial-gradient(circle at 14% 22%, rgba(255,227,214,0.90) 0%, rgba(255,227,214,0.42) 25%, transparent 48%),
+                radial-gradient(circle at 86% 16%, rgba(255,239,231,0.92) 0%, rgba(255,239,231,0.48) 24%, transparent 52%),
+                radial-gradient(circle at 50% 82%, rgba(255,205,180,0.34) 0%, rgba(255,205,180,0.16) 22%, transparent 50%),
+                linear-gradient(180deg, #fff8f5 0%, #fff0e8 28%, #ffe8db 60%, #ffe1d2 100%);
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ===== بنر تصویر با افکت شیشه‌ای ===== */
+        .hero-banner-wrapper {
+            text-align: center;
+            margin: 15px auto 25px;
+            padding: 0 10px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+        .hero-banner {
+            width: 85%;
+            max-width: 1200px;
+            height: auto;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.2);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-banner:hover {
+            transform: translateY(-6px) scale(1.005);
+            box-shadow: 0 35px 65px rgba(0,0,0,0.15), 0 0 0 1px rgba(255,255,255,0.3);
+        }
+        .hero-banner-wrapper::before {
+            content: "";
+            position: absolute;
+            top: -10%;
+            left: -100%;
+            width: 30%;
+            height: 120%;
+            background: linear-gradient(115deg, transparent 0%, rgba(255,255,255,0.15) 30%, rgba(255,255,255,0.25) 45%, rgba(255,255,255,0.15) 55%, rgba(255,255,255,0.08) 65%, transparent 100%);
+            transform: skewX(-18deg);
+            animation: glassShinePremium 5s ease-in-out infinite;
+            z-index: 2;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+        .hero-banner-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 20%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), rgba(255,255,255,0.18), rgba(255,255,255,0.08), transparent);
+            transform: skewX(-12deg);
+            animation: glassShineSoft 7s ease-in-out infinite;
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 24px;
+            filter: blur(0.8px);
+        }
+        @keyframes glassShinePremium {
+            0% { left: -100%; opacity: 0; }
+            15% { opacity: 0.6; }
+            35% { opacity: 1; }
+            55% { opacity: 0.7; }
+            85% { left: 150%; opacity: 0.3; }
+            100% { left: 150%; opacity: 0; }
+        }
+        @keyframes glassShineSoft {
+            0% { left: -100%; opacity: 0; }
+            25% { opacity: 0.4; }
+            50% { opacity: 0.7; }
+            75% { opacity: 0.4; }
+            100% { left: 150%; opacity: 0; }
+        }
+        .hero-banner-wrapper:hover .hero-banner {
+            filter: brightness(1.01) saturate(1.01);
+        }
+
+        /* ===== کانتینر اصلی ===== */
+        .container-inner {
+            max-width: 900px;
+            width: 90%;
+            margin: 30px auto;
+            background: rgba(255,255,255,.9);
+            backdrop-filter: blur(16px);
+            border-radius: 28px;
+            border: 1px solid rgba(212,175,55,.25);
+            box-shadow: 0 40px 90px rgba(0,0,0,.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            background: linear-gradient(90deg, var(--gold), var(--gold-2));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .intro {
+            background: rgba(255,255,255,.8);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+        .input-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        label {
+            font-weight: 800;
+        }
+        input {
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid rgba(212,175,55,.3);
+            font-size: 1rem;
+            background: #fff;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,175,55,.2);
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        #analyzeBtn {
+            background: linear-gradient(90deg, var(--gold), var(--gold-2));
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(212,175,55,.4);
+        }
+        #analyzeBtn:hover {
+            transform: translateY(-2px);
+        }
+        .secondary {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+        }
+        .secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .result {
+            margin-top: 24px;
+        }
+
+        /* ===== بخش نتیجه ===== */
+        .hero-result {
+            background: linear-gradient(135deg, #fff, #fff6f2);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,.2);
+            margin-bottom: 20px;
+        }
+        .scorebar {
+            height: 10px;
+            background: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .scorebar div {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-2));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .code-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,.15);
+        }
+        .code {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--gold), var(--gold-2));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(212,175,55,.1);
+            margin-bottom: 15px;
+        }
+        .section-title {
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+        .warning {
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .good {
+            background: rgba(212,175,55,.08);
+            border: 1px solid rgba(212,175,55,.3);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(212,175,55,.15);
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .metric {
+            background: #fafafa;
+            border-radius: 16px;
+            padding: 14px;
+            border: 1px solid #eee;
+        }
+        .metric .name {
+            font-size: .85rem;
+            color: #64748b;
+        }
+        .metric .value {
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230,179,30,.4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230,179,30,.35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+        @keyframes footerLight {
+            0% { left: -40%; }
+            100% { left: 140%; }
+        }
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+        @keyframes goldLineMove {
+            0% { left: -30%; }
+            100% { left: 130%; }
+        }
+        .footer-link {
+            color: var(--text);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--text);
+        }
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212,175,55,0.1);
+        }
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), rgba(212,175,55,0.3), rgba(255,255,255,0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .trust-box:hover::before {
+            left: 100%;
+        }
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212,175,55,0.25), 0 0 0 0.5px rgba(212,175,55,0.4), 0 0 15px rgba(212,175,55,0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+            transition: all 0.4s ease;
+        }
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), rgba(212,175,55,0.2), transparent);
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+        .footer-title {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-banner { width: 95%; }
+            .hero-banner-wrapper { margin: 10px auto 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .container-inner { padding: 20px 16px !important; width: 95%; margin: 20px auto; }
+            h1 { font-size: 1.6rem; }
+            .intro { font-size: 0.9rem; padding: 12px; }
+            input { padding: 12px 14px; font-size: 0.9rem; }
+            button { padding: 10px 20px; font-size: 0.9rem; }
+            .trust-box { width: 85px; height: 85px; }
+            .trust-box:hover { transform: translateY(-4px) scale(1.03); }
+            .lux-footer { padding: 25px 10px 20px; margin-top: 20px; }
+            .footer-title { font-size: 0.9rem; margin-bottom: 10px; }
+            .footer-link { font-size: 0.8rem; }
+            .trust-wrapper { gap: 12px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner { width: 98%; }
+            .container-inner { padding: 16px 12px !important; }
+            h1 { font-size: 1.3rem; }
+            .code { font-size: 1.4rem; }
+            .trust-box { width: 75px; height: 75px; }
+            .trust-wrapper { gap: 10px; }
+            .lux-footer { padding: 20px 10px 15px; margin-top: 15px; }
+            .footer-title { font-size: 0.8rem; }
+        }
+
+        @media (min-width: 769px) {
+            .container-inner { padding: 40px 35px !important; }
+            .lux-footer { padding: 30px 0 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== هدر مشترک ===== -->
+{% include "partials/header.html" %}
+
+<!-- ===== تصویر بنر ===== -->
+<div class="hero-banner-wrapper">
+    <img src="/img/personality/1.png" alt="تحلیل زوجی" class="hero-banner">
+</div>
+
+<!-- ===== محتوای اصلی ===== -->
+<div class="container-inner p-4 p-lg-5">
+    <h1>تحلیل زوجی</h1>
+    <div class="intro">
+        دو کد شخصیتی را وارد کنید تا سازگاری رابطه‌ای، نقاط قوت، اصطکاک‌ها، الگوی ارتباطی،
+        نیاز به استقلال، و احتمال چرخه‌های عاطفی بین دو نفر به‌صورت دقیق تحلیل شود.
+        <br />
+        <strong>فرمت کد:</strong> شماره نتیجه تست (مثلاً <code>15</code>)
+    </div>
+
+    <!-- ورودی‌ها -->
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-6">
+            <div class="input-wrap">
+                <label for="code1">کد نفر اول</label>
+                <input id="code1" type="text" inputmode="numeric" placeholder="مثلاً 15">
+                <div class="helper" style="font-size:0.8rem; color:#7b6156;">شماره نتیجه تست نفر اول را وارد کنید.</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="input-wrap">
+                <label for="code2">کد نفر دوم</label>
+                <input id="code2" type="text" inputmode="numeric" placeholder="مثلاً 27">
+                <div class="helper" style="font-size:0.8rem; color:#7b6156;">شماره نتیجه تست نفر دوم را وارد کنید.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- دکمه‌ها -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center my-4">
+        <button id="analyzeBtn">تحلیل رابطه</button>
+        <button class="secondary" id="clearBtn" type="button">پاک کردن</button>
+    </div>
+
+    <!-- بخش نتیجه -->
+    <div id="result" class="result">
+        <div class="section">
+            <div class="section-title">✨ آماده برای تحلیل</div>
+            <div class="empty">دو کد را وارد کنید و روی «تحلیل رابطه» کلیک کنید</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== فوتر مشترک ===== -->
+{% include "partials/footer.html" %}
+
+<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const btn = document.getElementById('analyzeBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const resultDiv = document.getElementById('result');
+    const code1 = document.getElementById('code1');
+    const code2 = document.getElementById('code2');
+
+    /* ===== توابع کمکی ===== */
+    function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+    }
+
+    function fmt(n) {
+        return Number(n).toFixed(1);
+    }
+
+    function levelLabel(value) {
+        if (value <= 2.2) return 'پایین';
+        if (value <= 3.2) return 'متوسط';
+        if (value <= 4.1) return 'بالا';
+        return 'خیلی بالا';
+    }
+
+    function scoreToPercent(v) {
+        return clamp((v / 5) * 100, 0, 100);
+    }
+
+    function section(title, text) {
+        return `
+            <div class="section">
+                <div class="section-title">${title}</div>
+                <div>${text}</div>
+            </div>
+        `;
+    }
+
+    function codeBadge(code, labelText) {
+        return `
+            <div class="code-box">
+                <div style="font-size:0.85rem; color:#7b6156; margin-bottom:4px;">${labelText}</div>
+                <div class="code">${code}</div>
+            </div>
+        `;
+    }
+
+    function overallScoreText(score) {
+        if (score >= 82) return 'سازگاری بسیار بالا و پایدار';
+        if (score >= 68) return 'سازگاری خوب با ظرفیت رشد';
+        if (score >= 52) return 'سازگاری متوسط با چند نقطه اصطکاک';
+        if (score >= 38) return 'سازگاری دشوار اما قابل مدیریت';
+        return 'سازگاری پایین و نیازمند تلاش جدی';
+    }
+
+    /* ===== دریافت پروفایل از سرور ===== */
+    async function findProfileByCode(code) {
+        try {
+            const res = await fetch(`/quiz/?action=get_profile_by_code&code=${code}`);
+            const data = await res.json();
+            return data.success ? data.profile : null;
+        } catch(e) {
+            return null;
+        }
+    }
+
+    /* ===== امتیاز سازگاری ===== */
+    function compatibilityScore(p1, p2) {
+        const fields = ['attachmentAnx', 'attachmentAvoid', 'communicationAvg', 'conflictAvg', 'autonomyAvg', 'intimacyAvg', 'warmthAvg', 'trustAvg'];
+        let totalDiff = 0;
+        let count = 0;
+        fields.forEach(field => {
+            let val1 = p1[field] || 0;
+            let val2 = p2[field] || 0;
+            totalDiff += Math.abs(val1 - val2);
+            count++;
+        });
+        let avgDiff = totalDiff / count;
+        let score = 100 - (avgDiff * 22);
+        return Math.max(0, Math.min(100, score));
+    }
+
+    /* ===== تحلیل دلبستگی ===== */
+    function attachmentDynamic(p1, p2) {
+        const a1 = p1.attachmentAnx || 0;
+        const av1 = p1.attachmentAvoid || 0;
+        const a2 = p2.attachmentAnx || 0;
+        const av2 = p2.attachmentAvoid || 0;
+
+        let html = '';
+
+        if (a1 >= 3.4 && av2 >= 3.4) {
+            html += `<div class="warning">
+                در این ترکیب، نفر اول احتمالاً با نیاز بیشتر به اطمینان و پاسخ‌گویی عاطفی وارد رابطه می‌شود،
+                در حالی که نفر دوم تمایل بیشتری به فاصله، کنترل فضا یا کاهش درگیری دارد. این تفاوت اگر آگاهانه مدیریت نشود
+                می‌تواند به چرخه‌ی <strong>تعقیب‌ـ‌عقب‌نشینی</strong> تبدیل شود؛ یکی بیشتر نزدیک می‌شود، دیگری بیشتر فاصله می‌گیرد.
+                نتیجه‌ی این چرخه معمولاً خستگی روانی، سوءتفاهم و احساس «من دیده نمی‌شوم» است.
+            </div>`;
+        }
+
+        if (av1 >= 3.4 && a2 >= 3.4) {
+            html += `<div class="warning">
+                این زوج از نظر دلبستگی می‌توانند وارد الگوی برعکس شوند: نفر اول تمایل دارد فاصله‌ی احساسی حفظ کند،
+                اما نفر دوم نیازمند نزدیکی، اطمینان و نشانه‌های مداوم محبت است. اگر هر دو نفر نتوانند زبان عاطفی یکدیگر را ترجمه کنند،
+                رابطه ممکن است از بیرون آرام به نظر برسد اما از درون با تنش‌های خاموش، برداشت‌های اشتباه و احساس ناامنی پیش برود.
+            </div>`;
+        }
+
+        if (a1 < 3 && av1 < 3 && a2 < 3 && av2 < 3) {
+            html += `<div class="good">
+                از نظر دلبستگی، این دو نفر در محدوده‌ای نسبتاً امن و متعادل قرار می‌گیرند.
+                نه اضطراب دلبستگی به‌طور شدید غالب است و نه اجتناب عاطفی. چنین ترکیبی معمولاً
+                ظرفیت خوبی برای ثبات، گفت‌وگوی سالم و تنظیم هیجانی دارد.
+            </div>`;
+        } else if (!html) {
+            html += `<p>
+                در سطح عمیق‌تر، الگوی دلبستگی این دو نفر به احتمال زیاد یکسان نیست. همین ناهمسانی
+                می‌تواند هم منبع جذب باشد و هم منبع اصطکاک. کسی که دنبال اطمینان بیشتری است ممکن است
+                دیگری را «سرد» یا «دور» تجربه کند، و کسی که نیاز به فاصله دارد ممکن است طرف مقابل را
+                «فشارآور» یا «وابسته» حس کند. کیفیت نهایی این رابطه به میزان آگاهی هر دو نفر از
+                تریگرهای عاطفی خودشان وابسته است، نه فقط به سطح علاقه.
+            </p>`;
+        }
+
+        return html;
+    }
+
+    /* ===== تحلیل ارتباطی ===== */
+    function communicationDynamic(p1, p2) {
+        const c1 = p1.communicationAvg || 0;
+        const c2 = p2.communicationAvg || 0;
+
+        if (c1 >= 3.8 && c2 >= 3.8) {
+            return `<div class="good">
+                هر دو نفر از نظر ارتباطی ظرفیت بالایی برای شفاف‌سازی، گفت‌وگوی مستقیم و توضیح نیازها دارند.
+                این یک نقطه قوت بسیار مهم است، چون حتی در رابطه‌های پرچالش هم مهارت ارتباطی می‌تواند
+                بسیاری از سوءتفاهم‌ها را خنثی کند.
+            </div>`;
+        }
+
+        if (c1 < 3 && c2 < 3) {
+            return `<div class="warning">
+                هر دو نفر در بیان مستقیم احساسات و خواسته‌ها احتمالاً محتاط، دیرگو یا غیرشفاف هستند.
+                در چنین رابطه‌ای سوءتفاهم‌ها معمولاً از خودِ موضوع دعوا خطرناک‌تر می‌شوند،
+                چون مسئله‌ها گفته نمی‌شوند، ذخیره می‌شوند و بعداً در قالب رنجش‌های قدیمی برمی‌گردند.
+            </div>`;
+        }
+
+        return `<p>
+            از نظر سبک ارتباطی، یکی از شما احتمالاً راحت‌تر، سریع‌تر و روشن‌تر حرف می‌زند و دیگری
+            بیشتر با احتیاط، تأخیر یا فیلتر کردن احساسات ارتباط برقرار می‌کند. این تفاوت لزوماً بد نیست،
+            اما اگر یکی همیشه نقش توضیح‌دهنده و دیگری نقش شنونده‌ی منفعل را بگیرد، رابطه به‌مرور نامتوازن می‌شود.
+        </p>`;
+    }
+
+    /* ===== تحلیل استقلال ===== */
+    function autonomyDynamic(p1, p2) {
+        const a1 = p1.autonomyAvg || 0;
+        const a2 = p2.autonomyAvg || 0;
+
+        if (Math.abs(a1 - a2) <= 0.5) {
+            return `<div class="good">
+                نیاز دو نفر به استقلال و فضای شخصی نسبتاً نزدیک است. این شباهت به‌طور معمول
+                کمک می‌کند درباره‌ی زمان تنهایی، حد و مرز، و حضور در رابطه کمتر دچار کشمکش شوید.
+            </div>`;
+        }
+
+        if (a1 > a2) {
+            return `<p>
+                نفر اول نیاز بیشتری به استقلال، حریم شخصی یا تصمیم‌گیری فردی دارد.
+                نفر دوم احتمالاً راحت‌تر در فضای دونفره می‌ماند و انتظار نزدیکی بیشتری دارد.
+                اگر این تفاوت توضیح داده نشود، نفر دوم ممکن است فاصله را طردشدگی تعبیر کند
+                و نفر اول ممکن است نزدیکی را محدودیت تجربه کند.
+            </p>`;
+        }
+
+        return `<p>
+            نفر دوم نیاز بیشتری به استقلال، فضای شخصی یا مرزهای روشن دارد.
+            نفر اول شاید انعطاف بیشتری در هم‌تنیدگی رابطه‌ای داشته باشد و تمایلش به حضور مشترک بیشتر باشد.
+            این تفاوت اگر سالم مدیریت شود، می‌تواند تعادل خوبی بین باهم‌بودن و خودبودن بسازد.
+        </p>`;
+    }
+
+    /* ===== تحلیل تعارض ===== */
+    function conflictDynamic(p1, p2) {
+        const c1 = p1.conflictAvg || 0;
+        const c2 = p2.conflictAvg || 0;
+
+        if (c1 >= 3.7 && c2 >= 3.7) {
+            return `<div class="warning">
+                هر دو نفر در تعارض احتمالاً واکنش‌پذیری بالایی دارند. این یعنی در لحظه‌های فشار،
+                سرعت بالا رفتن تنش، رنجش یا دفاع‌گری بیشتر است. چنین زوجی اگر مهارت توقف، مکث و بازگشت به گفت‌وگو نداشته باشد،
+                ممکن است دعواها را فرسایشی و شدید تجربه کند.
+            </div>`;
+        }
+
+        if (c1 < 3 && c2 < 3) {
+            return `<div class="good">
+                هر دو نفر از نظر مدیریت تعارض در محدوده‌ی نسبتاً باثباتی هستند. این به معنی نبود اختلاف نیست،
+                اما نشان می‌دهد که احتمالاً توانایی بیشتری برای آرام‌کردن تنش، عقب‌نشینی سالم، یا حل مسئله بدون انفجار هیجانی دارید.
+            </div>`;
+        }
+
+        return `<p>
+            در تعارض، یکی از شما احتمالاً سریع‌تر درگیر هیجان می‌شود و دیگری شاید آرام‌تر، تحلیلی‌تر یا عقب‌کش‌تر باشد.
+            این ترکیب گاهی تعادل می‌سازد و گاهی یک چرخه‌ی آزاردهنده: یکی فشار می‌آورد، دیگری فاصله می‌گیرد.
+            اگر این الگو دیده نشود، مسئله اصلی دیگر موضوع دعوا نیست؛ خودِ شیوه‌ی دعواست.
+        </p>`;
+    }
+
+    /* ===== نقاط قوت ===== */
+    function strengths(p1, p2) {
+        const arr = [];
+        if ((p1.communicationAvg || 0) >= 3.5 && (p2.communicationAvg || 0) >= 3.5) {
+            arr.push('توان بالقوه برای گفت‌وگوی روشن، شفاف و مستقیم');
+        }
+        if ((p1.warmthAvg || 0) >= 3.5 && (p2.warmthAvg || 0) >= 3.5) {
+            arr.push('ظرفیت بالای گرمی عاطفی، همدلی و رفتار مراقبتی');
+        }
+        if ((p1.intimacyAvg || 0) >= 3.5 && (p2.intimacyAvg || 0) >= 3.5) {
+            arr.push('آمادگی برای صمیمیت، خودافشایی و نزدیکی روانی');
+        }
+        if ((p1.loveAvg || 0) >= 3.5 && (p2.loveAvg || 0) >= 3.5) {
+            arr.push('سطح خوب از میل به پیوند، توجه و سرمایه‌گذاری عاطفی');
+        }
+
+        if (!arr.length) {
+            return `<p>
+                این رابطه شاید بیشتر از آن‌که روی شباهت کامل بنا شده باشد، بر بستر یادگیری ساخته می‌شود.
+                یعنی هر دو نفر اگر بخواهند، می‌توانند از طریق آگاهی، گفت‌وگو و تنظیم انتظارات
+                یک الگوی کارآمدتر خلق کنند.
+            </p>`;
+        }
+
+        return `<ul style="padding-right:20px; margin:0;">${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    /* ===== نقاط اصطکاک ===== */
+    function friction(p1, p2) {
+        const items = [];
+        if ((p1.attachmentAnx || 0) >= 3.4 && (p2.attachmentAvoid || 0) >= 3.4) {
+            items.push('خطر شکل‌گیری چرخه تعقیب‌ـ‌عقب‌نشینی');
+        }
+        if ((p2.attachmentAnx || 0) >= 3.4 && (p1.attachmentAvoid || 0) >= 3.4) {
+            items.push('احتمال سوءبرداشت از فاصله به‌عنوان بی‌علاقگی یا فشار');
+        }
+        if (Math.abs((p1.communicationAvg || 0) - (p2.communicationAvg || 0)) >= 1.2) {
+            items.push('تفاوت محسوس در سبک و سرعت ارتباط');
+        }
+        if (Math.abs((p1.autonomyAvg || 0) - (p2.autonomyAvg || 0)) >= 1.2) {
+            items.push('ناهمسانی در نیاز به فضا، مرز و استقلال');
+        }
+        if (Math.abs((p1.conflictAvg || 0) - (p2.conflictAvg || 0)) >= 1.2) {
+            items.push('تفاوت در واکنش به تعارض و فشار احساسی');
+        }
+        if ((p1.intimacyAvg || 0) < 3 && (p2.intimacyAvg || 0) > 4) {
+            items.push('یکی به صمیمیت بیشتر نیاز دارد و دیگری ممکن است آن را سنگین تجربه کند');
+        }
+        if ((p2.intimacyAvg || 0) < 3 && (p1.intimacyAvg || 0) > 4) {
+            items.push('یک نفر صمیمیت بیشتری می‌خواهد و طرف مقابل محتاط‌تر است');
+        }
+
+        if (!items.length) {
+            return `<p>
+                اصطکاک‌های بزرگ و فوری در این ترکیب دیده نمی‌شود، اما هر رابطه‌ای نقاط کور خود را دارد.
+                نبودِ نشانه‌ی خطر شدید، به‌معنای تضمین خودکار رابطه نیست؛ کیفیت رابطه با نحوه‌ی مدیریت تفاوت‌ها ساخته می‌شود.
+            </p>`;
+        }
+
+        return `<ul style="padding-right:20px; margin:0;">${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    }
+
+    /* ===== تحلیل عمیق ===== */
+    function deepPairAnalysis(p1, p2) {
+        const avg = (a, b) => ((a || 0) + (b || 0)) / 2;
+
+        const attachmentGap = Math.abs(avg(p1.attachmentAnx, p1.attachmentAvoid) - avg(p2.attachmentAnx, p2.attachmentAvoid));
+        const intimacyGap = Math.abs((p1.intimacyAvg || 0) - (p2.intimacyAvg || 0));
+        const commGap = Math.abs((p1.communicationAvg || 0) - (p2.communicationAvg || 0));
+        const conflictGap = Math.abs((p1.conflictAvg || 0) - (p2.conflictAvg || 0));
+        const autonomyGap = Math.abs((p1.autonomyAvg || 0) - (p2.autonomyAvg || 0));
+        const trustGap = Math.abs((p1.trustAvg || 0) - (p2.trustAvg || 0));
+
+        let narrative = '';
+
+        if (attachmentGap <= 0.6 && commGap <= 0.8) {
+            narrative += `<p>
+                این دو نفر از نظر هسته‌ی عاطفی احتمالاً به زبان‌های مشابه‌تری فکر می‌کنند.
+                یعنی وقتی یک نفر نزدیک می‌شود یا عقب می‌کشد، طرف مقابل شانس بیشتری دارد که آن رفتار را
+                درست‌تر تفسیر کند. این نوع هم‌خوانی معمولاً رابطه را روان‌تر می‌کند چون میزان «ترجمه‌ی اضافه» کمتر می‌شود.
+            </p>`;
+        } else {
+            narrative += `<p>
+                این رابطه از نظر الگوی درونی، تفاوت‌های معناداری دارد.
+                چنین اختلافی الزاماً بد نیست، اما اگر آگاهانه مدیریت نشود، هر نفر دیگری را با معیارهای روانی خودش قضاوت می‌کند:
+                یکی فکر می‌کند دیگری زیادی فاصله می‌گیرد، دیگری حس می‌کند طرف مقابل زیادی نزدیک می‌شود.
+            </p>`;
+        }
+
+        if (trustGap <= 0.7) {
+            narrative += `<p>
+                سطح اعتماد و امنیت روانی در این زوج احتمالاً نزدیک‌تر است.
+                این نزدیکی کمک می‌کند که رابطه کمتر وارد حالت شک‌محور یا دفاعی شود.
+            </p>`;
+        } else {
+            narrative += `<p>
+                تفاوت در اعتماد می‌تواند به یکی از مهم‌ترین نقاط حساس این رابطه تبدیل شود.
+                اگر یک نفر رفتارهای دوپهلو، تأخیر یا ابهام را سخت‌تر تحمل کند، و دیگری عادت به روشن‌سازی نداشته باشد،
+                رابطه به‌مرور وارد وضعیت آزمایش مداوم می‌شود.
+            </p>`;
+        }
+
+        if (autonomyGap <= 0.6) {
+            narrative += `<p>
+                نیاز به استقلال و مرزبندی در این زوج نزدیک است، و این یک مزیت جدی است.
+                زوج‌هایی که در این بعد هم‌سطح‌اند، معمولاً بر سر «فاصله» کمتر دعوا می‌کنند و بهتر می‌توانند
+                بین باهم‌بودن و خودبودن تعادل بسازند.
+            </p>`;
+        } else {
+            narrative += `<p>
+                اختلاف در نیاز به استقلال می‌تواند به یکی از کانون‌های تعارض تبدیل شود.
+                هر چه این اختلاف بیشتر باشد، یکی ممکن است دیگری را محدودکننده بداند و دیگری طرف مقابل را سرد یا نامطمئن تجربه کند.
+            </p>`;
+        }
+
+        if (conflictGap <= 0.7) {
+            narrative += `<p>
+                الگوی تعارض در این رابطه نسبتا هماهنگ است. حتی اگر اختلاف داشته باشید، احتمال دارد هر دو نفر
+                از نظر شدت واکنش، سرعت آرام‌شدن و تمایل به حل مسئله نزدیک باشید.
+            </p>`;
+        } else {
+            narrative += `<p>
+                در تعارض، این رابطه احتمالاً عدم‌تقارن دارد؛ یعنی یکی سریع‌تر شعله‌ور می‌شود و دیگری شاید دیرتر یا به‌شکل متفاوتی پاسخ دهد.
+                همین عدم‌تقارن اگر دیده نشود، دعوا را از موضوع اصلی دور می‌کند و وارد چرخه‌ی فرسایشی می‌شود.
+            </p>`;
+        }
+
+        if (intimacyGap <= 0.6) {
+            narrative += `<p>
+                در سطح صمیمیت، احتمالاً توانایی نزدیک‌شدن احساسی و در میان گذاشتن بخش‌های آسیب‌پذیر بیشتر هم‌سطح است.
+                این موضوع برای رابطه یک مزیت بزرگ است، چون صمیمیت واقعی صرفاً علاقه نیست؛ ظرفیت قابل‌اعتماد برای دیده‌شدن است.
+            </p>`;
+        } else {
+            narrative += `<p>
+                تفاوت در صمیمیت می‌تواند مسئله‌ساز شود؛ یک نفر ممکن است اشتراک عاطفی بیشتری بخواهد،
+                در حالی که دیگری صمیمیت را آهسته‌تر یا محتاطانه‌تر پیش ببرد.
+            </p>`;
+        }
+
+        return narrative;
+    }
+
+    /* ===== جمع‌بندی نهایی ===== */
+    function overallNarrative(score) {
+        if (score >= 82) {
+            return `
+                <p>
+                    جمع‌بندی کلی این است که این زوج از نظر ساختار روانی، ظرفیت بالایی برای رابطه‌ای پایدار و سالم دارند.
+                    اختلاف‌ها البته حذف نشده‌اند، اما به‌جای اینکه رابطه را تخریب کنند، بیشتر نقش نقاط رشد را بازی می‌کنند.
+                </p>
+                <p>
+                    در چنین ترکیبی، مهم‌ترین خطر معمولاً «خودکار شدن» رابطه است؛ یعنی چون چیزها ظاهراً خوب‌اند،
+                    زوج تصور می‌کند نیازی به گفت‌وگو، تنظیم مرز یا رسیدگی دقیق نیست. اما حتی رابطه‌های خوب هم
+                    اگر مراقبت نشوند، به‌مرور کیفیت‌شان افت می‌کند.
+                </p>
+            `;
+        }
+
+        if (score >= 68) {
+            return `
+                <p>
+                    این رابطه در وضعیت نسبتاً خوبی قرار دارد، اما کاملاً بی‌دردسر نیست.
+                    چند تفاوت مهم وجود دارد که اگر مدیریت شوند، رابطه می‌تواند عمیق‌تر و بالغ‌تر شود؛
+                    اگر مدیریت نشوند، همین تفاوت‌ها به نقطه‌های تکرارشونده‌ی تنش تبدیل می‌شوند.
+                </p>
+                <p>
+                    این نوع زوج‌ها معمولاً برای موفق شدن، بیش از «علاقه» به «مهارت» نیاز دارند:
+                    مهارت در توضیح نیازها، شنیدن بدون دفاع فوری، و جدا کردن مسئله از شخصیت.
+                </p>
+            `;
+        }
+
+        if (score >= 52) {
+            return `
+                <p>
+                    این رابطه نه شکست‌خورده است و نه خودبه‌خودی امن.
+                    یعنی اگر هر دو نفر فقط بر اساس احساس لحظه‌ای پیش بروند، احتمال فرسایش وجود دارد؛
+                    اما اگر آگاهانه روی الگوها کار کنند، هنوز ظرفیت رشد و تبدیل شدن به یک رابطه‌ی سالم‌تر وجود دارد.
+                </p>
+                <p>
+                    اینجا کیفیت رابطه بیشتر از جنس «تمرین» است تا «هماهنگی طبیعی».  
+                    به زبان ساده: باید برای این رابطه کار کرد، نه اینکه انتظار داشت خودش خودبه‌خود همه‌چیز را حل کند.
+                </p>
+            `;
+        }
+
+        if (score >= 38) {
+            return `
+                <p>
+                    این زوج از نظر روانی-رابطه‌ای با چالش‌های جدی‌تری روبه‌روست.
+                    احتمال دارد چند تفاوت هم‌زمان در سبک ارتباط، نیاز به استقلال، واکنش به تعارض و نیاز به صمیمیت وجود داشته باشد.
+                </p>
+                <p>
+                    این لزوماً به معنای ناممکن بودن رابطه نیست، اما یعنی این رابطه بدون مهارت، صداقت و اصلاح مداوم
+                    به‌احتمال زیاد دچار فشار و فرسودگی می‌شود.
+                </p>
+            `;
+        }
+
+        return `
+            <p>
+                این ترکیب به‌لحاظ ساختاری پرچالش است و اگر دو نفر آگاهانه برای فهمیدن یکدیگر تلاش نکنند،
+                رابطه می‌تواند وارد چرخه‌های تکراری، دفاعی و خسته‌کننده شود.
+            </p>
+            <p>
+                چنین نتیجه‌ای به‌معنای «بد بودن» هیچ‌کس نیست؛ فقط یعنی الگوی دو نفر به‌طور طبیعی هم‌راستا نیست
+                و برای دوام آوردن نیاز به آگاهی و زحمت واقعی دارد.
+            </p>
+        `;
+    }
+
+    /* ===== تابع اصلی تحلیل ===== */
+    async function analyze() {
+        const c1 = code1.value.trim();
+        const c2 = code2.value.trim();
+
+        if (!c1 || !c2) {
+            resultDiv.innerHTML = `
+                <div class="section">
+                    <div class="section-title">⚠️ ورودی ناقص</div>
+                    <div class="warning">لطفاً هر دو کد را وارد کنید تا تحلیل زوجی انجام شود.</div>
+                </div>
+            `;
+            return;
+        }
+
+        if (!/^\d+$/.test(c1) || !/^\d+$/.test(c2)) {
+            resultDiv.innerHTML = `
+                <div class="section">
+                    <div class="section-title">⚠️ فرمت نادرست</div>
+                    <div class="warning">کدها فقط می‌توانند عدد باشند.</div>
+                </div>
+            `;
+            return;
+        }
+
+        const p1 = await findProfileByCode(c1);
+        const p2 = await findProfileByCode(c2);
+
+        if (!p1 || !p2) {
+            resultDiv.innerHTML = `
+                <div class="section">
+                    <div class="section-title">⚠️ پروفایل پیدا نشد</div>
+                    <div class="warning">
+                        یکی یا هر دو کد در داده‌های ذخیره‌شده پیدا نشدند.  
+                        مطمئن شوید ابتدا هر دو نفر تست را انجام داده‌اند و کد خروجی به‌درستی وارد شده است.
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const score = compatibilityScore(p1, p2);
+
+        const allAvg = [
+            p1.attachmentAnx, p1.attachmentAvoid, p1.intimacyAvg, p1.conflictAvg,
+            p1.autonomyAvg, p1.trustAvg, p1.communicationAvg, p1.warmthAvg, p1.loveAvg,
+            p2.attachmentAnx, p2.attachmentAvoid, p2.intimacyAvg, p2.conflictAvg,
+            p2.autonomyAvg, p2.trustAvg, p2.communicationAvg, p2.warmthAvg, p2.loveAvg
+        ].filter(v => typeof v === 'number');
+
+        const overallAvg = allAvg.reduce((a, b) => a + b, 0) / allAvg.length;
+
+        const p1Avg = [
+            p1.attachmentAnx, p1.attachmentAvoid, p1.intimacyAvg, p1.conflictAvg,
+            p1.autonomyAvg, p1.trustAvg, p1.communicationAvg, p1.warmthAvg, p1.loveAvg
+        ].filter(v => typeof v === 'number').reduce((a, b) => a + b, 0) /
+        [
+            p1.attachmentAnx, p1.attachmentAvoid, p1.intimacyAvg, p1.conflictAvg,
+            p1.autonomyAvg, p1.trustAvg, p1.communicationAvg, p1.warmthAvg, p1.loveAvg
+        ].filter(v => typeof v === 'number').length;
+
+        const p2Avg = [
+            p2.attachmentAnx, p2.attachmentAvoid, p2.intimacyAvg, p2.conflictAvg,
+            p2.autonomyAvg, p2.trustAvg, p2.communicationAvg, p2.warmthAvg, p2.loveAvg
+        ].filter(v => typeof v === 'number').reduce((a, b) => a + b, 0) /
+        [
+            p2.attachmentAnx, p2.attachmentAvoid, p2.intimacyAvg, p2.conflictAvg,
+            p2.autonomyAvg, p2.trustAvg, p2.communicationAvg, p2.warmthAvg, p2.loveAvg
+        ].filter(v => typeof v === 'number').length;
+
+        resultDiv.innerHTML = `
+            <div class="hero-result">
+                <div class="tag">تحلیل زوجی انجام شد</div>
+                <h3 style="margin:8px 0;">جمع‌بندی رابطه: ${overallScoreText(score)}</h3>
+                <p>
+                    امتیاز تقریبی سازگاری این دو نفر: <strong>${fmt(score)}%</strong>
+                    — این عدد نشان می‌دهد که رابطه از نظر الگوهای شخصیتی و عاطفی در چه سطحی از هماهنگی قرار دارد.
+                </p>
+                <div class="scorebar"><div style="width:${score}%"></div></div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-6">${codeBadge(c1, 'نفر اول')}</div>
+                <div class="col-12 col-md-6">${codeBadge(c2, 'نفر دوم')}</div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">نمای کلی دو پروفایل</div>
+                <div class="grid-2">
+                    <div class="metric">
+                        <div class="name">میانگین کلی نفر اول</div>
+                        <div class="value">${fmt(p1Avg)}</div>
+                    </div>
+                    <div class="metric">
+                        <div class="name">میانگین کلی نفر دوم</div>
+                        <div class="value">${fmt(p2Avg)}</div>
+                    </div>
+                </div>
+                <p style="margin-top:12px;">
+                    میانگین کلی دو نفر به‌تنهایی سرنوشت رابطه را تعیین نمی‌کند، اما به‌عنوان یک نمای اولیه کمک می‌کند بفهمیم
+                    این زوج به‌طور کلی بیشتر در کدام سمت طیف قرار می‌گیرند: امن، متعادل، چالشی یا فرسایشی.
+                </p>
+            </div>
+
+            ${section('تحلیل دلبستگی و فاصله عاطفی', attachmentDynamic(p1, p2))}
+            ${section('تحلیل سبک ارتباطی', communicationDynamic(p1, p2))}
+            ${section('تحلیل نیاز به استقلال و مرز', autonomyDynamic(p1, p2))}
+            ${section('تحلیل تعارض و واکنش هیجانی', conflictDynamic(p1, p2))}
+
+            <div class="section">
+                <div class="section-title">شباهت‌ها و نقاط قوت مشترک</div>
+                ${strengths(p1, p2)}
+            </div>
+
+            <div class="section">
+                <div class="section-title">نقاط اصطکاک و ریسک‌های رابطه</div>
+                ${friction(p1, p2)}
+            </div>
+
+            <div class="section">
+                <div class="section-title">تحلیل عمیق‌ترِ پویایی این زوج</div>
+                ${deepPairAnalysis(p1, p2)}
+            </div>
+
+            <div class="section">
+                <div class="section-title">جمع‌بندی نهایی</div>
+                <div>
+                    <p><strong>نتیجه کلی:</strong> ${overallScoreText(score)}</p>
+                    <p><strong>برداشت کلی:</strong>
+                        این زوج از نظر ساختار رابطه‌ای در سطح ${fmt(score)}٪ سازگاری قرار دارد و میانگین ابعاد‌شان حدود ${fmt(overallAvg)} از ۵ است.
+                    </p>
+                    ${overallNarrative(score)}
+                    <p style="margin-top:12px; color:#64748b; font-size:0.9rem;">
+                        نکته مهم: این تحلیل یک «حکم قطعی» نیست، بلکه یک نقشه‌ی روان‌شناختی از الگوهای محتمل است.
+                        رابطه را نه فقط تیپ‌ها، بلکه رفتار واقعی، زمان، تجربه‌های مشترک و توانایی تنظیم هیجان می‌سازد.
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
+    /* ===== رویدادها ===== */
+    btn.addEventListener('click', analyze);
+
+    clearBtn.addEventListener('click', () => {
+        code1.value = '';
+        code2.value = '';
+        resultDiv.innerHTML = `
+            <div class="section">
+                <div class="section-title">✨ آماده برای تحلیل</div>
+                <div class="empty">دو کد را وارد کنید و روی «تحلیل رابطه» کلیک کنید</div>
+            </div>
+        `;
+        code1.focus();
+    });
+
+    [code1, code2].forEach(input => {
+        input.addEventListener('input', () => {
+            input.value = input.value.replace(/[^0-9]/g, '');
+        });
+        input.addEventListener('keydown', e => {
+            if (e.key === 'Enter') analyze();
+        });
+    });
+
+    // خواندن پارامترهای URL
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('c1')) code1.value = params.get('c1').replace(/[^0-9]/g, '');
+    if (params.get('c2')) code2.value = params.get('c2').replace(/[^0-9]/g, '');
+</script>
+
+</body>
+</html>

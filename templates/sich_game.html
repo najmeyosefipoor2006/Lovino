@@ -1,0 +1,712 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازی اگر توی این موقعیت بودی چیکار می‌کردی؟</title>
+
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+
+    <style>
+        /* ===== فونت وزیر (محلی) ===== */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        /* ===== اعمال فونت ===== */
+        * {
+            font-family: 'Vazirmatn', 'Tahoma', 'Arial', sans-serif !important;
+        }
+
+        /* ===== متغیرها ===== */
+        :root {
+            --gold: #E6B31E;
+            --navy: #10375C;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .85), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(230, 179, 30, .12), transparent 35%),
+                linear-gradient(135deg, #FDF1ED, #F6DED8, #FFF2EF);
+            overflow-x: hidden;
+            color: var(--navy);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== حباب‌های طلایی ===== */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== محتوا بالای حباب‌ها ===== */
+        .hero-circles,
+        .main-shell,
+        .lux-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== دایره‌های هدر ===== */
+        .hero-circles {
+            padding-top: 28px;
+            margin-bottom: 70px;
+        }
+
+        .hero-circles a {
+            display: inline-block;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, .18),
+                0 0 40px rgba(230, 179, 30, .3);
+            transition: .7s;
+            animation: floatHero 6s ease-in-out infinite;
+            aspect-ratio: 1/1;
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .hero-big {
+            max-width: 400px;
+        }
+        .hero-small {
+            max-width: 280px;
+        }
+
+        @keyframes floatHero {
+            0%   { transform: translateY(0); }
+            50%  { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .hero-img:hover {
+            transform: scale(1.12) rotateY(15deg);
+            box-shadow:
+                0 50px 120px rgba(0, 0, 0, .25),
+                0 0 70px rgba(230, 179, 30, .6);
+        }
+
+        /* ===== بخش اصلی ===== */
+        .main-shell {
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .question-panel {
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 179, 30, .25);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 16px 45px rgba(0, 0, 0, .08);
+            transition: .4s ease;
+        }
+
+        .question-panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 60px rgba(242, 178, 140, .18);
+        }
+
+        /* ===== کارت سوال ===== */
+        .question-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, .95), rgba(252, 215, 196, .55));
+            border: 1px solid rgba(230, 179, 30, .32);
+            border-radius: 22px;
+            padding: 18px 18px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .06);
+            opacity: 0;
+            transform: translateY(28px);
+            transition: transform .45s ease, box-shadow .45s ease;
+            transform-style: preserve-3d;
+        }
+
+        .question-card:hover {
+            transform: rotateX(6deg) rotateY(-6deg) translateY(-8px) translateZ(20px);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, .18), 0 0 25px rgba(230, 179, 30, .25);
+        }
+
+        .question-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question-title {
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 14px;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* ===== گزینه‌ها ===== */
+        .option-btn {
+            width: 100%;
+            display: block;
+            margin-bottom: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            border: 2px solid rgba(230, 179, 30, .35);
+            background: linear-gradient(145deg, #fff, #FFF2EF);
+            color: var(--navy);
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .32s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .04);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            transform: translateX(-6px) scale(1.02);
+            border-color: var(--gold);
+            background: linear-gradient(145deg, #FFF8E7, #FCD7C4);
+            box-shadow: 0 12px 25px rgba(230, 179, 30, .18);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(145deg, var(--gold), #f0c94d);
+            color: white;
+            border-color: var(--gold);
+            box-shadow: 0 14px 30px rgba(230, 179, 30, .28);
+            transform: translateZ(12px) scale(1.02);
+        }
+
+        .option-btn::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, .4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            top: 50%;
+            transition: width .5s, height .5s, opacity .6s;
+            opacity: 0;
+        }
+
+        .option-btn.ripple::after {
+            width: 250px;
+            height: 250px;
+            opacity: 1;
+        }
+
+        /* ===== فوتر ===== */
+        .lux-footer {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(230, 179, 30, .4);
+            padding: 30px 0 25px;
+            overflow: hidden;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .lux-footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(230, 179, 30, .35), transparent);
+            filter: blur(40px);
+            animation: footerLight 8s linear infinite;
+        }
+
+        @keyframes footerLight {
+            0%   { left: -40%; }
+            100% { left: 140%; }
+        }
+
+        .footer-gold-line {
+            position: absolute;
+            top: 0;
+            left: -30%;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: goldLineMove 6s linear infinite;
+        }
+
+        @keyframes goldLineMove {
+            0%   { left: -30%; }
+            100% { left: 130%; }
+        }
+
+        .footer-link {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+            transition: .3s;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .footer-link::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: .4s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        .footer-link:hover {
+            color: var(--navy);
+        }
+
+        .trust-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .trust-box {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .trust-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.3), rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::before {
+            left: 100%;
+        }
+
+        .trust-box:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.25), 0 0 0 0.5px rgba(212, 175, 55, 0.4), 0 0 15px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(145deg, #fff, #fef5e8);
+        }
+
+        .trust-box:hover img {
+            filter: brightness(1.05) contrast(1.05);
+            transform: scale(1.02);
+        }
+
+        .trust-box img {
+            transition: all 0.4s ease;
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        .trust-box::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), rgba(212, 175, 55, 0.2), transparent);
+            transform: rotate(25deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .trust-box:hover::after {
+            opacity: 1;
+            left: 130%;
+            transition: all 0.7s ease;
+        }
+
+        .footer-title {
+            color: #5b4037;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 768px) {
+            .hero-big {
+                max-width: 160px;
+            }
+            .hero-small {
+                max-width: 110px;
+            }
+            .hero-circles {
+                margin-bottom: 50px;
+                padding-top: 20px;
+            }
+            .main-shell {
+                margin-top: 20px;
+                margin-bottom: 30px;
+            }
+            .question-panel {
+                padding: 14px;
+            }
+            .question-title {
+                font-size: 15px;
+            }
+            .option-btn {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+            .trust-box {
+                width: 85px;
+                height: 85px;
+            }
+            .trust-box:hover {
+                transform: translateY(-4px) scale(1.03);
+            }
+            .lux-footer {
+                padding: 25px 0 20px;
+                margin-top: 20px;
+            }
+            .footer-title {
+                font-size: 0.9rem;
+                margin-bottom: 10px;
+            }
+            .footer-link {
+                font-size: 0.8rem;
+            }
+            .trust-wrapper {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-big {
+                max-width: 120px;
+            }
+            .hero-small {
+                max-width: 80px;
+            }
+            .option-btn {
+                font-size: 13px;
+                padding: 8px 10px;
+            }
+            .question-title {
+                font-size: 14px;
+            }
+            .trust-box {
+                width: 75px;
+                height: 75px;
+            }
+            .trust-wrapper {
+                gap: 10px;
+            }
+            .lux-footer {
+                padding: 20px 0 15px;
+                margin-top: 15px;
+            }
+            .footer-title {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .lux-footer {
+                padding: 30px 0 25px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== حباب‌های طلایی ===== -->
+    <canvas id="particles"></canvas>
+
+    <!-- ===== هدر مشترک ===== -->
+    {% include "partials/header.html" %}
+
+    <!-- ===== دایره‌های بالای صفحه ===== -->
+    <div class="container hero-circles text-center">
+        <div class="row justify-content-center align-items-end g-3 g-md-4">
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/game3.png" class="hero-img hero-small" alt="تصویر کوچک 1"></a>
+            </div>
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/game - Copy.png" class="hero-img hero-big" alt="تصویر بزرگ"></a>
+            </div>
+            <div class="col-4 col-md-auto">
+                <a href="#"><img src="/img/all/ifIwas2.png" class="hero-img hero-small" alt="تصویر کوچک 2"></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== محتوای اصلی ===== -->
+    <main class="container main-shell">
+        <div class="row g-4">
+            <div class="col-lg-12">
+                <div class="question-panel p-3 p-md-4">
+                    <div id="questionsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== فوتر مشترک ===== -->
+    {% include "partials/footer.html" %}
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===== حباب‌های طلایی ===== */
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+
+        let particles = [];
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 1.5,
+                    d: Math.random() * 0.6 + 0.2
+                });
+            }
+        }
+
+        createParticles();
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                const opacity = 0.15 + (p.r / 10);
+                ctx.fillStyle = `rgba(255, 215, 0, ${opacity})`;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.y += p.d;
+
+                if (p.y > canvas.height + 10) {
+                    p.y = -10;
+                    p.x = Math.random() * canvas.width;
+                }
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        drawParticles();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        /* ===== سوالات ===== */
+        const questions = [{
+            question: "اگر همسرت یک روز کامل جواب پیام ندهد چه می‌کنی؟",
+            options: [
+                "نگران می‌شوم",
+                "صبر می‌کنم",
+                "تماس می‌گیرم",
+                "عصبانی می‌شوم"
+            ]
+        }, {
+            question: "اگر روز تولدت را فراموش کند چه می‌کنی؟",
+            options: [
+                "ناراحت می‌شوم",
+                "بی‌خیال می‌شوم",
+                "با او صحبت می‌کنم",
+                "شوخی می‌کنم"
+            ]
+        }, {
+            question: "اگر بین شما اختلاف نظر پیش بیاید چه می‌کنی؟",
+            options: [
+                "بحث می‌کنم",
+                "گفتگو می‌کنم",
+                "سکوت می‌کنم",
+                "از شخص دیگری کمک می‌گیرم"
+            ]
+        }, {
+            question: " اگر شریکت در یک بحران مالی همه پس‌اندازش را از دست بدهد، چه می‌کنی؟",
+            options: [
+                "کامل کنارش می‌مانم",
+                " کمک می‌کنم ولی محتاط می‌شوم",
+                "علت را بررسی می‌کنم",
+                "نسبت به آینده مردد می‌شوم"
+            ]
+        }, {
+            question: "اگر بتوانی یک ویژگی شخصیتی شریکت را برای همیشه تغییر دهی، کدام رویکرد را انتخاب می‌کنی؟",
+            options: [
+                "هیچ‌چیز را تغییر نمی‌دهم",
+                "یک ضعف کوچک را تغییر می‌دهم",
+                "یک ویژگی مهم را تغییر می‌دهم",
+                "ترجیح می‌دهم خودم را تغییر دهم"
+            ]
+        }, {
+            question: "اگر مجبور باشی بین خانواده و شریک زندگی‌ات یکی را در یک اختلاف جدی انتخاب کنی، چه می‌کنی؟",
+            options: [
+                "خانواده",
+                "شریک زندگی",
+                "بی‌طرف می‌مانم",
+                "تلاش می‌کنم هیچ طرفی را انتخاب نکنم"
+            ]
+        }, {
+            question: "اگر شریکت بخواهد به کشوری دیگر مهاجرت کند ولی تو نخواهی، چه تصمیمی می‌گیری؟",
+            options: [
+                "همراهش می‌روم",
+                "سعی می‌کنم نظرش را عوض کنم",
+                "دنبال راه‌حل میانه می‌گردم",
+                "هرکس مسیر خودش را برود"
+            ]
+        }, {
+            question: " اگر فقط یک حقیقت تلخ یا یک دروغ آرامش‌بخش را بتوانی انتخاب کنی، کدام را انتخاب می‌کنی؟",
+            options: [
+                "حقیقت تلخ",
+                "بیشتر حقیقت",
+                "بستگی به موضوع دارد",
+                "دروغ آرامش‌بخش"
+            ]
+        }];
+
+        const questionsContainer = document.getElementById("questionsContainer");
+
+        questions.forEach((q, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+
+            card.innerHTML = `
+                <div class="question-title">${index + 1}. ${q.question}</div>
+                <div class="options-group">
+                    ${q.options.map(option => `
+                        <div class="option-btn">${option}</div>
+                    `).join("")}
+                </div>
+            `;
+            questionsContainer.appendChild(card);
+        });
+
+        /* ===== انیمیشن اسکرول ===== */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".question-card").forEach(card => {
+            observer.observe(card);
+        });
+
+        /* ===== انتخاب گزینه ===== */
+        document.querySelectorAll(".option-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll(".option-btn").forEach(x => x.classList.remove("selected"));
+                this.classList.add("selected");
+            });
+        });
+
+        /* ===== ریپل افکت ===== */
+        document.querySelectorAll(".option-btn").forEach(btn => {
+            btn.addEventListener("click", function(e) {
+                this.classList.remove("ripple");
+                void this.offsetWidth;
+                this.classList.add("ripple");
+            });
+        });
+
+        /* ===== انیمیشن کلیک ===== */
+        document.querySelectorAll(".option-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                this.animate([
+                    { transform: "scale(1)" },
+                    { transform: "scale(1.08)" },
+                    { transform: "scale(1)" }
+                ], {
+                    duration: 350,
+                    easing: "ease"
+                });
+            });
+        });
+
+        /* ===== افکت حرکت موس روی دایره‌ها ===== */
+        document.querySelectorAll(".hero-img").forEach(img => {
+            img.addEventListener("mousemove", e => {
+                const rect = img.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - .5;
+                const y = (e.clientY - rect.top) / rect.height - .5;
+                img.style.transform = `translate(${x * 20}px, ${y * 20}px) scale(1.08)`;
+            });
+            img.addEventListener("mouseleave", () => {
+                img.style.transform = "";
+            });
+        });
+    </script>
+
+</body>
+</html>
